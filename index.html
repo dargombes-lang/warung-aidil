@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WARUNG AIDIL V3 - by AIDIL Synowski</title>
+<title>WARUNG AIDIL V4 - by AIDIL Synowski</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:#FFF3D6;font-family:Arial,sans-serif;text-align:center;padding-bottom:10px}
@@ -11,7 +11,7 @@ body{margin:0;background:#FFF3D6;font-family:Arial,sans-serif;text-align:center;
 .top small{display:block;font-size:10px;color:#FFE0B2;letter-spacing:2px}
 .hud{display:flex;justify-content:space-around;background:#fff;padding:8px 3px;font-weight:800;font-size:13px;border-bottom:3px solid #FF6B00}
 #customer{font-size:70px;line-height:1;margin-top:8px}
-#helper{font-size:30px}
+#helper{font-size:22px;font-weight:900;color:#333;margin-top:6px}
 #bubble{background:#fff;border:3px solid #FF6B00;border-radius:20px;padding:8px;margin:8px auto;max-width:330px;min-height:70px;display:flex;align-items:center;justify-content:center;font-size:34px}
 #bubble b{font-size:12px;color:#333;display:block}
 #msg{font-size:16px;font-weight:900;color:#2E7D32;min-height:24px}
@@ -19,11 +19,10 @@ body{margin:0;background:#FFF3D6;font-family:Arial,sans-serif;text-align:center;
 .tray-item{font-size:42px;background:#fff;border-radius:12px;padding:3px;border:2px dashed #ccc}
 .btn-row{display:flex;justify-content:center;gap:8px;padding:0 10px}
 #serveBtn{background:#2E7D32;color:#fff;border:0;width:70%;padding:14px;border-radius:30px;font-weight:900;font-size:18px;box-shadow:0 4px 0 #1B5E20}
-#serveBtn:active{transform:translateY(3px)}
 #serveBtn:disabled{background:#ccc;box-shadow:none}
 #clearBtn{background:#FF1744;color:#fff;border:0;width:22%;padding:14px;border-radius:30px;font-weight:900;font-size:16px}
 .menu{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:8px;background:#fff;border-top:3px solid #FF6B00;margin-top:8px}
-.mbtn{background:#FFF8E1;border:2px solid #FFCC80;border-radius:12px;padding:10px 2px;cursor:pointer;touch-action:manipulation}
+.mbtn{background:#FFF8E1;border:2px solid #FFCC80;border-radius:12px;padding:10px 2px;cursor:pointer}
 .mbtn:active{transform:scale(0.92);background:#FFECB3}
 .mbtn div{font-size:36px}
 .mbtn span{font-size:11px;font-weight:800;color:#333;display:block}
@@ -33,9 +32,9 @@ body{margin:0;background:#FFF3D6;font-family:Arial,sans-serif;text-align:center;
 </style>
 </head>
 <body>
-<div class="top">🍳 WARUNG AIDIL V3 🍜<small>by AIDIL Synowski • GAME ANAK</small></div>
+<div class="top">🍳 WARUNG AIDIL V4 🍜<small>by AIDIL Synowski • GAME ANAK</small></div>
 <div class="hud"><span>⭐ <b id="stars">0</b></span><span>😊 <b id="served">0</b></span><span>💰 Rp <b id="coins">0</b></span><span>LV <b id="level">1</b></span></div>
-<div id="helper">🐔 Si Cawet: Ayo masak!</div>
+<div id="helper">🧑‍🍳 Si Synowski: Ayo masak!</div>
 <div id="customer">👧</div>
 <div id="bubble"><div><b id="orderText">AKU MAU INI YA...</b><span id="orderIcons">👋</span></div></div>
 <div id="msg">Pencet menu di bawah buat masak!</div>
@@ -52,7 +51,7 @@ body{margin:0;background:#FFF3D6;font-family:Arial,sans-serif;text-align:center;
 <div class="mbtn" onclick="cook('🍚','Nasi Goreng')"><div>🍚</div><span>Nasi Goreng</span></div>
 <div class="mbtn" onclick="cook('🍩','Donat Manis')"><div>🍩</div><span>Donat Manis</span></div>
 </div>
-<div class="footer">AIDIL Synowski • SAKETI PANDEGLANG • V3 FIX</div>
+<div class="footer">AIDIL Synowski • SAKETI PANDEGLANG • V4</div>
 <script>
 let tray=[],currentOrder=[],stars=0,served=0,coins=0,level=1;
 const customers=['👧','👦','👵','👴','👩','🧑','👱‍♀️','🧔','👶'];
@@ -67,7 +66,6 @@ function newCustomer(){
   document.getElementById('orderIcons').textContent=currentOrder.map(f=>f.e).join(' + ');
   tray=[];renderTray();
   document.getElementById('msg').textContent='Pencet menu di bawah buat masak!';
-  document.getElementById('msg').style.color='#2E7D32';
 }
 function cook(emoji,name){
   if(tray.length>=3){document.getElementById('msg').textContent='Nampan penuh! Kasih dulu!';return;}

@@ -2,85 +2,65 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>WARUNG AIDIL V11 - PAZU STYLE - by AIDIL Synowski</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WARUNG AIDIL V12 PAZU - by AIDIL Synowski</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:#87CEEB;font-family:Arial;text-align:center;overflow:hidden}
-#game{width:100vw;height:100vh;display:flex;flex-direction:column;position:relative;background:linear-gradient(#87CEEB 0%, #FFE0B2 45%, #FFCC80 100%)}
-/* ATAS - HUD PAZU */
-#hudPazu{background:#FF6B00;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:5px 10px;font-weight:900;font-size:14px;z-index:10}
-#hudPazu .coinBox{background:#fff;color:#FF6B00;border-radius:20px;padding:3px 12px;font-size:13px}
-#hudPazu .starBox{background:#FFD600;color:#333;border-radius:20px;padding:3px 12px;font-size:13px}
-/* TENGAH - WARUNG PAZU (DALEM WARUNG, BUKAN JALAN) */
-#warungPazu{flex:1;position:relative;overflow:hidden;background:linear-gradient(#FFE0B2 0%, #FFF3D6 100%)}
-/* Dinding + Lantai kayu */
+html,body{margin:0;padding:0;background:#FFF3D6;font-family:Arial;text-align:center;overflow-x:hidden}
+body{overflow-y:auto}
+.top{background:#FF6B00;color:#fff;padding:6px;font-weight:900;font-size:18px;position:sticky;top:0;z-index:50}
+.top small{font-size:9px;color:#FFE0B2;display:block}
+.hud{display:flex;justify-content:space-around;background:#fff;padding:5px 2px;font-weight:800;font-size:12px;border-bottom:2px solid #FF6B00}
+.warungRow{display:flex;gap:4px;padding:5px;background:#FFE0B2;overflow-x:auto}
+.warungRow button{border:2px solid #FF6B00;background:#fff;border-radius:20px;padding:8px 10px;font-weight:900;font-size:12px;white-space:nowrap;flex-shrink:0}
+.warungRow button.active{background:#FF6B00;color:#fff}
+#warungPazu{position:relative;overflow:hidden;background:linear-gradient(#FFECB3 0%, #FFF3D6 100%);height:210px}
 #lantai{position:absolute;bottom:0;width:100%;height:38%;background:#DEB887;border-top:5px solid #8D6E63}
-#dinding{position:absolute;top:0;width:100%;height:62%;background:#FFECB3;border-bottom:3px solid #FFCC80}
-/* Jendela, Pintu, Dekorasi */
-#jendela{position:absolute;left:5%;top:8%;font-size:50px;background:#B3E5FC;border:4px solid #8D6E63;border-radius:12px;padding:2px}
-#spanduk{position:absolute;left:50%;transform:translateX(-50%);top:2%;background:#FF1744;color:#fff;padding:4px 14px;border-radius:20px;font-weight:900;font-size:13px;box-shadow:0 3px 0 #B71C1C}
-#pintu{position:absolute;left:2%;bottom:38%;font-size:60px;z-index:2}
-#mejaKasir{position:absolute;right:2%;bottom:38%;font-size:70px;z-index:2}
-#mejaMakan{position:absolute;left:38%;bottom:20%;font-size:70px;z-index:2}
-/* KARAKTER GEDE KAYA PAZU */
-#kokiPazu{position:absolute;right:18%;bottom:38%;font-size:75px;z-index:5;transition:transform .2s}
-#pelangganPazu{position:absolute;left:-90px;bottom:38%;font-size:85px;z-index:4}
+#jendela{position:absolute;left:5%;top:8%;font-size:40px;background:#B3E5FC;border:4px solid #8D6E63;border-radius:12px;padding:2px}
+#spanduk{position:absolute;left:50%;transform:translateX(-50%);top:2%;background:#FF1744;color:#fff;padding:4px 12px;border-radius:20px;font-weight:900;font-size:12px;white-space:nowrap}
+#pintu{position:absolute;left:2%;bottom:38%;font-size:50px;z-index:2}
+#mejaKasir{position:absolute;right:2%;bottom:38%;font-size:55px;z-index:2}
+#mejaMakan{position:absolute;left:38%;bottom:18%;font-size:55px;z-index:2}
+#kokiPazu{position:absolute;right:16%;bottom:38%;font-size:62px;z-index:5}
+#pelangganPazu{position:absolute;left:-70px;bottom:38%;font-size:70px;z-index:4}
 #pelangganPazu.jalan{animation:jalanPazu .35s infinite alternate}
-@keyframes jalanPazu{from{transform:rotate(-8deg) translateY(0)}to{transform:rotate(8deg) translateY(-6px)}}
+@keyframes jalanPazu{from{transform:rotate(-8deg)}to{transform:rotate(8deg) translateY(-5px)}}
 #kokiPazu.joget{animation:jogetPazu .4s infinite}
-@keyframes jogetPazu{0%{transform:rotate(-12deg) scale(1)}50%{transform:rotate(12deg) scale(1.1) translateY(-8px)}100%{transform:rotate(-12deg) scale(1)}}
-/* Balon ngomong gede */
-#balonPazu{position:absolute;left:32%;top:12%;background:#fff;border:3px solid #FF6B00;border-radius:22px;padding:6px 12px;font-size:30px;z-index:6;min-width:130px;max-width:200px;box-shadow:0 4px 0 #ccc}
+@keyframes jogetPazu{0%{transform:rotate(-12deg)}50%{transform:rotate(12deg) translateY(-8px)}100%{transform:rotate(-12deg)}}
+#balonPazu{position:absolute;left:30%;top:18%;background:#fff;border:3px solid #FF6B00;border-radius:22px;padding:5px 10px;font-size:26px;z-index:6;min-width:120px;max-width:180px}
 #balonPazu b{display:block;font-size:10px;color:#333}
 #balonPazu:after{content:'';position:absolute;left:20px;bottom:-10px;border:10px solid transparent;border-top-color:#FF6B00}
-/* BAWAH - MENU PAZU GEDE BULAT */
-#trayPazu{background:#fff;padding:4px;display:flex;justify-content:center;gap:6px;min-height:48px;border-top:3px solid #FF6B00;align-items:center}
-.tray-item{font-size:34px;background:#FFF8E1;border-radius:14px;padding:2px 6px;border:2px dashed #FF6B00;animation:pop .2s}
-@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
-#msgPazu{font-size:13px;font-weight:900;color:#2E7D32;min-height:18px;background:#fff;padding:1px}
-#menuPazu{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding:6px;background:#fff;border-top:3px solid #FF6B00}
-.mbtnPazu{background:linear-gradient(#FFF176,#FFCA28);border:3px solid #FF6B00;border-radius:50%;aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10px;font-weight:900;cursor:pointer;box-shadow:0 4px 0 #E65100}
-.mbtnPazu:active{transform:translateY(3px);box-shadow:0 1px 0 #E65100;background:yellow}
-.mbtnPazu div{font-size:32px}
-#aksiPazu{display:flex;justify-content:center;gap:8px;padding:5px;background:#fff}
-#serveBtnPazu{background:#2E7D32;color:#fff;border:0;padding:10px 20px;border-radius:30px;font-weight:900;font-size:15px;box-shadow:0 4px 0 #1B5E20}
-#serveBtnPazu:disabled{background:#ccc;box-shadow:none}
-#clearBtnPazu{background:#FF1744;color:#fff;border:0;padding:10px 14px;border-radius:30px;font-weight:900}
-.warungBtnPazu{background:#fff;border:2px solid #FF6B00;border-radius:20px;padding:4px 10px;font-weight:900;font-size:11px}
-.warungBtnPazu.active{background:#FF6B00;color:#fff}
-#warungRowPazu{display:flex;gap:4px;justify-content:center;padding:4px;background:#FFE0B2;overflow-x:auto}
-/* Kalau HP tegak, kasih peringatan miringin HP */
-#putarHP{display:none}
-@media (orientation:portrait){
-  #putarHP{display:flex;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.85);color:#fff;z-index:100;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:18px;padding:20px}
-}
+#msgPazu{font-size:13px;font-weight:900;color:#2E7D32;min-height:18px;background:#fff;padding:3px}
+#trayPazu{background:#fff;padding:5px;display:flex;justify-content:center;gap:6px;min-height:48px;border-top:3px solid #FF6B00;align-items:center}
+.tray-item{font-size:34px;background:#FFF8E1;border-radius:14px;padding:2px 6px;border:2px dashed #FF6B00}
+#aksiPazu{display:flex;justify-content:center;gap:8px;padding:6px;background:#fff;position:sticky;top:32px;z-index:40}
+#serveBtnPazu{background:#2E7D32;color:#fff;border:0;padding:11px 18px;border-radius:30px;font-weight:900;font-size:15px}
+#serveBtnPazu:disabled{background:#ccc}
+#clearBtnPazu{background:#FF1744;color:#fff;border:0;padding:11px 12px;border-radius:30px;font-weight:900}
+#menuPazu{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px;background:#fff;border-top:3px solid #FF6B00;padding-bottom:30px}
+.mbtnPazu{background:linear-gradient(#FFF176,#FFCA28);border:3px solid #FF6B00;border-radius:50%;aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;font-weight:900;cursor:pointer;box-shadow:0 4px 0 #E65100}
+.mbtnPazu:active{transform:translateY(3px);background:yellow}
+.mbtnPazu div{font-size:36px}
+#tokoBar{display:flex;justify-content:center;gap:6px;padding:10px;background:#FFE0B2;flex-wrap:wrap}
+#tokoBar button{background:#FF6B00;color:#fff;border:0;padding:8px 12px;border-radius:20px;font-weight:900;font-size:11px}
+#hint{font-size:11px;color:#999;padding:6px}
 </style>
 </head>
 <body>
-<div id="putarHP"><div style="font-size:60px">🔄📱</div>MIRINGIN HP ABANG KE SAMPING!<br><span style="font-size:13px;font-weight:400">Biar jadi kayak Game Pazu asli!</span><br><br><span style="font-size:12px;color:#FFD600">Tapi tetep bisa dimainin walau tegak kok, pencet aja layarnya buat nutup ini</span></div>
+<div class="top">🍳 WARUNG AIDIL V12 PAZU 🍜<small>by AIDIL Synowski • SAKETI • BISA DI-SCROLL!</small></div>
+<div class="hud"><span>⭐ <b id="stars">0</b></span><span>😊 <b id="served">0</b></span><span>💰 Rp <b id="coins">0</b></span><span>LV <b id="level">1</b></span><span>🔥 <b id="comboTxt">0</b></span></div>
 
-<div id="game">
-<div id="hudPazu">
-<span>🍳 WARUNG AIDIL</span>
-<span class="starBox">⭐ <b id="stars">0</b> • 😊 <b id="served">0</b></span>
-<span class="coinBox">💰 Rp <b id="coins">0</b></span>
-<span>LV <b id="level">1</b> 🔥 <b id="comboTxt">0</b></span>
+<div class="warungRow">
+<button id="w0" class="active" onclick="pindah(0)">🍳 Aidil</button>
+<button id="w1" onclick="pindah(1)">🦐 Synowski</button>
+<button id="w2" onclick="pindah(2)">🍢 Pandeglang</button>
+<button id="w3" onclick="pindah(3)">🌙 Malam</button>
+<button id="w4" onclick="pindah(4)">🍦 Es Krim</button>
 </div>
 
-<div id="warungRowPazu">
-<button class="warungBtnPazu active" id="w0" onclick="pindah(0)">🍳 Aidil</button>
-<button class="warungBtnPazu" id="w1" onclick="pindah(1)">🦐 Synowski</button>
-<button class="warungBtnPazu" id="w2" onclick="pindah(2)">🍢 Pandeglang</button>
-<button class="warungBtnPazu" id="w3" onclick="pindah(3)">🌙 Malam</button>
-<button class="warungBtnPazu" id="w4" onclick="pindah(4)">🍦 Es Krim</button>
-</div>
-
-<!-- WARUNG DALEMNYA KAYA PAZU -->
 <div id="warungPazu">
-<div id="dinding"></div>
 <div id="lantai"></div>
-<div id="jendela">🌤️<br><span style="font-size:9px">SAKETI</span></div>
+<div id="jendela">🌤️</div>
 <div id="spanduk">🏆 WARUNG AIDIL - by AIDIL Synowski 🏆</div>
 <div id="pintu">🚪</div>
 <div id="mejaMakan">🪑🍽️</div>
@@ -90,16 +70,15 @@ body{margin:0;background:#87CEEB;font-family:Arial;text-align:center;overflow:hi
 <div id="pelangganPazu">👧</div>
 </div>
 
-<div id="msgPazu">Pencet tombol bulat di bawah buat masak!</div>
+<div id="msgPazu">Pelanggan udah duduk! Bikinin yuk! 👇 SCROLL KE BAWAH BUAT LIAT MENU!</div>
 <div id="trayPazu"><span style="color:#aaa;font-size:11px">Nampan kosong... Masak yuk!</span></div>
 
 <div id="aksiPazu">
 <button id="serveBtnPazu" onclick="kasih()" disabled>🍽️ KASIH KE PEMBELI</button>
 <button id="clearBtnPazu" onclick="hapus()">🗑️ Hapus</button>
-<button onclick="beliToko()" style="background:#FF6B00;color:#fff;border:0;padding:10px 14px;border-radius:30px;font-weight:900">🛒 Toko</button>
 </div>
 
-<!-- MENU PAZU - TOMBOL BULAT GEDE -->
+<!-- MENU PAZU - TOMBOL BULAT GEDE - SEKARANG BISA DI-SCROLL -->
 <div id="menuPazu">
 <div id="menu0" style="display:contents">
 <button class="mbtnPazu" onclick="masak('🍳','Telur Ceplok')"><div>🍳</div>Telur</button>
@@ -142,19 +121,18 @@ body{margin:0;background:#87CEEB;font-family:Arial;text-align:center;overflow:hi
 <button class="mbtnPazu" onclick="masak('🍭','Permen')"><div>🍭</div>Permen</button>
 </div>
 </div>
+
+<div id="tokoBar">
+<span style="font-weight:900;font-size:12px">🛒 Toko: Dekor <span id="dekor">-</span></span>
+<button onclick="beli('🪑','Meja',20000)">🪑 Meja 20rb</button>
+<button onclick="beli('💡','Lampu',30000)">💡 Lampu 30rb</button>
+<button onclick="beli('🏆','Piala',100000)">🏆 Piala 100rb</button>
 </div>
+<div id="hint">👆 Geser ke atas / ke bawah buat scroll! Kalau HP dimiringin, lebih mirip Pazu!</div>
 
 <script>
-// Klik layar hitam buat nutup peringatan putar HP
-document.getElementById('putarHP').onclick=function(){this.style.display='none';};
-var tray=[],order=['🍳','🍜'],stars=0,served=0,coins=0,level=1,combo=0,cur=0,isVip=false;
-var WARUNGS=[
-['🍳','🍜','🍵','🥤','🍚','🍩'],
-['🦐','🐟','🦀','🥥','🍤','🍹'],
-['🍢','🍲','🥘','🧋','🍡','🥟'],
-['🍗','🌭','🍕','☕','🍔','🍟'],
-['🍦','🧁','🍰','🥤','🍫','🍭']
-];
+var tray=[],order=['🍳','🍜'],stars=0,served=0,coins=0,level=1,combo=0,cur=0,isVip=false,dekor=[];
+var WARUNGS=[['🍳','🍜','🍵','🥤','🍚','🍩'],['🦐','🐟','🦀','🥥','🍤','🍹'],['🍢','🍲','🥘','🧋','🍡','🥟'],['🍗','🌭','🍕','☕','🍔','🍟'],['🍦','🧁','🍰','🥤','🍫','🍭']];
 var customers=['👧','👦','👵','👴','👩','🧑','👱‍♀️','🧔','👶','🧕'];
 function update(){
   document.getElementById('stars').textContent=stars;
@@ -162,37 +140,33 @@ function update(){
   document.getElementById('coins').textContent=coins.toLocaleString('id-ID');
   document.getElementById('level').textContent=level;
   document.getElementById('comboTxt').textContent=combo;
+  document.getElementById('dekor').textContent=dekor.length?dekor.join(' '):'-';
 }
 function pindah(idx){
   cur=idx;
   for(var i=0;i<5;i++){
     document.getElementById('menu'+i).style.display=(i===idx?'contents':'none');
-    document.getElementById('w'+i).className='warungBtnPazu'+(i===idx?' active':'');
+    document.getElementById('w'+i).className=(i===idx?'active':'');
   }
-  document.getElementById('msgPazu').textContent='Pindah warung! Yeay!';
+  document.getElementById('msgPazu').textContent='Pindah warung! Yeay! Scroll ke bawah buat liat menu!';
   pelangganBaru();
 }
 function pelangganBaru(){
   isVip=Math.random()<0.15;
   var c=isVip?'👑':customers[Math.floor(Math.random()*customers.length)];
   var pel=document.getElementById('pelangganPazu');
-  pel.style.transition='none';pel.style.left='-90px';pel.textContent='🚶';
+  pel.style.transition='none';pel.style.left='-70px';pel.textContent='🚶';
   document.getElementById('orderText').textContent='Ada yang jalan...';
   document.getElementById('orderIcons').textContent='🚶‍♂️💨';
   document.getElementById('msgPazu').textContent='Ada pelanggan masuk dari pintu...';
+  setTimeout(function(){pel.classList.add('jalan');pel.style.transition='left 1.2s linear';pel.style.left='28%';},100);
   setTimeout(function(){
-    pel.classList.add('jalan');
-    pel.style.transition='left 1.2s linear';
-    pel.style.left='28%';
-  },100);
-  setTimeout(function(){
-    pel.classList.remove('jalan');
-    pel.textContent=c;
+    pel.classList.remove('jalan');pel.textContent=c;
     order=[];var count=level>=3?3:(level>=2?2:1);
     for(var i=0;i<count;i++){order.push(WARUNGS[cur][Math.floor(Math.random()*6)]);}
     document.getElementById('orderText').textContent=isVip?'AKU RAJA!':'AKU MAU INI...';
     document.getElementById('orderIcons').textContent=order.join(' + ');
-    document.getElementById('msgPazu').textContent=isVip?'WOW! VIP DATANG! 👑':'Pelanggan udah duduk! Bikinin yuk!';
+    document.getElementById('msgPazu').textContent=isVip?'WOW! VIP DATANG! 👑':'Pelanggan udah duduk! Scroll ke bawah, bikinin yuk!';
     tray=[];renderTray();
   },1400);
 }
@@ -213,39 +187,20 @@ function renderTray(){
 }
 function kasih(){
   if(tray.length==0)return;
-  var a=tray.slice().sort().join('');
-  var b=order.slice().sort().join('');
-  var benar=(a===b);
-  if(benar){
-    combo++;var bonus=combo>=3?2:1;var bayar=(isVip?20000:5000)*bonus;
-    stars++;served++;coins+=bayar;
-    document.getElementById('msgPazu').textContent='YEAY! BENAR! +Rp '+bayar.toLocaleString('id-ID');
-    document.getElementById('pelangganPazu').textContent='😍';
-  }else{
-    combo=0;served++;coins+=2000;
-    document.getElementById('msgPazu').textContent='Hmm bukan ini, tapi makasih ya!';
-    document.getElementById('pelangganPazu').textContent='🙂';
-  }
+  var a=tray.slice().sort().join('');var b=order.slice().sort().join('');var benar=(a===b);
+  if(benar){combo++;var bonus=combo>=3?2:1;var bayar=(isVip?20000:5000)*bonus;stars++;served++;coins+=bayar;document.getElementById('msgPazu').textContent='YEAY! BENAR! +Rp '+bayar.toLocaleString('id-ID');document.getElementById('pelangganPazu').textContent='😍';}
+  else{combo=0;served++;coins+=2000;document.getElementById('msgPazu').textContent='Hmm bukan ini, tapi makasih ya!';document.getElementById('pelangganPazu').textContent='🙂';}
   if(served%5==0){level++;}
-  update();
-  document.getElementById('serveBtnPazu').disabled=true;
+  update();document.getElementById('serveBtnPazu').disabled=true;
   setTimeout(function(){
-    var pel=document.getElementById('pelangganPazu');
-    pel.textContent='👋';
-    document.getElementById('msgPazu').textContent='Pelanggan pulang dadah... 👋';
+    var pel=document.getElementById('pelangganPazu');pel.textContent='👋';document.getElementById('msgPazu').textContent='Pelanggan pulang dadah... 👋';
     setTimeout(function(){pel.classList.add('jalan');pel.style.transition='left 1.2s linear';pel.style.left='110%';},500);
     setTimeout(function(){pel.classList.remove('jalan');pelangganBaru();},1800);
   },1000);
 }
-function beliToko(){
-  var pilihan=prompt('TOKO PAZU 🛒\nDuit kamu: Rp '+coins+'\nKetik: 1=Meja 20rb, 2=Lampu 30rb, 3=Piala 100rb');
-  var harga=0;var nama='';
-  if(pilihan=='1'){harga=20000;nama='Meja 🪑';}
-  if(pilihan=='2'){harga=30000;nama='Lampu 💡';}
-  if(pilihan=='3'){harga=100000;nama='Piala 🏆';}
-  if(!harga)return;
+function beli(emoji,nama,harga){
   if(coins<harga){alert('Duit belum cukup!');return;}
-  coins-=harga;alert('Yeay! Beli '+nama);update();
+  coins-=harga;dekor.push(emoji);alert('Yeay! Beli '+nama);update();
 }
 update();
 pelangganBaru();

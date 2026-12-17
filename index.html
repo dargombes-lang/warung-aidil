@@ -2,46 +2,45 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>WARUNG AIDIL V2 - by AIDIL Synowski</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WARUNG AIDIL V3 - by AIDIL Synowski</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:#FFF3D6;font-family:Arial,sans-serif;overflow:hidden;user-select:none;text-align:center}
-.top{background:#FF6B00;color:#fff;padding:8px;font-weight:900;font-size:20px}
+body{margin:0;background:#FFF3D6;font-family:Arial,sans-serif;text-align:center;padding-bottom:10px}
+.top{background:#FF6B00;color:#fff;padding:8px;font-weight:900;font-size:20px;position:sticky;top:0;z-index:99}
 .top small{display:block;font-size:10px;color:#FFE0B2;letter-spacing:2px}
 .hud{display:flex;justify-content:space-around;background:#fff;padding:8px 3px;font-weight:800;font-size:13px;border-bottom:3px solid #FF6B00}
-.hud span:nth-child(1){color:#FF6B00}.hud span:nth-child(2){color:#E91E63}.hud span:nth-child(3){color:#2E7D32}.hud span:nth-child(4){color:#FFC107}
-#stage{height:calc(100vh - 300px);position:relative;padding:5px}
-#customer{font-size:85px;line-height:1}
-#helper{font-size:40px;position:absolute;left:10px;top:5px}
-#bubble{background:#fff;border:3px solid #FF6B00;border-radius:20px;padding:8px;margin:5px auto;max-width:330px;min-height:70px;display:flex;align-items:center;justify-content:center;gap:5px;font-size:34px}
+#customer{font-size:70px;line-height:1;margin-top:8px}
+#helper{font-size:30px}
+#bubble{background:#fff;border:3px solid #FF6B00;border-radius:20px;padding:8px;margin:8px auto;max-width:330px;min-height:70px;display:flex;align-items:center;justify-content:center;font-size:34px}
 #bubble b{font-size:12px;color:#333;display:block}
-#msg{font-size:16px;font-weight:900;color:#2E7D32;min-height:24px;margin:3px}
-#tray{display:flex;justify-content:center;gap:6px;min-height:60px}
-.tray-item{font-size:44px;background:#fff;border-radius:12px;padding:3px;border:2px dashed #ccc}
-.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:8px;background:#fff;border-top:3px solid #FF6B00}
-.mbtn{background:#FFF8E1;border:2px solid #FFCC80;border-radius:12px;padding:6px 2px;cursor:pointer}
-.mbtn:active{transform:scale(0.92);background:#FFECB3}
-.mbtn div{font-size:32px}
-.mbtn span{font-size:10px;font-weight:800;color:#333;display:block}
-#serveBtn{background:#2E7D32;color:#fff;border:0;width:70%;padding:14px;border-radius:30px;font-weight:900;font-size:18px;margin:4px 0;box-shadow:0 4px 0 #1B5E20}
+#msg{font-size:16px;font-weight:900;color:#2E7D32;min-height:24px}
+#tray{display:flex;justify-content:center;gap:6px;min-height:58px}
+.tray-item{font-size:42px;background:#fff;border-radius:12px;padding:3px;border:2px dashed #ccc}
+.btn-row{display:flex;justify-content:center;gap:8px;padding:0 10px}
+#serveBtn{background:#2E7D32;color:#fff;border:0;width:70%;padding:14px;border-radius:30px;font-weight:900;font-size:18px;box-shadow:0 4px 0 #1B5E20}
+#serveBtn:active{transform:translateY(3px)}
+#serveBtn:disabled{background:#ccc;box-shadow:none}
 #clearBtn{background:#FF1744;color:#fff;border:0;width:22%;padding:14px;border-radius:30px;font-weight:900;font-size:16px}
-.footer{font-size:10px;color:#999}
+.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:8px;background:#fff;border-top:3px solid #FF6B00;margin-top:8px}
+.mbtn{background:#FFF8E1;border:2px solid #FFCC80;border-radius:12px;padding:10px 2px;cursor:pointer;touch-action:manipulation}
+.mbtn:active{transform:scale(0.92);background:#FFECB3}
+.mbtn div{font-size:36px}
+.mbtn span{font-size:11px;font-weight:800;color:#333;display:block}
+.footer{font-size:10px;color:#999;margin-top:6px}
 .shake{animation:shake 0.3s infinite}
 @keyframes shake{0%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}100%{transform:rotate(-3deg)}}
 </style>
 </head>
 <body>
-<div class="top">🍳 WARUNG AIDIL V2 🍜<small>by AIDIL Synowski • GAME ANAK</small></div>
+<div class="top">🍳 WARUNG AIDIL V3 🍜<small>by AIDIL Synowski • GAME ANAK</small></div>
 <div class="hud"><span>⭐ <b id="stars">0</b></span><span>😊 <b id="served">0</b></span><span>💰 Rp <b id="coins">0</b></span><span>LV <b id="level">1</b></span></div>
-<div id="stage">
-<div id="helper">🐔</div>
+<div id="helper">🐔 Si Cawet: Ayo masak!</div>
 <div id="customer">👧</div>
-<div id="bubble"><div><b id="orderText">HALO!</b><span id="orderIcons">👋</span></div></div>
-<div id="msg">Pencet menu buat masak!</div>
+<div id="bubble"><div><b id="orderText">AKU MAU INI YA...</b><span id="orderIcons">👋</span></div></div>
+<div id="msg">Pencet menu di bawah buat masak!</div>
 <div id="tray"></div>
-</div>
-<div style="display:flex;justify-content:center;gap:8px;padding:0 10px">
+<div class="btn-row">
 <button id="serveBtn" onclick="serve()" disabled>🍽️ KASIH</button>
 <button id="clearBtn" onclick="clearTray()">🗑️</button>
 </div>
@@ -51,23 +50,24 @@ body{margin:0;background:#FFF3D6;font-family:Arial,sans-serif;overflow:hidden;us
 <div class="mbtn" onclick="cook('🍵','Teh Manis')"><div>🍵</div><span>Teh Manis</span></div>
 <div class="mbtn" onclick="cook('🥤','Es Jeruk')"><div>🥤</div><span>Es Jeruk</span></div>
 <div class="mbtn" onclick="cook('🍚','Nasi Goreng')"><div>🍚</div><span>Nasi Goreng</span></div>
-<div class="mbtn" onclick="cook('🍩','Donat')"><div>🍩</div><span>Donat Manis</span></div>
+<div class="mbtn" onclick="cook('🍩','Donat Manis')"><div>🍩</div><span>Donat Manis</span></div>
 </div>
-<div class="footer">AIDIL Synowski • SAKETI PANDEGLANG • V2</div>
+<div class="footer">AIDIL Synowski • SAKETI PANDEGLANG • V3 FIX</div>
 <script>
 let tray=[],currentOrder=[],stars=0,served=0,coins=0,level=1;
-const customers=['👧','👦','👵','👴','👩','🧑','👱‍♀️','🧔','👶','👨‍🦰'];
+const customers=['👧','👦','👵','👴','👩','🧑','👱‍♀️','🧔','👶'];
 const foods=[{e:'🍳',n:'Telur Ceplok'},{e:'🍜',n:'Mie Goreng'},{e:'🍵',n:'Teh Manis'},{e:'🥤',n:'Es Jeruk'},{e:'🍚',n:'Nasi Goreng'},{e:'🍩',n:'Donat Manis'}];
 function playTone(f,d=0.15){try{let a=new (window.AudioContext||window.webkitAudioContext)();let o=a.createOscillator();o.frequency.value=f;o.connect(a.destination);o.start();o.stop(a.currentTime+d);}catch(e){}}
 function newCustomer(){
   let c=customers[Math.floor(Math.random()*customers.length)];
   document.getElementById('customer').textContent=c;
   currentOrder=[];let count=level>=3?3:(level>=2?2:1);
-  if(served>0 && served%5==0 && served!=0){coins+=10000;document.getElementById('msg').textContent='🎁 BONUS HARIAN +Rp 10.000!';}
   for(let i=0;i<count;i++){currentOrder.push(foods[Math.floor(Math.random()*foods.length)]);}
   document.getElementById('orderText').textContent='AKU MAU INI YA...';
   document.getElementById('orderIcons').textContent=currentOrder.map(f=>f.e).join(' + ');
   tray=[];renderTray();
+  document.getElementById('msg').textContent='Pencet menu di bawah buat masak!';
+  document.getElementById('msg').style.color='#2E7D32';
 }
 function cook(emoji,name){
   if(tray.length>=3){document.getElementById('msg').textContent='Nampan penuh! Kasih dulu!';return;}
@@ -76,7 +76,7 @@ function cook(emoji,name){
   document.getElementById('msg').textContent=name+' udah jadi! Ting!';
   renderTray();
 }
-function clearTray(){tray=[];renderTray();document.getElementById('msg').textContent='Nampan dibersihin! Masak lagi yuk!';playTone(300,0.1);}
+function clearTray(){tray=[];renderTray();document.getElementById('msg').textContent='Nampan dibersihin! Masak lagi yuk!';}
 function renderTray(){
   let t=document.getElementById('tray');
   if(tray.length==0){t.innerHTML='<span style="color:#aaa;font-size:12px;padding-top:18px">Nampan kosong...</span>';}
@@ -89,7 +89,7 @@ function serve(){
   let correct=(a===b);
   if(correct){stars++;served++;coins+=5000;playTone(900,0.3);document.getElementById('msg').textContent='YEAY! BENAR! MAKASIH AIDIL! ⭐';document.getElementById('customer').textContent='😍';}
   else{served++;coins+=2000;playTone(400,0.2);document.getElementById('msg').textContent='Hmm bukan ini, tapi makasih ya!';document.getElementById('customer').textContent='🙂';}
-  if(served%5==0){level++;document.getElementById('level').textContent=level;document.getElementById('msg').textContent+=' | NAIK LEVEL '+level+'!';}
+  if(served%5==0){level++;document.getElementById('level').textContent=level;}
   document.getElementById('stars').textContent=stars;document.getElementById('served').textContent=served;document.getElementById('coins').textContent=coins.toLocaleString('id-ID');
   document.getElementById('serveBtn').disabled=true;
   setTimeout(newCustomer,1800);

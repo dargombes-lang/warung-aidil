@@ -3,183 +3,151 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WARUNG AIDIL V15 - JUAL BELI - by AIDIL Synowski</title>
+<title>WARUNG AIDIL - POS System | by AIDIL Synowski</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:#8D6E63;font-family:Arial;text-align:center;padding-bottom:20px}
-.top{background:#B71C1C;color:#fff;padding:8px;font-weight:900;font-size:18px;position:sticky;top:0;z-index:100}
-.top small{font-size:9px;color:#FFCDD2;display:block}
-.hud{display:flex;justify-content:space-around;background:#fff;padding:6px 2px;font-weight:800;font-size:13px;border-bottom:3px solid #B71C1C;position:sticky;top:36px;z-index:100}
-.hud b{color:#B71C1C}
-#jalanRaya{background:#555;height:26px;border-top:3px dashed #fff;border-bottom:3px dashed #fff;overflow:hidden;position:relative}
-#mobilJalan{position:absolute;top:1px;font-size:18px;animation:mobil 5s linear infinite;white-space:nowrap}
-@keyframes mobil{from{left:100%}to{left:-30%}}
-#hint{background:#FFECB3;padding:6px;font-size:12px;font-weight:800}
-/* PASAR - BELI STOK */
-#pasar{max-width:620px;margin:10px auto;background:#fff;border-radius:12px;padding:10px;border:3px solid #2E7D32;text-align:left}
-#pasar h3{margin:0;color:#2E7D32;font-size:14px}
-#pasar p{margin:2px 0;font-size:11px}
-.pasarGrid{display:flex;gap:6px;overflow-x:auto;padding:6px 0}
-.pasarItem{flex:0 0 95px;background:#E8F5E9;border:2px solid #2E7D32;border-radius:12px;padding:6px;text-align:center}
-.pasarItem div{font-size:30px}
-.pasarItem b{font-size:11px;display:block}
-.pasarItem span{font-size:10px;color:#2E7D32;font-weight:900}
-.pasarItem button{background:#2E7D32;color:#fff;border:0;padding:5px 8px;border-radius:20px;font-weight:900;font-size:10px;margin-top:4px}
-/* WARUNG NYATA */
-.warungNyata{max-width:620px;margin:12px auto;background:#FFF3D6;border-radius:8px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.4)}
-.atap{background:repeating-linear-gradient(90deg,#B71C1C 0 30px,#8E0000 30px 60px);height:24px}
-.spanduk{padding:8px 6px;background:#FFD600;border-bottom:3px solid #333}
-.spanduk h2{margin:0;font-size:20px;color:#B71C1C}
-.spanduk p{margin:2px 0 0;font-size:11px;font-weight:700}
-.dalem{display:flex;gap:6px;padding:8px;background:#FFE0B2}
-.kiri{flex:1.2}.kanan{flex:1}
-.etalase{background:#E3F2FD;border:4px solid #8D6E63;border-radius:10px;padding:6px;position:relative}
-.etalase:before{content:'ETALASE - STOK';position:absolute;top:-9px;left:8px;background:#8D6E63;color:#fff;font-size:8px;padding:1px 6px;border-radius:8px}
-.etalaseGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:6px}
-.etalaseItem{background:#fff;border-radius:8px;padding:4px;font-size:26px;border:1px solid #ccc;position:relative}
-.etalaseItem span{display:block;font-size:9px;font-weight:800}
-.etalaseItem i{position:absolute;top:2px;right:4px;font-style:normal;font-size:10px;font-weight:900;background:#FFD600;border-radius:10px;padding:0 5px}
-.etalaseItem.habis{opacity:.35;filter:grayscale(1)}
-.orangRow{display:flex;justify-content:space-around;align-items:flex-end;margin-top:6px;background:#DEB887;border-radius:10px;padding:6px;position:relative;min-height:70px;overflow:hidden}
-.pelangganNyata{font-size:46px;position:absolute;left:-50px;bottom:6px}
-.pelangganNyata.jalan{animation:jalanKaki .3s infinite alternate}
-@keyframes jalanKaki{from{transform:rotate(-8deg)}to{transform:rotate(8deg) translateY(-4px)}}
-.kokiNyata{font-size:42px}
-.balonNyata{background:#fff;border:2px solid #B71C1C;border-radius:14px;padding:3px 6px;font-size:20px;position:absolute;left:28%;top:4px;min-width:110px;z-index:5}
-.balonNyata b{display:block;font-size:9px;color:#333}
-.papanMenu{background:#333;color:#fff;border-radius:10px;padding:8px}
-.papanMenu h3{margin:0 0 6px;color:#FFD600;font-size:13px;border-bottom:1px dashed #FFD600;padding-bottom:4px}
-.papanRow{display:flex;justify-content:space-between;font-size:11px;padding:3px 0;border-bottom:1px dotted #555}
-.papanRow b{color:#FFD600}
-.msgNyata{padding:5px 8px;font-size:12px;font-weight:900;color:#2E7D32;background:#fff;border-top:2px solid #FFCC80;min-height:18px}
-.nampan{background:#fff;padding:6px;display:flex;justify-content:center;gap:5px;min-height:46px;align-items:center;border-top:2px dashed #ccc}
-.tray-item{font-size:32px;background:#FFF8E1;border-radius:10px;padding:2px 5px;border:2px dashed #B71C1C}
-.menuJejer{display:flex;gap:8px;overflow-x:auto;padding:10px;background:#fff}
-.mbtn{flex:0 0 95px;background:#fff;border:2px solid #B71C1C;border-radius:12px;padding:6px 2px;cursor:pointer;box-shadow:0 3px 0 #ccc}
-.mbtn:active{background:#FFECB3}
-.mbtn div{font-size:34px}
-.mbtn b{display:block;font-size:11px}
-.mbtn span{font-size:10px;color:#B71C1C;font-weight:900}
-.mbtn small{display:block;font-size:9px;color:#2E7D32;font-weight:800}
-.mbtn:disabled{opacity:.4}
-.aksi{display:flex;gap:6px;justify-content:center;padding:8px;background:#FFECB3}
-.serveBtn{background:#2E7D32;color:#fff;border:0;padding:11px 14px;border-radius:30px;font-weight:900;flex:1;font-size:14px}
-.serveBtn:disabled{background:#ccc}
-.clearBtn{background:#B71C1C;color:#fff;border:0;padding:11px 12px;border-radius:30px;font-weight:900}
-#laporan{max-width:620px;margin:10px auto;background:#fff;border-radius:12px;padding:10px;border:2px solid #333;text-align:left}
-#laporan h3{margin:0;font-size:14px}
-#laporan p{font-size:12px;margin:4px 0}
+:root{--orange:#EA580C;--orange-light:#FFF7ED;--dark:#111827;--gray:#6B7280;--light-gray:#F3F4F6;--green:#059669;--red:#DC2626;--border:#E5E7EB}
+body{margin:0;background:#F9FAFB;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:var(--dark);padding-bottom:20px}
+/* HEADER PROFESIONAL */
+.header{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
+.headerTop{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;max-width:720px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px}
+.logoIcon{width:40px;height:40px;background:var(--orange);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff}
+.logoText h1{margin:0;font-size:17px;font-weight:800;letter-spacing:-.3px}
+.logoText p{margin:0;font-size:11px;color:var(--gray)}
+.ownerBadge{background:var(--orange-light);color:var(--orange);font-size:11px;font-weight:700;padding:5px 10px;border-radius:20px}
+/* DASHBOARD */
+.dashboard{max-width:720px;margin:12px auto;padding:0 12px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.statCard{background:#fff;border:1px solid var(--border);border-radius:14px;padding:12px 10px;text-align:left}
+.statCard small{font-size:11px;color:var(--gray);display:block}
+.statCard b{font-size:16px;display:block;margin-top:2px}
+.statCard.green b{color:var(--green)}
+.statCard.orange b{color:var(--orange)}
+/* TABS */
+.tabs{max-width:720px;margin:0 auto;padding:0 12px;display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}
+.tab{flex-shrink:0;background:#fff;border:1px solid var(--border);border-radius:20px;padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.tab.active{background:var(--dark);color:#fff;border-color:var(--dark)}
+/* PASAR */
+.section{max-width:720px;margin:0 auto;padding:0 12px}
+.sectionTitle{display:flex;justify-content:space-between;align-items:center;margin:16px 0 10px}
+.sectionTitle h2{margin:0;font-size:16px;font-weight:800}
+.sectionTitle span{font-size:12px;color:var(--gray)}
+.pasarCard{background:#fff;border:1px solid var(--border);border-radius:16px;padding:14px}
+.pasarCard p{margin:0 0 10px;font-size:13px;color:var(--gray);line-height:1.5}
+.pasarGrid{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+.supplierCard{flex:0 0 150px;border:1px solid var(--border);border-radius:12px;padding:10px;background:#fff}
+.supplierCard .thumb{height:64px;background:var(--orange-light);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:34px}
+.supplierCard b{font-size:13px;display:block;margin-top:8px}
+.supplierCard .harga{font-size:12px;color:var(--gray)}
+.supplierCard .stok{font-size:11px;font-weight:700;color:var(--green);margin:4px 0}
+.supplierCard button{width:100%;background:var(--dark);color:#fff;border:0;padding:8px;border-radius:8px;font-weight:700;font-size:12px;cursor:pointer}
+.supplierCard button:disabled{background:#E5E7EB;color:#9CA3AF}
+/* WARUNG CARD PROFESIONAL */
+.warungCard{background:#fff;border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:14px}
+.warungHeader{padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border)}
+.warungHeaderLeft{display:flex;gap:12px;align-items:center}
+.warungIcon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:26px}
+.warungHeaderLeft h3{margin:0;font-size:15px}
+.warungHeaderLeft p{margin:2px 0 0;font-size:12px;color:var(--gray)}
+.statusBadge{font-size:11px;font-weight:700;padding:5px 10px;border-radius:20px}
+.statusBadge.open{background:#D1FAE5;color:#065F46}
+.statusBadge.wait{background:#FEF3C7;color:#92400E}
+.warungBody{padding:14px 16px;display:flex;gap:14px}
+.customerArea{flex:0 0 110px;text-align:center}
+.customerAvatar{width:72px;height:72px;border-radius:50%;background:var(--orange-light);display:flex;align-items:center;justify-content:center;font-size:38px;margin:0 auto;position:relative}
+.customerAvatar.masuk{animation:masuk 1s ease}
+@keyframes masuk{from{transform:translateX(-40px);opacity:0}to{transform:translateX(0);opacity:1}}
+.orderBubble{background:#111827;color:#fff;border-radius:12px;padding:8px 10px;margin-top:8px;font-size:12px;text-align:left}
+.orderBubble small{color:#9CA3AF;display:block;font-size:10px}
+.orderBubble span{font-size:18px}
+.kokiArea{flex:1}
+.kokiRow{display:flex;justify-content:space-between;align-items:center}
+.kokiRow .koki{font-size:32px}
+.kokiRow .meja{font-size:22px}
+.trayArea{background:var(--light-gray);border-radius:10px;padding:8px;min-height:48px;display:flex;align-items:center;justify-content:center;gap:6px;margin-top:8px}
+.tray-item{font-size:28px;background:#fff;border-radius:8px;padding:3px 6px;border:1px solid var(--border)}
+.msgBar{font-size:12px;font-weight:600;color:var(--green);background:#ECFDF5;padding:8px 12px;border-radius:8px;margin-top:8px}
+/* MENU GRID PROFESIONAL */
+.menuGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 16px 16px}
+.menuCard{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:#fff;cursor:pointer;text-align:left;padding:0}
+.menuCard:disabled{opacity:.45}
+.menuCard .thumb{height:64px;background:#FFF7ED;display:flex;align-items:center;justify-content:center;font-size:32px;position:relative}
+.menuCard .stokBadge{position:absolute;top:6px;right:6px;background:#111827;color:#fff;font-size:10px;font-weight:700;padding:2px 6px;border-radius:10px}
+.menuCard .info{padding:8px}
+.menuCard b{font-size:12px;display:block;line-height:1.3}
+.menuCard .hargaJual{font-size:13px;font-weight:800;color:var(--orange);margin-top:3px}
+.menuCard .hargaBeli{font-size:10px;color:var(--gray)}
+.aksiRow{display:flex;gap:8px;padding:0 16px 16px}
+.btnPrimary{flex:1;background:var(--orange);color:#fff;border:0;padding:12px;border-radius:10px;font-weight:800;font-size:14px;cursor:pointer}
+.btnPrimary:disabled{background:#E5E7EB;color:#9CA3AF}
+.btnSecondary{background:#fff;border:1px solid var(--border);color:var(--dark);padding:12px 14px;border-radius:10px;font-weight:700}
+.laporanCard{background:#111827;color:#fff;border-radius:16px;padding:16px;margin-top:16px}
+.laporanCard h3{margin:0 0 8px;font-size:15px}
+.laporanCard p{margin:4px 0;font-size:13px;color:#D1D5DB}
+.laporanCard button{background:#fff;color:#111827;border:0;padding:8px 12px;border-radius:8px;font-weight:700;margin-top:8px}
+.footer{font-size:11px;color:var(--gray);text-align:center;padding:14px}
+.jalanAnim{animation:jalanKaki .3s infinite alternate}
+@keyframes jalanKaki{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+@media(max-width:480px){.dashboard{grid-template-columns:repeat(2,1fr)}.warungBody{flex-direction:column}.customerArea{flex:none}.menuGrid{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
-<div class="top">🏠 WARUNG AIDIL V15 - JUAL BELI 🏠<small>by AIDIL Synowski • SAKETI • Nggak Ada Level, Langsung Jualan Aja!</small></div>
-<div class="hud"><span>💰 Duit: <b id="coins">Rp 50.000</b></span><span>😊 Pelanggan: <b id="served">0</b></span><span>📦 Stok Total: <b id="totalStok">0</b></span><span>💹 Untung: <b id="untung">Rp 0</b></span></div>
-<div id="jalanRaya"><div id="mobilJalan">🚗💨 🛵💨 🚚💨 🏍️💨</div></div>
-<div id="hint">👆 CARA MAIN: 1. Beli stok di PASAR dulu! 2. Pelanggan pesen, ambil dari etalase! 3. Kasih ke pelanggan, dapet duit! • Scroll ke bawah buat semua warung!</div>
+<div class="header">
+<div class="headerTop">
+<div class="logo"><div class="logoIcon">🍳</div><div class="logoText"><h1>Warung Aidil</h1><p>Saketi • Pandeglang • Banten</p></div></div>
+<div class="ownerBadge">👤 AIDIL Synowski • Owner</div>
+</div>
+</div>
 
-<!-- PASAR - BELI STOK -->
-<div id="pasar">
-<h3>🛒 PASAR SAKETI - BELI STOK BAHAN (Harga Beli Lebih Murah!)</h3>
-<p>Duit abang dipake buat beli stok. Kalau stok habis, gabisa jualan! Jual lebih mahal biar untung!</p>
+<div class="dashboard">
+<div class="statCard orange"><small>💰 Saldo</small><b id="coins">Rp 50.000</b></div>
+<div class="statCard green"><small>💹 Keuntungan</small><b id="untung">Rp 0</b></div>
+<div class="statCard"><small>😊 Pelanggan Dilayani</small><b id="served">0 Orang</b></div>
+<div class="statCard"><small>📦 Total Stok</small><b id="totalStok">0 Item</b></div>
+</div>
+
+<div class="tabs">
+<button class="tab active" onclick="filterWarung('all',this)">Semua Warung</button>
+<button class="tab" onclick="filterWarung(0,this)">🍳 Warung Aidil</button>
+<button class="tab" onclick="filterWarung(1,this)">🦐 Synowski</button>
+<button class="tab" onclick="filterWarung(2,this)">🍢 Pandeglang</button>
+<button class="tab" onclick="filterWarung(3,this)">🌙 Malam</button>
+<button class="tab" onclick="filterWarung(4,this)">🍦 Es Krim</button>
+</div>
+
+<div class="section">
+<div class="sectionTitle"><h2>🛒 Pasar Saketi — Beli Stok</h2><span>Harga kulakan lebih murah</span></div>
+<div class="pasarCard">
+<p>Beli bahan di sini sebelum jualan. <b>Beli murah, jual lebih mahal = untung.</b> Contoh: Beli Telur Rp 3.000 → Jual Rp 5.000 = Untung Rp 2.000.</p>
 <div class="pasarGrid" id="pasarGrid"></div>
-<p style="color:#666">💡 Contoh: Beli Telur Rp 3.000, Jual Rp 5.000 = Untung Rp 2.000!</p>
+</div>
 </div>
 
-<!-- WARUNG 1 -->
-<div class="warungNyata">
-<div class="atap"></div>
-<div class="spanduk"><h2>🍳 WARUNG AIDIL 🍜</h2><p>Mie Goreng • Nasi Goreng • Telur Ceplok • Teh Manis</p></div>
-<div class="dalem">
-<div class="kiri">
-<div class="etalase"><div class="etalaseGrid" id="etalase0"></div></div>
-<div class="orangRow"><div class="pelangganNyata" id="pel0">👧</div><div class="balonNyata"><b id="orderText0">AKU MAU...</b><span id="orderIcons0">🍳 + 🍜</span></div><div class="kokiNyata" id="koki0">🧑‍🍳</div><div style="font-size:26px">🪑</div></div>
-</div>
-<div class="kanan"><div class="papanMenu"><h3>📋 HARGA JUAL</h3><div id="papan0"></div></div></div>
-</div>
-<div class="msgNyata" id="msg0">Beli stok dulu di pasar, baru bisa jualan!</div>
-<div class="nampan" id="tray0"><span style="color:#aaa;font-size:11px">Nampan kosong...</span></div>
-<div class="menuJejer" id="menuJejer0"></div>
-<div class="aksi"><button class="serveBtn" id="serve0" onclick="kasih(0)" disabled>🍽️ KASIH KE PEMBELI - DAPET DUIT!</button><button class="clearBtn" onclick="hapus(0)">🗑️</button></div>
+<div class="section" style="margin-top:8px">
+<div class="sectionTitle"><h2>🏪 Daftar Warung</h2><span id="laporanMini">5 Warung Aktif</span></div>
+<div id="listWarung"></div>
 </div>
 
-<!-- WARUNG 2 -->
-<div class="warungNyata" style="border:3px solid #0097A7">
-<div class="atap" style="background:repeating-linear-gradient(90deg,#0097A7 0 30px,#006064 30px 60px)"></div>
-<div class="spanduk" style="background:#B3E5FC"><h2 style="color:#006064">🦐 WARUNG SYNOWSKI 🐟</h2><p>Seafood Pantai - Udang • Ikan Bakar • Es Kelapa</p></div>
-<div class="dalem">
-<div class="kiri">
-<div class="etalase" style="border-color:#0097A7"><div class="etalaseGrid" id="etalase1"></div></div>
-<div class="orangRow"><div class="pelangganNyata" id="pel1">👦</div><div class="balonNyata" style="border-color:#0097A7"><b id="orderText1">AKU MAU...</b><span id="orderIcons1">🦐 + 🐟</span></div><div class="kokiNyata" id="koki1">🧑‍🍳</div><div style="font-size:26px">🏖️</div></div>
+<div class="section">
+<div class="laporanCard">
+<h3>📊 Laporan Hari Ini</h3>
+<p id="laporanText">Belum ada penjualan. Beli stok di atas, lalu layani pelanggan.</p>
+<p style="font-size:12px;color:#9CA3AF">Tips: Jangan sampai stok habis saat pelanggan datang. Beli stok yang paling laris dulu.</p>
+<button onclick="location.reload()">🔄 Mulai Ulang (Modal Rp 50.000)</button>
 </div>
-<div class="kanan"><div class="papanMenu"><h3 style="color:#80DEEA">📋 HARGA JUAL</h3><div id="papan1"></div></div></div>
-</div>
-<div class="msgNyata" id="msg1">Beli stok dulu di pasar!</div>
-<div class="nampan" id="tray1"><span style="color:#aaa;font-size:11px">Nampan kosong...</span></div>
-<div class="menuJejer" id="menuJejer1"></div>
-<div class="aksi"><button class="serveBtn" id="serve1" onclick="kasih(1)" disabled>🍽️ KASIH KE PEMBELI</button><button class="clearBtn" onclick="hapus(1)">🗑️</button></div>
 </div>
 
-<!-- WARUNG 3 -->
-<div class="warungNyata" style="border:3px solid #7B1FA2">
-<div class="atap" style="background:repeating-linear-gradient(90deg,#7B1FA2 0 30px,#4A148C 30px 60px)"></div>
-<div class="spanduk" style="background:#E1BEE7"><h2 style="color:#4A148C">🍢 WARUNG PANDEGLANG 🍲</h2><p>Sate • Bakso • Soto • Cilok - Khas Pandeglang!</p></div>
-<div class="dalem">
-<div class="kiri">
-<div class="etalase" style="border-color:#7B1FA2"><div class="etalaseGrid" id="etalase2"></div></div>
-<div class="orangRow"><div class="pelangganNyata" id="pel2">👵</div><div class="balonNyata" style="border-color:#7B1FA2"><b id="orderText2">AKU MAU...</b><span id="orderIcons2">🍢 + 🍲</span></div><div class="kokiNyata" id="koki2">🧑‍🍳</div><div style="font-size:26px">🏯</div></div>
-</div>
-<div class="kanan"><div class="papanMenu"><h3 style="color:#CE93D8">📋 HARGA JUAL</h3><div id="papan2"></div></div></div>
-</div>
-<div class="msgNyata" id="msg2">Beli stok dulu di pasar!</div>
-<div class="nampan" id="tray2"><span style="color:#aaa;font-size:11px">Nampan kosong...</span></div>
-<div class="menuJejer" id="menuJejer2"></div>
-<div class="aksi"><button class="serveBtn" id="serve2" onclick="kasih(2)" disabled>🍽️ KASIH KE PEMBELI</button><button class="clearBtn" onclick="hapus(2)">🗑️</button></div>
-</div>
-
-<!-- WARUNG 4 -->
-<div class="warungNyata" style="border:3px solid #283593">
-<div class="atap" style="background:repeating-linear-gradient(90deg,#283593 0 30px,#1A237E 30px 60px)"></div>
-<div class="spanduk" style="background:#C5CAE9"><h2 style="color:#1A237E">🌙 WARUNG MALAM 🌭</h2><p>Ayam Goreng • Burger • Pizza • Kopi - Buka Malam!</p></div>
-<div class="dalem">
-<div class="kiri">
-<div class="etalase" style="border-color:#283593"><div class="etalaseGrid" id="etalase3"></div></div>
-<div class="orangRow"><div class="pelangganNyata" id="pel3">🧔</div><div class="balonNyata" style="border-color:#283593"><b id="orderText3">AKU MAU...</b><span id="orderIcons3">🍗 + 🍕</span></div><div class="kokiNyata" id="koki3">🧑‍🍳</div><div style="font-size:26px">💡</div></div>
-</div>
-<div class="kanan"><div class="papanMenu"><h3 style="color:#9FA8DA">📋 HARGA JUAL</h3><div id="papan3"></div></div></div>
-</div>
-<div class="msgNyata" id="msg3">Beli stok dulu di pasar!</div>
-<div class="nampan" id="tray3"><span style="color:#aaa;font-size:11px">Nampan kosong...</span></div>
-<div class="menuJejer" id="menuJejer3"></div>
-<div class="aksi"><button class="serveBtn" id="serve3" onclick="kasih(3)" disabled>🍽️ KASIH KE PEMBELI</button><button class="clearBtn" onclick="hapus(3)">🗑️</button></div>
-</div>
-
-<!-- WARUNG 5 -->
-<div class="warungNyata" style="border:3px solid #EC407A">
-<div class="atap" style="background:repeating-linear-gradient(90deg,#EC407A 0 30px,#AD1457 30px 60px)"></div>
-<div class="spanduk" style="background:#F8BBD0"><h2 style="color:#AD1457">🍦 WARUNG ES KRIM 🧁</h2><p>Es Krim • Cupcake • Kue • Boba - Manis-Manis!</p></div>
-<div class="dalem">
-<div class="kiri">
-<div class="etalase" style="border-color:#EC407A"><div class="etalaseGrid" id="etalase4"></div></div>
-<div class="orangRow"><div class="pelangganNyata" id="pel4">👶</div><div class="balonNyata" style="border-color:#EC407A"><b id="orderText4">AKU MAU...</b><span id="orderIcons4">🍦 + 🧁</span></div><div class="kokiNyata" id="koki4">🧑‍🍳</div><div style="font-size:26px">🎪</div></div>
-</div>
-<div class="kanan"><div class="papanMenu"><h3 style="color:#F48FB1">📋 HARGA JUAL</h3><div id="papan4"></div></div></div>
-</div>
-<div class="msgNyata" id="msg4">Beli stok dulu di pasar!</div>
-<div class="nampan" id="tray4"><span style="color:#aaa;font-size:11px">Nampan kosong...</span></div>
-<div class="menuJejer" id="menuJejer4"></div>
-<div class="aksi"><button class="serveBtn" id="serve4" onclick="kasih(4)" disabled>🍽️ KASIH KE PEMBELI</button><button class="clearBtn" onclick="hapus(4)">🗑️</button></div>
-</div>
-
-<div id="laporan">
-<h3>📊 LAPORAN WARUNG HARI INI</h3>
-<p id="laporanText">Belum ada penjualan. Beli stok dulu di pasar atas, terus jualan!</p>
-<p>💡 Tips Warung Nyata: Jangan sampai stok habis pas pelanggan dateng! Beli stok yang laris aja biar cepet untung!</p>
-<button onclick="resetWarung()" style="background:#999;color:#fff;border:0;padding:7px 12px;border-radius:20px;font-weight:900">🔄 Mulai Lagi Dari Modal Rp 50.000</button>
-</div>
-<div style="font-size:10px;color:#fff;padding:8px">AIDIL Synowski • V15 JUAL BELI • Saketi - Pandeglang - Banten • Tanpa Level, Langsung Jualan!</div>
+<div class="footer">Warung Aidil POS • Dibuat oleh AIDIL Synowski • Saketi - Pandeglang - Banten • V16 Professional</div>
 
 <script>
 var coins=50000,served=0,totalUntung=0,totalJual=0;
+var WARUNG_INFO=[
+{name:'Warung Aidil',desc:'Mie • Nasi Goreng • Telur',icon:'🍳',color:'#FFF7ED',badge:'Buka'},
+{name:'Warung Synowski',desc:'Seafood Pantai • Udang • Ikan',icon:'🦐',color:'#ECFEFF',badge:'Buka'},
+{name:'Warung Pandeglang',desc:'Sate • Bakso • Soto • Cilok',icon:'🍢',color:'#FAF5FF',badge:'Buka'},
+{name:'Warung Malam',desc:'Ayam • Burger • Pizza • Kopi',icon:'🌙',color:'#EEF2FF',badge:'Buka Malam'},
+{name:'Warung Es Krim',desc:'Es Krim • Cupcake • Boba',icon:'🍦',color:'#FDF2F8',badge:'Buka'}
+];
 var BARANG=[
 {w:0,e:'🍳',n:'Telur Ceplok',beli:3000,jual:5000,stok:0},
 {w:0,e:'🍜',n:'Mie Goreng',beli:5000,jual:8000,stok:0},
@@ -204,7 +172,7 @@ var BARANG=[
 {w:3,e:'🍕',n:'Pizza',beli:12000,jual:20000,stok:0},
 {w:3,e:'☕',n:'Kopi Susu',beli:3000,jual:6000,stok:0},
 {w:3,e:'🍔',n:'Burger',beli:9000,jual:15000,stok:0},
-{w:3,e:'🍟',n:'Kentang',beli:4000,jual:8000,stok:0},
+{w:3,e:'🍟',n:'Kentang Goreng',beli:4000,jual:8000,stok:0},
 {w:4,e:'🍦',n:'Es Krim',beli:4000,jual:8000,stok:0},
 {w:4,e:'🧁',n:'Cupcake',beli:4000,jual:7000,stok:0},
 {w:4,e:'🍰',n:'Kue',beli:6000,jual:10000,stok:0},
@@ -215,95 +183,135 @@ var BARANG=[
 var trays=[[],[],[],[],[]];
 var orders=[[],[],[],[],[]];
 var customers=['👧','👦','👵','👴','👩','🧑','👱‍♀️','🧔','👶','🧕'];
-function fmt(n){return n.toLocaleString('id-ID');}
+var filter='all';
+function fmt(n){return 'Rp '+n.toLocaleString('id-ID');}
+function filterWarung(v,el){
+  filter=v;
+  var tabs=document.querySelectorAll('.tab');
+  for(var i=0;i<tabs.length;i++){tabs[i].classList.remove('active');}
+  el.classList.add('active');
+  renderWarung();
+}
 function update(){
-  document.getElementById('coins').textContent='Rp '+fmt(coins);
-  document.getElementById('served').textContent=served;
-  var totalStok=0;for(var i=0;i<BARANG.length;i++){totalStok+=BARANG[i].stok;}
-  document.getElementById('totalStok').textContent=totalStok;
-  document.getElementById('untung').textContent='Rp '+fmt(totalUntung);
-  document.getElementById('laporanText').textContent='Total Pelanggan: '+served+' • Total Penjualan: Rp '+fmt(totalJual)+' • Total Untung Bersih: Rp '+fmt(totalUntung)+' • Duit Sekarang: Rp '+fmt(coins);
+  document.getElementById('coins').textContent=fmt(coins);
+  document.getElementById('served').textContent=served+' Orang';
+  var ts=0;for(var i=0;i<BARANG.length;i++){ts+=BARANG[i].stok;}
+  document.getElementById('totalStok').textContent=ts+' Item';
+  document.getElementById('untung').textContent=fmt(totalUntung);
+  document.getElementById('laporanText').textContent='Pelanggan dilayani: '+served+' • Total penjualan: '+fmt(totalJual)+' • Keuntungan bersih: '+fmt(totalUntung)+' • Saldo sekarang: '+fmt(coins);
   renderAll();
 }
 function renderAll(){
-  // PASAR
   var pg=document.getElementById('pasarGrid');pg.innerHTML='';
   for(var i=0;i<BARANG.length;i++){
     (function(idx){
       var b=BARANG[idx];
-      var d=document.createElement('div');d.className='pasarItem';
-      d.innerHTML='<div>'+b.e+'</div><b>'+b.n+'</b><span>Beli Rp '+fmt(b.beli)+'</span><br><span style="color:#999;font-size:9px">Stok: '+b.stok+'</span><br>';
-      var btn=document.createElement('button');btn.textContent='BELI +1';
+      var d=document.createElement('div');d.className='supplierCard';
+      d.innerHTML='<div class="thumb">'+b.e+'</div><b>'+b.n+'</b><div class="harga">Beli '+fmt(b.beli)+' • Jual '+fmt(b.jual)+'</div><div class="stok">Stok: '+b.stok+' • Untung '+fmt(b.jual-b.beli)+'</div>';
+      var btn=document.createElement('button');btn.textContent=coins<b.beli?'Saldo Kurang':'＋ Beli Stok';btn.disabled=coins<b.beli;
       btn.onclick=function(){beliStok(idx);};
       d.appendChild(btn);pg.appendChild(d);
     })(i);
   }
-  // PER WARUNG
+  renderWarung();
+}
+function renderWarung(){
+  var wrap=document.getElementById('listWarung');wrap.innerHTML='';
   for(var w=0;w<5;w++){
-    var et=document.getElementById('etalase'+w);et.innerHTML='';
-    var papan=document.getElementById('papan'+w);papan.innerHTML='';
-    var menu=document.getElementById('menuJejer'+w);menu.innerHTML='';
-    for(var j=0;j<BARANG.length;j++){
-      if(BARANG[j].w!==w)continue;
-      (function(idx,ww){
-        var b=BARANG[idx];
-        var eDiv=document.createElement('div');eDiv.className='etalaseItem'+(b.stok==0?' habis':'');
-        eDiv.innerHTML=b.e+'<i>x'+b.stok+'</i><span>'+b.n+'</span>';
-        et.appendChild(eDiv);
-        var row=document.createElement('div');row.className='papanRow';
-        row.innerHTML='<span>'+b.e+' '+b.n+'</span><b>Rp '+fmt(b.jual)+'</b>';
-        papan.appendChild(row);
-        var mb=document.createElement('button');mb.className='mbtn';mb.disabled=b.stok==0;
-        mb.innerHTML='<div>'+b.e+'</div><b>'+b.n+'</b><span>Jual Rp '+fmt(b.jual)+'</span><small>Stok: '+b.stok+' • Beli Rp '+fmt(b.beli)+'</small>';
-        mb.onclick=function(){masak(ww,idx);};
-        menu.appendChild(mb);
-      })(j,w);
-    }
+    if(filter!=='all' && filter!==w)continue;
+    (function(ww){
+      var info=WARUNG_INFO[ww];
+      var card=document.createElement('div');card.className='warungCard';
+      var head=document.createElement('div');head.className='warungHeader';
+      head.innerHTML='<div class="warungHeaderLeft"><div class="warungIcon" style="background:'+info.color+'">'+info.icon+'</div><div><h3>'+info.name+'</h3><p>'+info.desc+'</p></div></div><span class="statusBadge open">● '+info.badge+'</span>';
+      card.appendChild(head);
+      var body=document.createElement('div');body.className='warungBody';
+      var cust=document.createElement('div');cust.className='customerArea';
+      cust.innerHTML='<div class="customerAvatar" id="pel'+ww+'">👧</div><div style="font-size:11px;color:#6B7280;margin-top:4px">Pelanggan</div><div class="orderBubble"><small>Pesanan</small><span id="orderIcons'+ww+'">🍳 + 🍜</span><small id="orderText'+ww+'">Menunggu...</small></div>';
+      body.appendChild(cust);
+      var koki=document.createElement('div');koki.className='kokiArea';
+      koki.innerHTML='<div class="kokiRow"><span style="font-size:12px;color:#6B7280">Dapur • Kasir</span><span class="koki" id="koki'+ww+'">🧑‍🍳</span></div><div class="trayArea" id="tray'+ww+'"><span style="color:#9CA3AF;font-size:12px">Nampan kosong — pilih menu di bawah</span></div><div class="msgBar" id="msg'+ww+'">Beli stok dulu di Pasar Saketi, baru bisa melayani.</div>';
+      body.appendChild(koki);
+      card.appendChild(body);
+      var menu=document.createElement('div');menu.className='menuGrid';
+      for(var j=0;j<BARANG.length;j++){
+        if(BARANG[j].w!==ww)continue;
+        (function(idx){
+          var b=BARANG[idx];
+          var mb=document.createElement('button');mb.className='menuCard';mb.disabled=b.stok==0;
+          mb.innerHTML='<div class="thumb">'+b.e+'<span class="stokBadge">Stok '+b.stok+'</span></div><div class="info"><b>'+b.n+'</b><div class="hargaJual">'+fmt(b.jual)+'</div><div class="hargaBeli">Modal '+fmt(b.beli)+' • Untung '+fmt(b.jual-b.beli)+'</div></div>';
+          mb.onclick=function(){masak(ww,idx);};
+          menu.appendChild(mb);
+        })(j);
+      }
+      card.appendChild(menu);
+      var aksi=document.createElement('div');aksi.className='aksiRow';
+      var serve=document.createElement('button');serve.className='btnPrimary';serve.id='serve'+ww;serve.disabled=true;serve.textContent='🍽️  Serahkan Pesanan & Terima Pembayaran';
+      serve.onclick=function(){kasih(ww);};
+      var clr=document.createElement('button');clr.className='btnSecondary';clr.textContent='↺ Kosongkan';
+      clr.onclick=function(){hapus(ww);};
+      aksi.appendChild(serve);aksi.appendChild(clr);card.appendChild(aksi);
+      wrap.appendChild(card);
+    })(w);
+  }
+  // Re-attach dynamic texts after re-render (pelangganBaru will update via ids)
+  for(var k=0;k<5;k++){
+    var pel=document.getElementById('pel'+k);
+    if(pel && window['_pelEmoji'+k]){pel.textContent=window['_pelEmoji'+k];}
+    var ord=document.getElementById('orderIcons'+k);
+    if(ord && orders[k].length){ord.textContent=orders[k].map(function(ix){return BARANG[ix].e;}).join(' + ');}
+    var trayEl=document.getElementById('tray'+k);
+    if(trayEl){renderTray(k);}
+    var msgEl=document.getElementById('msg'+k);
+    if(msgEl && window['_msg'+k]){msgEl.textContent=window['_msg'+k];}
   }
 }
 function beliStok(idx){
   var b=BARANG[idx];
-  if(coins<b.beli){alert('Duit abis! Jual dulu stok yang ada biar dapet duit!');return;}
+  if(coins<b.beli){alert('Saldo tidak cukup. Jual stok yang ada dulu.');return;}
   coins-=b.beli;b.stok++;
-  document.getElementById('msg'+b.w).textContent='Beli '+b.n+' Rp '+fmt(b.beli)+'! Stok sekarang: '+b.stok;
+  window['_msg'+b.w]='Berhasil beli '+b.n+' seharga '+fmt(b.beli)+'. Stok sekarang: '+b.stok;
   update();
 }
 function pelangganBaru(idx){
   var c=customers[Math.floor(Math.random()*customers.length)];
+  window['_pelEmoji'+idx]=c;
   var pel=document.getElementById('pel'+idx);
-  pel.style.transition='none';pel.style.left='-50px';pel.textContent='🚶';
-  document.getElementById('orderText'+idx).textContent='Ada yang jalan...';
-  document.getElementById('orderIcons'+idx).textContent='🚶‍♂️💨';
-  document.getElementById('msg'+idx).textContent='Ada pelanggan jalan ke warung...';
-  setTimeout(function(){pel.classList.add('jalan');pel.style.transition='left 1.1s linear';pel.style.left='28%';},200+idx*150);
+  if(pel){pel.textContent='🚶';pel.classList.add('masuk');setTimeout(function(){pel.classList.remove('masuk');},900);}
+  window['_msg'+idx]='Pelanggan baru datang ke warung...';
+  var orderTextEl=document.getElementById('orderText'+idx);
+  if(orderTextEl){orderTextEl.textContent='Pelanggan jalan masuk...';}
+  var orderIconsEl=document.getElementById('orderIcons'+idx);
+  if(orderIconsEl){orderIconsEl.textContent='🚶‍♂️';}
   setTimeout(function(){
-    pel.classList.remove('jalan');pel.textContent=c;
+    var pel2=document.getElementById('pel'+idx);if(pel2){pel2.textContent=c;}
     orders[idx]=[];
     var list=[];for(var i=0;i<BARANG.length;i++){if(BARANG[i].w===idx)list.push(i);}
     var count=1+Math.floor(Math.random()*2);
     for(var k=0;k<count;k++){orders[idx].push(list[Math.floor(Math.random()*list.length)]);}
-    document.getElementById('orderText'+idx).textContent='AKU MAU INI...';
-    document.getElementById('orderIcons'+idx).textContent=orders[idx].map(function(ix){return BARANG[ix].e;}).join(' + ');
-    document.getElementById('msg'+idx).textContent='Pelanggan mau: '+orders[idx].map(function(ix){return BARANG[ix].n;}).join(', ')+'! Ambil dari etalase!';
+    var oi=document.getElementById('orderIcons'+idx);if(oi){oi.textContent=orders[idx].map(function(ix){return BARANG[ix].e;}).join(' + ');}
+    var ot=document.getElementById('orderText'+idx);if(ot){ot.textContent='Mau: '+orders[idx].map(function(ix){return BARANG[ix].n;}).join(', ');}
+    window['_msg'+idx]='Pelanggan memesan: '+orders[idx].map(function(ix){return BARANG[ix].n;}).join(', ')+'. Ambil dari menu di bawah.';
+    var msgEl=document.getElementById('msg'+idx);if(msgEl){msgEl.textContent=window['_msg'+idx];}
     trays[idx]=[];renderTray(idx);
-  },1400+idx*150);
+  },900);
 }
 function masak(wIdx,barangIdx){
   var b=BARANG[barangIdx];
-  if(b.stok<=0){document.getElementById('msg'+wIdx).textContent='Stok '+b.n+' habis! Beli dulu di pasar!';return;}
-  if(trays[wIdx].length>=3){document.getElementById('msg'+wIdx).textContent='Nampan penuh! Kasih dulu!';return;}
+  if(b.stok<=0){window['_msg'+wIdx]='Stok '+b.n+' habis. Beli dulu di Pasar Saketi.';var m=document.getElementById('msg'+wIdx);if(m)m.textContent=window['_msg'+wIdx];return;}
+  if(trays[wIdx].length>=3){window['_msg'+wIdx]='Nampan penuh. Serahkan dulu ke pelanggan.';var m2=document.getElementById('msg'+wIdx);if(m2)m2.textContent=window['_msg'+wIdx];return;}
   trays[wIdx].push(barangIdx);
-  document.getElementById('msg'+wIdx).textContent=b.n+' diambil dari etalase! Stok sisa: '+(b.stok-1)+' (belum dikurang, dikurang pas dikasih)';
-  var k=document.getElementById('koki'+wIdx);k.textContent='🥳';
-  setTimeout(function(){document.getElementById('koki'+wIdx).textContent='🧑‍🍳';},500);
+  window['_msg'+wIdx]=b.n+' ditambahkan ke nampan. Siap diserahkan.';
+  var mm=document.getElementById('msg'+wIdx);if(mm)mm.textContent=window['_msg'+wIdx];
+  var k=document.getElementById('koki'+wIdx);if(k){k.textContent='🥳';setTimeout(function(){var kk=document.getElementById('koki'+wIdx);if(kk)kk.textContent='🧑‍🍳';},500);}
   renderTray(wIdx);
 }
-function hapus(idx){trays[idx]=[];renderTray(idx);document.getElementById('msg'+idx).textContent='Nampan dibalikin ke etalase!';}
+function hapus(idx){trays[idx]=[];renderTray(idx);window['_msg'+idx]='Nampan dikosongkan. Menu dikembalikan.';var m=document.getElementById('msg'+idx);if(m)m.textContent=window['_msg'+idx];}
 function renderTray(idx){
-  var t=document.getElementById('tray'+idx);
-  if(trays[idx].length==0){t.innerHTML='<span style="color:#aaa;font-size:11px">Nampan kosong... Ambil dari etalase!</span>';}
+  var t=document.getElementById('tray'+idx);if(!t)return;
+  if(trays[idx].length==0){t.innerHTML='<span style="color:#9CA3AF;font-size:12px">Nampan kosong — pilih menu di bawah</span>';}
   else{t.innerHTML='';for(var i=0;i<trays[idx].length;i++){t.innerHTML+='<div class="tray-item">'+BARANG[trays[idx][i]].e+'</div>';}}
-  document.getElementById('serve'+idx).disabled=trays[idx].length==0;
+  var s=document.getElementById('serve'+idx);if(s)s.disabled=trays[idx].length==0;
 }
 function kasih(idx){
   if(trays[idx].length==0)return;
@@ -314,22 +322,22 @@ function kasih(idx){
     var totalJualWarung=0;var totalBeliWarung=0;
     for(var i=0;i<trays[idx].length;i++){var br=BARANG[trays[idx][i]];totalJualWarung+=br.jual;totalBeliWarung+=br.beli;br.stok--;}
     coins+=totalJualWarung;totalJual+=totalJualWarung;totalUntung+=(totalJualWarung-totalBeliWarung);served++;
-    document.getElementById('msg'+idx).textContent='YEAY! PELANGGAN BAYAR Rp '+fmt(totalJualWarung)+'! Untung Rp '+fmt(totalJualWarung-totalBeliWarung)+'! 💰';
-    document.getElementById('pel'+idx).textContent='😍';
+    window['_msg'+idx]='Pembayaran berhasil: '+fmt(totalJualWarung)+'. Keuntungan '+fmt(totalJualWarung-totalBeliWarung)+'. Terima kasih!';
+    var pel=document.getElementById('pel'+idx);if(pel)pel.textContent='😍';
   }else{
-    // Salah: pelanggan kecewa, barang dibalikin (tidak dikurang stok), tapi cuma dikasih uang receh 2000 karena kasihan
     coins+=2000;totalJual+=2000;served++;
-    document.getElementById('msg'+idx).textContent='Hmm bukan ini... Pelanggan kecewa, tapi tetep bayar Rp 2.000. Barang dibalikin!';
-    document.getElementById('pel'+idx).textContent='🙂';
+    window['_msg'+idx]='Pesanan tidak sesuai. Pelanggan tetap membayar Rp 2.000 sebagai ganti. Menu dikembalikan.';
+    var pel2=document.getElementById('pel'+idx);if(pel2)pel2.textContent='🙂';
   }
-  update();document.getElementById('serve'+idx).disabled=true;
+  update();
+  var s=document.getElementById('serve'+idx);if(s)s.disabled=true;
   setTimeout(function(){
-    var pel=document.getElementById('pel'+idx);pel.textContent='👋';document.getElementById('msg'+idx).textContent='Pelanggan pulang dadah... 👋';
-    setTimeout(function(){pel.classList.add('jalan');pel.style.transition='left 1.1s linear';pel.style.left='110%';},500);
-    setTimeout(function(){pel.classList.remove('jalan');pelangganBaru(idx);},1700);
+    var pel3=document.getElementById('pel'+idx);if(pel3)pel3.textContent='👋';
+    window['_msg'+idx]='Pelanggan selesai dan meninggalkan warung. Pelanggan baru akan datang.';
+    var m=document.getElementById('msg'+idx);if(m)m.textContent=window['_msg'+idx];
+    setTimeout(function(){pelangganBaru(idx);},1000);
   },1200);
 }
-function resetWarung(){if(confirm('Mulai lagi dari modal Rp 50.000?')){location.reload();}}
 update();
 for(var i=0;i<5;i++){pelangganBaru(i);}
 </script>

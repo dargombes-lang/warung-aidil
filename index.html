@@ -3,162 +3,275 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WARUNG AIDIL V13 - SEMUA WARUNG - by AIDIL Synowski</title>
+<title>WARUNG AIDIL V14 - WARUNG NYATA - by AIDIL Synowski</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0;background:#FFF3D6;font-family:Arial;text-align:center}
-body{overflow:auto}
-.top{background:#FF6B00;color:#fff;padding:8px;font-weight:900;font-size:18px;position:sticky;top:0;z-index:100}
-.top small{font-size:9px;color:#FFE0B2;display:block}
-.hud{display:flex;justify-content:space-around;background:#fff;padding:6px 2px;font-weight:800;font-size:13px;border-bottom:3px solid #FF6B00;position:sticky;top:36px;z-index:100}
-#hint{background:#FFE0B2;padding:6px;font-size:12px;font-weight:800}
-/* CONTAINER BISA SCROLL KANAN-KIRI */
-#semuaWarung{overflow-x:auto;overflow-y:auto;padding:8px}
-.warungCard{background:#fff;border:4px solid #FF6B00;border-radius:20px;margin:0 auto 14px;max-width:600px;overflow:hidden;text-align:left;min-width:320px}
-.warungHead{padding:8px 10px;color:#fff;font-weight:900;font-size:16px;display:flex;justify-content:space-between;align-items:center}
-.warungHead span{font-size:11px;background:rgba(0,0,0,.2);padding:3px 8px;border-radius:20px}
-.streetMini{height:110px;position:relative;overflow:hidden;background:linear-gradient(#FFE0B2,#FFF3D6)}
-.lantaiMini{position:absolute;bottom:0;width:100%;height:35px;background:#DEB887;border-top:4px solid #8D6E63}
-.gedungMini{position:absolute;right:5px;bottom:35px;font-size:48px;z-index:2}
-.kokiMini{position:absolute;right:22%;bottom:35px;font-size:42px;z-index:3}
-.pelangganMini{position:absolute;left:-60px;bottom:35px;font-size:50px;z-index:3}
-.pelangganMini.jalan{animation:jalanKaki .3s infinite alternate}
+body{margin:0;background:#8D6E63;font-family:Arial;text-align:center;padding-bottom:20px}
+.top{background:#B71C1C;color:#fff;padding:8px;font-weight:900;font-size:18px;position:sticky;top:0;z-index:100;box-shadow:0 3px 10px rgba(0,0,0,.4)}
+.top small{font-size:9px;color:#FFCDD2;display:block}
+.hud{display:flex;justify-content:space-around;background:#fff;padding:6px 2px;font-weight:800;font-size:13px;border-bottom:3px solid #B71C1C;position:sticky;top:36px;z-index:100}
+#jalanRaya{background:#555;height:28px;border-top:3px dashed #fff;border-bottom:3px dashed #fff;position:relative;overflow:hidden}
+#mobilJalan{position:absolute;top:2px;font-size:20px;animation:mobil 5s linear infinite}
+@keyframes mobil{from{left:100%}to{left:-20%}}
+#hint{background:#FFECB3;padding:6px;font-size:12px;font-weight:800}
+/* WARUNG NYATA */
+.warungNyata{max-width:620px;margin:12px auto;background:#FFF3D6;border-radius:8px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+/* ATAP SENG */
+.atap{background:repeating-linear-gradient(90deg,#B71C1C 0 30px,#8E0000 30px 60px);height:28px;position:relative}
+.atap:after{content:'🏠 WARUNG';position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:#FFD600;color:#333;font-size:10px;font-weight:900;padding:2px 12px;border-radius:10px;border:2px solid #333;white-space:nowrap}
+/* SPANDUK */
+.spanduk{padding:8px 6px;background:#FFD600;border-bottom:3px solid #333}
+.spanduk h2{margin:0;font-size:20px;color:#B71C1C}
+.spanduk p{margin:2px 0 0;font-size:11px;font-weight:700}
+/* DALEM WARUNG */
+.dalem{display:flex;gap:6px;padding:8px;background:#FFE0B2}
+.kiri{flex:1.2}
+.kanan{flex:1}
+/* ETALASE KACA - TEMPAT MAKANAN DIPAJANG KAYA WARUNG NASI */
+.etalase{background:#E3F2FD;border:4px solid #8D6E63;border-radius:10px;padding:6px;position:relative}
+.etalase:before{content:'ETALASE KACA';position:absolute;top:-9px;left:8px;background:#8D6E63;color:#fff;font-size:8px;padding:1px 6px;border-radius:8px}
+.etalaseGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:6px}
+.etalaseItem{background:#fff;border-radius:8px;padding:4px;font-size:28px;border:1px solid #ccc}
+.etalaseItem span{display:block;font-size:9px;font-weight:800}
+/* PELANGGAN + KOKI DI WARUNG */
+.orangRow{display:flex;justify-content:space-around;align-items:flex-end;margin-top:6px;background:#DEB887;border-radius:10px;padding:6px;position:relative;min-height:74px;overflow:hidden}
+.pelangganNyata{font-size:48px;position:absolute;left:-50px;bottom:6px}
+.pelangganNyata.jalan{animation:jalanKaki .3s infinite alternate}
 @keyframes jalanKaki{from{transform:rotate(-8deg)}to{transform:rotate(8deg) translateY(-4px)}}
-.balonMini{position:absolute;left:28%;top:8%;background:#fff;border:3px solid #FF6B00;border-radius:16px;padding:4px 8px;font-size:22px;z-index:4;min-width:110px;text-align:center}
-.balonMini b{display:block;font-size:9px;color:#333}
-.msgMini{padding:5px 10px;font-size:12px;font-weight:900;color:#2E7D32;min-height:18px;background:#FFF8E1}
-.trayMini{display:flex;gap:5px;min-height:44px;align-items:center;justify-content:center;background:#fff;padding:4px;border-top:2px dashed #FFCC80}
-.tray-item{font-size:30px;background:#FFF8E1;border-radius:10px;padding:2px 5px;border:2px dashed #FF6B00}
-/* MENU BISA SCROLL KANAN-KIRI */
-.menuScroll{display:flex;gap:8px;overflow-x:auto;padding:10px;background:#fff;scroll-snap-type:x mandatory}
-.mbtn{flex:0 0 90px;background:linear-gradient(#FFF176,#FFCA28);border:3px solid #FF6B00;border-radius:50%;aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;font-weight:900;cursor:pointer;scroll-snap-align:start;box-shadow:0 4px 0 #E65100}
-.mbtn:active{background:yellow;transform:translateY(3px)}
-.mbtn div{font-size:34px}
-.aksiMini{display:flex;gap:6px;justify-content:center;padding:8px;background:#FFE0B2}
-.serveBtn{background:#2E7D32;color:#fff;border:0;padding:11px 16px;border-radius:30px;font-weight:900;font-size:14px;flex:1}
+.kokiNyata{font-size:44px}
+.balonNyata{background:#fff;border:2px solid #B71C1C;border-radius:14px;padding:3px 6px;font-size:20px;position:absolute;left:28%;top:4px;min-width:110px;z-index:5}
+.balonNyata b{display:block;font-size:9px;color:#333}
+/* PAPAN MENU KAYA WARUNG SUNGGUHAN */
+.papanMenu{background:#333;color:#fff;border-radius:10px;padding:8px}
+.papanMenu h3{margin:0 0 6px;color:#FFD600;font-size:13px;border-bottom:1px dashed #FFD600;padding-bottom:4px}
+.papanRow{display:flex;justify-content:space-between;font-size:11px;padding:3px 0;border-bottom:1px dotted #555}
+.papanRow b{color:#FFD600}
+.msgNyata{padding:5px 8px;font-size:12px;font-weight:900;color:#2E7D32;background:#fff;border-top:2px solid #FFCC80;min-height:18px}
+/* NAMPAN + MENU DIJEJER KAYA WARUNG GORENGAN */
+.nampan{background:#fff;padding:6px;display:flex;justify-content:center;gap:5px;min-height:46px;align-items:center;border-top:2px dashed #ccc}
+.tray-item{font-size:32px;background:#FFF8E1;border-radius:10px;padding:2px 5px;border:2px dashed #B71C1C}
+.menuJejer{display:flex;gap:8px;overflow-x:auto;padding:10px;background:#fff;scroll-snap-type:x mandatory}
+.mbtn{flex:0 0 95px;background:#fff;border:2px solid #B71C1C;border-radius:12px;padding:6px 2px;cursor:pointer;scroll-snap-align:start;box-shadow:0 3px 0 #ccc}
+.mbtn:active{background:#FFECB3;transform:translateY(2px)}
+.mbtn div{font-size:36px}
+.mbtn b{display:block;font-size:11px}
+.mbtn span{font-size:10px;color:#B71C1C;font-weight:900}
+.aksi{display:flex;gap:6px;justify-content:center;padding:8px;background:#FFECB3}
+.serveBtn{background:#2E7D32;color:#fff;border:0;padding:11px 14px;border-radius:30px;font-weight:900;flex:1;font-size:14px}
 .serveBtn:disabled{background:#ccc}
-.clearBtn{background:#FF1744;color:#fff;border:0;padding:11px 12px;border-radius:30px;font-weight:900}
-#tokoBar{background:#fff;margin:8px;border-radius:15px;padding:10px;border:2px solid #FFCC80;max-width:600px;margin-left:auto;margin-right:auto}
-#tokoBar button{background:#FF6B00;color:#fff;border:0;padding:8px 12px;border-radius:20px;font-weight:900;margin:3px}
-.footer{font-size:10px;color:#999;padding:10px}
+.clearBtn{background:#B71C1C;color:#fff;border:0;padding:11px 12px;border-radius:30px;font-weight:900}
+.mejaKursi{font-size:28px;padding:2px}
+#tokoBar{background:#fff;margin:10px auto;max-width:620px;border-radius:12px;padding:10px;border:2px solid #FFCC80}
+#tokoBar button{background:#B71C1C;color:#fff;border:0;padding:8px 12px;border-radius:20px;font-weight:900;margin:3px}
 </style>
 </head>
 <body>
-<div class="top">🍳 WARUNG AIDIL V13 - SEMUA WARUNG 🍜<small>by AIDIL Synowski • SAKETI • SCROLL ATAS-BAWAH + KANAN-KIRI!</small></div>
+<div class="top">🏠 WARUNG AIDIL V14 - WARUNG NYATA 🏠<small>by AIDIL Synowski • SAKETI - PANDEGLANG - BANTEN • Kaya Warung Sungguhan!</small></div>
 <div class="hud"><span>⭐ <b id="stars">0</b></span><span>😊 <b id="served">0</b></span><span>💰 Rp <b id="coins">0</b></span><span>LV <b id="level">1</b></span><span>🔥 <b id="comboTxt">0</b></span></div>
-<div id="hint">👆 Geser ATAS-BAWAH buat liat semua warung! 👉 Geser KANAN-KIRI di menu bulat buat liat makanan lain!</div>
+<div id="jalanRaya"><div id="mobilJalan">🚗💨 🛵💨 🚚</div></div>
+<div id="hint">👆 Scroll ke BAWAH buat liat semua warung! 👉 Geser KANAN-KIRI di nampan gorengan buat liat menu lain!</div>
 
-<div id="semuaWarung">
-
-<!-- WARUNG 0 -->
-<div class="warungCard">
-<div class="warungHead" style="background:#FF6B00">🍳 WARUNG AIDIL <span>Warung 1</span></div>
-<div class="streetMini"><div class="lantaiMini"></div><div class="gedungMini">🏠</div><div class="kokiMini" id="koki0">🧑‍🍳</div><div class="pelangganMini" id="pel0">👧</div><div class="balonMini"><b id="orderText0">AKU MAU...</b><span id="orderIcons0">🍳 + 🍜</span></div></div>
-<div class="msgMini" id="msg0">Pelanggan udah duduk! Bikinin yuk!</div>
-<div class="trayMini" id="tray0"><span style="color:#aaa;font-size:11px">Nampan kosong...</span></div>
-<div class="menuScroll">
-<button class="mbtn" onclick="masak(0,'🍳','Telur Ceplok')"><div>🍳</div>Telur</button>
-<button class="mbtn" onclick="masak(0,'🍜','Mie Goreng')"><div>🍜</div>Mie</button>
-<button class="mbtn" onclick="masak(0,'🍵','Teh Manis')"><div>🍵</div>Teh</button>
-<button class="mbtn" onclick="masak(0,'🥤','Es Jeruk')"><div>🥤</div>Es Jeruk</button>
-<button class="mbtn" onclick="masak(0,'🍚','Nasi Goreng')"><div>🍚</div>Nasi</button>
-<button class="mbtn" onclick="masak(0,'🍩','Donat')"><div>🍩</div>Donat</button>
-<button class="mbtn" onclick="masak(0,'🥚','Telur Dadar')"><div>🥚</div>Dadar</button>
-<button class="mbtn" onclick="masak(0,'🍞','Roti Bakar')"><div>🍞</div>Roti</button>
+<!-- ============ WARUNG 1 - AIDIL ============ -->
+<div class="warungNyata">
+<div class="atap"></div>
+<div class="spanduk"><h2>🍳 WARUNG AIDIL 🍜</h2><p>Mie Goreng • Nasi Goreng • Telur Ceplok • Teh Manis - BUKA 24 JAM!</p></div>
+<div class="dalem">
+<div class="kiri">
+<div class="etalase"><div class="etalaseGrid">
+<div class="etalaseItem">🍳<span>Telur 5rb</span></div><div class="etalaseItem">🍜<span>Mie 8rb</span></div><div class="etalaseItem">🍚<span>Nasi 10rb</span></div>
+<div class="etalaseItem">🍩<span>Donat 5rb</span></div><div class="etalaseItem">🥤<span>Es 5rb</span></div><div class="etalaseItem">🍵<span>Teh 3rb</span></div>
+</div></div>
+<div class="orangRow"><div class="pelangganNyata" id="pel0">👧</div><div class="balonNyata"><b id="orderText0">AKU MAU...</b><span id="orderIcons0">🍳 + 🍜</span></div><div class="kokiNyata" id="koki0">🧑‍🍳</div><div style="font-size:28px">🪑</div></div>
+<div class="mejaKursi">🪑 🍽️ 🪑 🍽️ 🪑 • Meja Plastik Warung</div>
 </div>
-<div class="aksiMini"><button class="serveBtn" id="serve0" onclick="kasih(0)" disabled>🍽️ KASIH KE PEMBELI</button><button class="clearBtn" onclick="hapus(0)">🗑️</button></div>
+<div class="kanan">
+<div class="papanMenu"><h3>📋 DAFTAR MENU</h3>
+<div class="papanRow"><span>🍳 Telur Ceplok</span><b>Rp 5rb</b></div>
+<div class="papanRow"><span>🍜 Mie Goreng</span><b>Rp 8rb</b></div>
+<div class="papanRow"><span>🍚 Nasi Goreng</span><b>Rp 10rb</b></div>
+<div class="papanRow"><span>🍩 Donat Manis</span><b>Rp 5rb</b></div>
+<div class="papanRow"><span>🍵 Teh Manis</span><b>Rp 3rb</b></div>
+<div class="papanRow"><span>🥤 Es Jeruk</span><b>Rp 5rb</b></div>
 </div>
-
-<!-- WARUNG 1 -->
-<div class="warungCard" style="border-color:#0097A7">
-<div class="warungHead" style="background:#0097A7">🦐 WARUNG SYNOWSKI - PANTAI <span>Warung 2</span></div>
-<div class="streetMini" style="background:linear-gradient(#B3E5FC,#FFF3D6)"><div class="lantaiMini" style="background:#FFE0B2"></div><div class="gedungMini">🏖️</div><div class="kokiMini" id="koki1">🧑‍🍳</div><div class="pelangganMini" id="pel1">👦</div><div class="balonMini" style="border-color:#0097A7"><b id="orderText1">AKU MAU...</b><span id="orderIcons1">🦐 + 🐟</span></div></div>
-<div class="msgMini" id="msg1">Pelanggan pantai datang!</div>
-<div class="trayMini" id="tray1"><span style="color:#aaa;font-size:11px">Nampan kosong...</span></div>
-<div class="menuScroll">
-<button class="mbtn" style="border-color:#0097A7" onclick="masak(1,'🦐','Udang Goreng')"><div>🦐</div>Udang</button>
-<button class="mbtn" style="border-color:#0097A7" onclick="masak(1,'🐟','Ikan Bakar')"><div>🐟</div>Ikan</button>
-<button class="mbtn" style="border-color:#0097A7" onclick="masak(1,'🦀','Kepiting')"><div>🦀</div>Kepiting</button>
-<button class="mbtn" style="border-color:#0097A7" onclick="masak(1,'🥥','Es Kelapa')"><div>🥥</div>Kelapa</button>
-<button class="mbtn" style="border-color:#0097A7" onclick="masak(1,'🍤','Udang Crispy')"><div>🍤</div>Crispy</button>
-<button class="mbtn" style="border-color:#0097A7" onclick="masak(1,'🍹','Jus Pantai')"><div>🍹</div>Jus</button>
-<button class="mbtn" style="border-color:#0097A7" onclick="masak(1,'🦑','Cumi Goreng')"><div>🦑</div>Cumi</button>
-<button class="mbtn" style="border-color:#0097A7" onclick="masak(1,'🐙','Gurita')"><div>🐙</div>Gurita</button>
 </div>
-<div class="aksiMini"><button class="serveBtn" id="serve1" onclick="kasih(1)" disabled>🍽️ KASIH KE PEMBELI</button><button class="clearBtn" onclick="hapus(1)">🗑️</button></div>
 </div>
-
-<!-- WARUNG 2 -->
-<div class="warungCard" style="border-color:#7B1FA2">
-<div class="warungHead" style="background:#7B1FA2">🍢 WARUNG PANDEGLANG <span>Warung 3</span></div>
-<div class="streetMini"><div class="lantaiMini"></div><div class="gedungMini">🏯</div><div class="kokiMini" id="koki2">🧑‍🍳</div><div class="pelangganMini" id="pel2">👵</div><div class="balonMini" style="border-color:#7B1FA2"><b id="orderText2">AKU MAU...</b><span id="orderIcons2">🍢 + 🍲</span></div></div>
-<div class="msgMini" id="msg2">Pelanggan Pandeglang datang!</div>
-<div class="trayMini" id="tray2"><span style="color:#aaa;font-size:11px">Nampan kosong...</span></div>
-<div class="menuScroll">
-<button class="mbtn" style="border-color:#7B1FA2" onclick="masak(2,'🍢','Sate Ayam')"><div>🍢</div>Sate</button>
-<button class="mbtn" style="border-color:#7B1FA2" onclick="masak(2,'🍲','Bakso')"><div>🍲</div>Bakso</button>
-<button class="mbtn" style="border-color:#7B1FA2" onclick="masak(2,'🥘','Soto')"><div>🥘</div>Soto</button>
-<button class="mbtn" style="border-color:#7B1FA2" onclick="masak(2,'🧋','Es Teh Jumbo')"><div>🧋</div>Es Teh</button>
-<button class="mbtn" style="border-color:#7B1FA2" onclick="masak(2,'🍡','Cilok')"><div>🍡</div>Cilok</button>
-<button class="mbtn" style="border-color:#7B1FA2" onclick="masak(2,'🥟','Siomay')"><div>🥟</div>Siomay</button>
-<button class="mbtn" style="border-color:#7B1FA2" onclick="masak(2,'🍗','Ayam Geprek')"><div>🍗</div>Geprek</button>
-<button class="mbtn" style="border-color:#7B1FA2" onclick="masak(2,'🥙','Lontong')"><div>🥙</div>Lontong</button>
+<div class="msgNyata" id="msg0">Pelanggan udah duduk di kursi plastik! Bikinin yuk!</div>
+<div class="nampan" id="tray0"><span style="color:#aaa;font-size:11px">Nampan kosong... Ambil makanan dari etalase!</span></div>
+<div class="menuJejer">
+<button class="mbtn" onclick="masak(0,'🍳','Telur Ceplok')"><div>🍳</div><b>Telur Ceplok</b><span>Rp 5.000</span></button>
+<button class="mbtn" onclick="masak(0,'🍜','Mie Goreng')"><div>🍜</div><b>Mie Goreng</b><span>Rp 8.000</span></button>
+<button class="mbtn" onclick="masak(0,'🍵','Teh Manis')"><div>🍵</div><b>Teh Manis</b><span>Rp 3.000</span></button>
+<button class="mbtn" onclick="masak(0,'🥤','Es Jeruk')"><div>🥤</div><b>Es Jeruk</b><span>Rp 5.000</span></button>
+<button class="mbtn" onclick="masak(0,'🍚','Nasi Goreng')"><div>🍚</div><b>Nasi Goreng</b><span>Rp 10.000</span></button>
+<button class="mbtn" onclick="masak(0,'🍩','Donat')"><div>🍩</div><b>Donat Manis</b><span>Rp 5.000</span></button>
+<button class="mbtn" onclick="masak(0,'🥚','Telur Dadar')"><div>🥚</div><b>Telur Dadar</b><span>Rp 6.000</span></button>
+<button class="mbtn" onclick="masak(0,'🍞','Roti Bakar')"><div>🍞</div><b>Roti Bakar</b><span>Rp 7.000</span></button>
 </div>
-<div class="aksiMini"><button class="serveBtn" id="serve2" onclick="kasih(2)" disabled>🍽️ KASIH KE PEMBELI</button><button class="clearBtn" onclick="hapus(2)">🗑️</button></div>
+<div class="aksi"><button class="serveBtn" id="serve0" onclick="kasih(0)" disabled>🍽️ KASIH KE PEMBELI</button><button class="clearBtn" onclick="hapus(0)">🗑️</button></div>
 </div>
 
-<!-- WARUNG 3 -->
-<div class="warungCard" style="border-color:#283593">
-<div class="warungHead" style="background:#283593">🌙 WARUNG MALAM <span>Warung 4</span></div>
-<div class="streetMini" style="background:linear-gradient(#1A237E,#FFE0B2)"><div class="lantaiMini"></div><div class="gedungMini">🌙</div><div class="kokiMini" id="koki3">🧑‍🍳</div><div class="pelangganMini" id="pel3">🧔</div><div class="balonMini" style="border-color:#283593"><b id="orderText3">AKU MAU...</b><span id="orderIcons3">🍗 + 🍕</span></div></div>
-<div class="msgMini" id="msg3">Warung malam buka!</div>
-<div class="trayMini" id="tray3"><span style="color:#aaa;font-size:11px">Nampan kosong...</span></div>
-<div class="menuScroll">
-<button class="mbtn" style="border-color:#283593" onclick="masak(3,'🍗','Ayam Goreng')"><div>🍗</div>Ayam</button>
-<button class="mbtn" style="border-color:#283593" onclick="masak(3,'🌭','Hotdog')"><div>🌭</div>Hotdog</button>
-<button class="mbtn" style="border-color:#283593" onclick="masak(3,'🍕','Pizza')"><div>🍕</div>Pizza</button>
-<button class="mbtn" style="border-color:#283593" onclick="masak(3,'☕','Kopi Susu')"><div>☕</div>Kopi</button>
-<button class="mbtn" style="border-color:#283593" onclick="masak(3,'🍔','Burger')"><div>🍔</div>Burger</button>
-<button class="mbtn" style="border-color:#283593" onclick="masak(3,'🍟','Kentang')"><div>🍟</div>Kentang</button>
-<button class="mbtn" style="border-color:#283593" onclick="masak(3,'🌮','Taco')"><div>🌮</div>Taco</button>
-<button class="mbtn" style="border-color:#283593" onclick="masak(3,'🍿','Popcorn')"><div>🍿</div>Popcorn</button>
+<!-- ============ WARUNG 2 - SYNOWSKI PANTAI ============ -->
+<div class="warungNyata" style="border:3px solid #0097A7">
+<div class="atap" style="background:repeating-linear-gradient(90deg,#0097A7 0 30px,#006064 30px 60px)"></div>
+<div class="spanduk" style="background:#B3E5FC"><h2 style="color:#006064">🦐 WARUNG SYNOWSKI 🐟</h2><p>Seafood Pantai Saketi • Udang • Ikan Bakar • Es Kelapa - FRESH DARI LAUT!</p></div>
+<div class="dalem">
+<div class="kiri">
+<div class="etalase" style="border-color:#0097A7"><div class="etalaseGrid">
+<div class="etalaseItem">🦐<span>Udang 15rb</span></div><div class="etalaseItem">🐟<span>Ikan 12rb</span></div><div class="etalaseItem">🦀<span>Kepiting 20rb</span></div>
+<div class="etalaseItem">🥥<span>Kelapa 8rb</span></div><div class="etalaseItem">🍤<span>Crispy 10rb</span></div><div class="etalaseItem">🍹<span>Jus 7rb</span></div>
+</div></div>
+<div class="orangRow"><div class="pelangganNyata" id="pel1">👦</div><div class="balonNyata" style="border-color:#0097A7"><b id="orderText1">AKU MAU...</b><span id="orderIcons1">🦐 + 🐟</span></div><div class="kokiNyata" id="koki1">🧑‍🍳</div><div style="font-size:28px">🏖️</div></div>
+<div class="mejaKursi">🏖️ ⛱️ 🪑 • Duduk di pinggir pantai!</div>
 </div>
-<div class="aksiMini"><button class="serveBtn" id="serve3" onclick="kasih(3)" disabled>🍽️ KASIH KE PEMBELI</button><button class="clearBtn" onclick="hapus(3)">🗑️</button></div>
+<div class="kanan">
+<div class="papanMenu"><h3 style="color:#80DEEA">📋 MENU PANTAI</h3>
+<div class="papanRow"><span>🦐 Udang Goreng</span><b>Rp 15rb</b></div>
+<div class="papanRow"><span>🐟 Ikan Bakar</span><b>Rp 12rb</b></div>
+<div class="papanRow"><span>🦀 Kepiting</span><b>Rp 20rb</b></div>
+<div class="papanRow"><span>🥥 Es Kelapa</span><b>Rp 8rb</b></div>
+<div class="papanRow"><span>🍤 Udang Crispy</span><b>Rp 10rb</b></div>
+<div class="papanRow"><span>🍹 Jus Pantai</span><b>Rp 7rb</b></div>
+</div>
+</div>
+</div>
+<div class="msgNyata" id="msg1">Pelanggan pantai datang!</div>
+<div class="nampan" id="tray1"><span style="color:#aaa;font-size:11px">Nampan kosong...</span></div>
+<div class="menuJejer">
+<button class="mbtn" style="border-color:#0097A7" onclick="masak(1,'🦐','Udang Goreng')"><div>🦐</div><b>Udang Goreng</b><span>Rp 15.000</span></button>
+<button class="mbtn" style="border-color:#0097A7" onclick="masak(1,'🐟','Ikan Bakar')"><div>🐟</div><b>Ikan Bakar</b><span>Rp 12.000</span></button>
+<button class="mbtn" style="border-color:#0097A7" onclick="masak(1,'🦀','Kepiting')"><div>🦀</div><b>Kepiting</b><span>Rp 20.000</span></button>
+<button class="mbtn" style="border-color:#0097A7" onclick="masak(1,'🥥','Es Kelapa')"><div>🥥</div><b>Es Kelapa</b><span>Rp 8.000</span></button>
+<button class="mbtn" style="border-color:#0097A7" onclick="masak(1,'🍤','Udang Crispy')"><div>🍤</div><b>Udang Crispy</b><span>Rp 10.000</span></button>
+<button class="mbtn" style="border-color:#0097A7" onclick="masak(1,'🍹','Jus Pantai')"><div>🍹</div><b>Jus Pantai</b><span>Rp 7.000</span></button>
+<button class="mbtn" style="border-color:#0097A7" onclick="masak(1,'🦑','Cumi Goreng')"><div>🦑</div><b>Cumi Goreng</b><span>Rp 14.000</span></button>
+<button class="mbtn" style="border-color:#0097A7" onclick="masak(1,'🐙','Gurita')"><div>🐙</div><b>Gurita Bakar</b><span>Rp 18.000</span></button>
+</div>
+<div class="aksi"><button class="serveBtn" id="serve1" onclick="kasih(1)" disabled>🍽️ KASIH KE PEMBELI</button><button class="clearBtn" onclick="hapus(1)">🗑️</button></div>
 </div>
 
-<!-- WARUNG 4 -->
-<div class="warungCard" style="border-color:#EC407A">
-<div class="warungHead" style="background:#EC407A">🍦 WARUNG ES KRIM <span>Warung 5</span></div>
-<div class="streetMini" style="background:linear-gradient(#F8BBD0,#FFF3D6)"><div class="lantaiMini" style="background:#FCE4EC"></div><div class="gedungMini">🍦</div><div class="kokiMini" id="koki4">🧑‍🍳</div><div class="pelangganMini" id="pel4">👶</div><div class="balonMini" style="border-color:#EC407A"><b id="orderText4">AKU MAU...</b><span id="orderIcons4">🍦 + 🧁</span></div></div>
-<div class="msgMini" id="msg4">Anak-anak suka es krim!</div>
-<div class="trayMini" id="tray4"><span style="color:#aaa;font-size:11px">Nampan kosong...</span></div>
-<div class="menuScroll">
-<button class="mbtn" style="border-color:#EC407A" onclick="masak(4,'🍦','Es Krim')"><div>🍦</div>Es Krim</button>
-<button class="mbtn" style="border-color:#EC407A" onclick="masak(4,'🧁','Cupcake')"><div>🧁</div>Cupcake</button>
-<button class="mbtn" style="border-color:#EC407A" onclick="masak(4,'🍰','Kue')"><div>🍰</div>Kue</button>
-<button class="mbtn" style="border-color:#EC407A" onclick="masak(4,'🥤','Boba')"><div>🥤</div>Boba</button>
-<button class="mbtn" style="border-color:#EC407A" onclick="masak(4,'🍫','Coklat')"><div>🍫</div>Coklat</button>
-<button class="mbtn" style="border-color:#EC407A" onclick="masak(4,'🍭','Permen')"><div>🍭</div>Permen</button>
-<button class="mbtn" style="border-color:#EC407A" onclick="masak(4,'🍩','Donat Pink')"><div>🍩</div>Donat Pink</button>
-<button class="mbtn" style="border-color:#EC407A" onclick="masak(4,'🧋','Es Teh Pink')"><div>🧋</div>Teh Pink</button>
+<!-- ============ WARUNG 3 - PANDEGLANG ============ -->
+<div class="warungNyata" style="border:3px solid #7B1FA2">
+<div class="atap" style="background:repeating-linear-gradient(90deg,#7B1FA2 0 30px,#4A148C 30px 60px)"></div>
+<div class="spanduk" style="background:#E1BEE7"><h2 style="color:#4A148C">🍢 WARUNG PANDEGLANG 🍲</h2><p>Sate • Bakso • Soto • Cilok - KHAS PANDEGLANG ASLI!</p></div>
+<div class="dalem">
+<div class="kiri">
+<div class="etalase" style="border-color:#7B1FA2"><div class="etalaseGrid">
+<div class="etalaseItem">🍢<span>Sate 10rb</span></div><div class="etalaseItem">🍲<span>Bakso 12rb</span></div><div class="etalaseItem">🥘<span>Soto 10rb</span></div>
+<div class="etalaseItem">🍡<span>Cilok 5rb</span></div><div class="etalaseItem">🥟<span>Siomay 8rb</span></div><div class="etalaseItem">🧋<span>Es Teh 5rb</span></div>
+</div></div>
+<div class="orangRow"><div class="pelangganNyata" id="pel2">👵</div><div class="balonNyata" style="border-color:#7B1FA2"><b id="orderText2">AKU MAU...</b><span id="orderIcons2">🍢 + 🍲</span></div><div class="kokiNyata" id="koki2">🧑‍🍳</div><div style="font-size:28px">🏯</div></div>
+<div class="mejaKursi">🪑 🍽️ 🪑 • Warung lesehan Pandeglang</div>
 </div>
-<div class="aksiMini"><button class="serveBtn" id="serve4" onclick="kasih(4)" disabled>🍽️ KASIH KE PEMBELI</button><button class="clearBtn" onclick="hapus(4)">🗑️</button></div>
+<div class="kanan">
+<div class="papanMenu"><h3 style="color:#CE93D8">📋 MENU PANDEGLANG</h3>
+<div class="papanRow"><span>🍢 Sate Ayam</span><b>Rp 10rb</b></div>
+<div class="papanRow"><span>🍲 Bakso</span><b>Rp 12rb</b></div>
+<div class="papanRow"><span>🥘 Soto</span><b>Rp 10rb</b></div>
+<div class="papanRow"><span>🍡 Cilok</span><b>Rp 5rb</b></div>
+<div class="papanRow"><span>🥟 Siomay</span><b>Rp 8rb</b></div>
+<div class="papanRow"><span>🧋 Es Teh Jumbo</span><b>Rp 5rb</b></div>
+</div>
+</div>
+</div>
+<div class="msgNyata" id="msg2">Pelanggan Pandeglang datang!</div>
+<div class="nampan" id="tray2"><span style="color:#aaa;font-size:11px">Nampan kosong...</span></div>
+<div class="menuJejer">
+<button class="mbtn" style="border-color:#7B1FA2" onclick="masak(2,'🍢','Sate Ayam')"><div>🍢</div><b>Sate Ayam</b><span>Rp 10.000</span></button>
+<button class="mbtn" style="border-color:#7B1FA2" onclick="masak(2,'🍲','Bakso')"><div>🍲</div><b>Bakso</b><span>Rp 12.000</span></button>
+<button class="mbtn" style="border-color:#7B1FA2" onclick="masak(2,'🥘','Soto')"><div>🥘</div><b>Soto</b><span>Rp 10.000</span></button>
+<button class="mbtn" style="border-color:#7B1FA2" onclick="masak(2,'🧋','Es Teh Jumbo')"><div>🧋</div><b>Es Teh Jumbo</b><span>Rp 5.000</span></button>
+<button class="mbtn" style="border-color:#7B1FA2" onclick="masak(2,'🍡','Cilok')"><div>🍡</div><b>Cilok</b><span>Rp 5.000</span></button>
+<button class="mbtn" style="border-color:#7B1FA2" onclick="masak(2,'🥟','Siomay')"><div>🥟</div><b>Siomay</b><span>Rp 8.000</span></button>
+<button class="mbtn" style="border-color:#7B1FA2" onclick="masak(2,'🍗','Ayam Geprek')"><div>🍗</div><b>Ayam Geprek</b><span>Rp 13.000</span></button>
+<button class="mbtn" style="border-color:#7B1FA2" onclick="masak(2,'🥙','Lontong')"><div>🥙</div><b>Lontong</b><span>Rp 7.000</span></button>
+</div>
+<div class="aksi"><button class="serveBtn" id="serve2" onclick="kasih(2)" disabled>🍽️ KASIH KE PEMBELI</button><button class="clearBtn" onclick="hapus(2)">🗑️</button></div>
 </div>
 
+<!-- ============ WARUNG 4 - MALAM ============ -->
+<div class="warungNyata" style="border:3px solid #283593">
+<div class="atap" style="background:repeating-linear-gradient(90deg,#283593 0 30px,#1A237E 30px 60px)"></div>
+<div class="spanduk" style="background:#C5CAE9"><h2 style="color:#1A237E">🌙 WARUNG MALAM 🌭</h2><p>Buka Malam! Ayam Goreng • Burger • Pizza • Kopi - NONGKRONG MALAM!</p></div>
+<div class="dalem">
+<div class="kiri">
+<div class="etalase" style="border-color:#283593"><div class="etalaseGrid">
+<div class="etalaseItem">🍗<span>Ayam 12rb</span></div><div class="etalaseItem">🍔<span>Burger 15rb</span></div><div class="etalaseItem">🍕<span>Pizza 20rb</span></div>
+<div class="etalaseItem">☕<span>Kopi 6rb</span></div><div class="etalaseItem">🍟<span>Kentang 8rb</span></div><div class="etalaseItem">🌭<span>Hotdog 10rb</span></div>
+</div></div>
+<div class="orangRow"><div class="pelangganNyata" id="pel3">🧔</div><div class="balonNyata" style="border-color:#283593"><b id="orderText3">AKU MAU...</b><span id="orderIcons3">🍗 + 🍕</span></div><div class="kokiNyata" id="koki3">🧑‍🍳</div><div style="font-size:28px">💡</div></div>
+<div class="mejaKursi">💡 🪑 🍽️ • Lampu terang buat nongkrong</div>
+</div>
+<div class="kanan">
+<div class="papanMenu"><h3 style="color:#9FA8DA">📋 MENU MALAM</h3>
+<div class="papanRow"><span>🍗 Ayam Goreng</span><b>Rp 12rb</b></div>
+<div class="papanRow"><span>🍔 Burger</span><b>Rp 15rb</b></div>
+<div class="papanRow"><span>🍕 Pizza</span><b>Rp 20rb</b></div>
+<div class="papanRow"><span>☕ Kopi Susu</span><b>Rp 6rb</b></div>
+<div class="papanRow"><span>🍟 Kentang</span><b>Rp 8rb</b></div>
+<div class="papanRow"><span>🌭 Hotdog</span><b>Rp 10rb</b></div>
+</div>
+</div>
+</div>
+<div class="msgNyata" id="msg3">Warung malam buka!</div>
+<div class="nampan" id="tray3"><span style="color:#aaa;font-size:11px">Nampan kosong...</span></div>
+<div class="menuJejer">
+<button class="mbtn" style="border-color:#283593" onclick="masak(3,'🍗','Ayam Goreng')"><div>🍗</div><b>Ayam Goreng</b><span>Rp 12.000</span></button>
+<button class="mbtn" style="border-color:#283593" onclick="masak(3,'🌭','Hotdog')"><div>🌭</div><b>Hotdog</b><span>Rp 10.000</span></button>
+<button class="mbtn" style="border-color:#283593" onclick="masak(3,'🍕','Pizza')"><div>🍕</div><b>Pizza</b><span>Rp 20.000</span></button>
+<button class="mbtn" style="border-color:#283593" onclick="masak(3,'☕','Kopi Susu')"><div>☕</div><b>Kopi Susu</b><span>Rp 6.000</span></button>
+<button class="mbtn" style="border-color:#283593" onclick="masak(3,'🍔','Burger')"><div>🍔</div><b>Burger</b><span>Rp 15.000</span></button>
+<button class="mbtn" style="border-color:#283593" onclick="masak(3,'🍟','Kentang')"><div>🍟</div><b>Kentang</b><span>Rp 8.000</span></button>
+<button class="mbtn" style="border-color:#283593" onclick="masak(3,'🌮','Taco')"><div>🌮</div><b>Taco</b><span>Rp 11.000</span></button>
+<button class="mbtn" style="border-color:#283593" onclick="masak(3,'🍿','Popcorn')"><div>🍿</div><b>Popcorn</b><span>Rp 7.000</span></button>
+</div>
+<div class="aksi"><button class="serveBtn" id="serve3" onclick="kasih(3)" disabled>🍽️ KASIH KE PEMBELI</button><button class="clearBtn" onclick="hapus(3)">🗑️</button></div>
 </div>
 
-<div id="tokoBar"><h3 style="margin:0;color:#FF6B00">🛒 TOKO WARUNG - Dekor: <span id="dekor">-</span></h3><button onclick="beli('🪑','Meja',20000)">🪑 Meja 20rb</button><button onclick="beli('💡','Lampu',30000)">💡 Lampu 30rb</button><button onclick="beli('🏆','Piala',100000)">🏆 Piala 100rb</button><button onclick="beli('🎪','Tenda',80000)">🎪 Tenda 80rb</button></div>
-<div class="footer">AIDIL Synowski • V13 SEMUA WARUNG • Scroll Atas-Bawah + Kanan-Kiri</div>
+<!-- ============ WARUNG 5 - ES KRIM ============ -->
+<div class="warungNyata" style="border:3px solid #EC407A">
+<div class="atap" style="background:repeating-linear-gradient(90deg,#EC407A 0 30px,#AD1457 30px 60px)"></div>
+<div class="spanduk" style="background:#F8BBD0"><h2 style="color:#AD1457">🍦 WARUNG ES KRIM 🧁</h2><p>Es Krim • Cupcake • Kue • Boba - MANIS-MANIS BUAT ANAK!</p></div>
+<div class="dalem">
+<div class="kiri">
+<div class="etalase" style="border-color:#EC407A"><div class="etalaseGrid">
+<div class="etalaseItem">🍦<span>Es Krim 8rb</span></div><div class="etalaseItem">🧁<span>Cupcake 7rb</span></div><div class="etalaseItem">🍰<span>Kue 10rb</span></div>
+<div class="etalaseItem">🍫<span>Coklat 6rb</span></div><div class="etalaseItem">🍭<span>Permen 3rb</span></div><div class="etalaseItem">🥤<span>Boba 9rb</span></div>
+</div></div>
+<div class="orangRow"><div class="pelangganNyata" id="pel4">👶</div><div class="balonNyata" style="border-color:#EC407A"><b id="orderText4">AKU MAU...</b><span id="orderIcons4">🍦 + 🧁</span></div><div class="kokiNyata" id="koki4">🧑‍🍳</div><div style="font-size:28px">🎪</div></div>
+<div class="mejaKursi">🎪 🍭 🪑 • Warung warna pink!</div>
+</div>
+<div class="kanan">
+<div class="papanMenu"><h3 style="color:#F48FB1">📋 MENU MANIS</h3>
+<div class="papanRow"><span>🍦 Es Krim</span><b>Rp 8rb</b></div>
+<div class="papanRow"><span>🧁 Cupcake</span><b>Rp 7rb</b></div>
+<div class="papanRow"><span>🍰 Kue</span><b>Rp 10rb</b></div>
+<div class="papanRow"><span>🍫 Coklat</span><b>Rp 6rb</b></div>
+<div class="papanRow"><span>🍭 Permen</span><b>Rp 3rb</b></div>
+<div class="papanRow"><span>🥤 Boba</span><b>Rp 9rb</b></div>
+</div>
+</div>
+</div>
+<div class="msgNyata" id="msg4">Anak-anak suka es krim!</div>
+<div class="nampan" id="tray4"><span style="color:#aaa;font-size:11px">Nampan kosong...</span></div>
+<div class="menuJejer">
+<button class="mbtn" style="border-color:#EC407A" onclick="masak(4,'🍦','Es Krim')"><div>🍦</div><b>Es Krim</b><span>Rp 8.000</span></button>
+<button class="mbtn" style="border-color:#EC407A" onclick="masak(4,'🧁','Cupcake')"><div>🧁</div><b>Cupcake</b><span>Rp 7.000</span></button>
+<button class="mbtn" style="border-color:#EC407A" onclick="masak(4,'🍰','Kue')"><div>🍰</div><b>Kue</b><span>Rp 10.000</span></button>
+<button class="mbtn" style="border-color:#EC407A" onclick="masak(4,'🥤','Boba')"><div>🥤</div><b>Boba</b><span>Rp 9.000</span></button>
+<button class="mbtn" style="border-color:#EC407A" onclick="masak(4,'🍫','Coklat')"><div>🍫</div><b>Coklat</b><span>Rp 6.000</span></button>
+<button class="mbtn" style="border-color:#EC407A" onclick="masak(4,'🍭','Permen')"><div>🍭</div><b>Permen</b><span>Rp 3.000</span></button>
+<button class="mbtn" style="border-color:#EC407A" onclick="masak(4,'🍩','Donat Pink')"><div>🍩</div><b>Donat Pink</b><span>Rp 6.000</span></button>
+<button class="mbtn" style="border-color:#EC407A" onclick="masak(4,'🧋','Es Teh Pink')"><div>🧋</div><b>Teh Pink</b><span>Rp 5.000</span></button>
+</div>
+<div class="aksi"><button class="serveBtn" id="serve4" onclick="kasih(4)" disabled>🍽️ KASIH KE PEMBELI</button><button class="clearBtn" onclick="hapus(4)">🗑️</button></div>
+</div>
+
+<div id="tokoBar"><h3 style="margin:0;color:#B71C1C">🛒 TOKO WARUNG - Dekor: <span id="dekor">-</span></h3><button onclick="beli('🪑','Meja Plastik',20000)">🪑 Meja Plastik 20rb</button><button onclick="beli('💡','Lampu Warung',30000)">💡 Lampu 30rb</button><button onclick="beli('🏆','Piala',100000)">🏆 Piala 100rb</button><button onclick="beli('🎪','Tenda Warung',80000)">🎪 Tenda 80rb</button><button onclick="beli('🧊','Kulkas Es',150000)">🧊 Kulkas 150rb</button></div>
+<div style="font-size:10px;color:#fff;padding:8px">AIDIL Synowski • V14 WARUNG NYATA • Saketi - Pandeglang - Banten</div>
 
 <script>
 var stars=0,served=0,coins=0,level=1,combo=0,dekor=[];
-var WARUNGS=[
-['🍳','🍜','🍵','🥤','🍚','🍩'],
-['🦐','🐟','🦀','🥥','🍤','🍹'],
-['🍢','🍲','🥘','🧋','🍡','🥟'],
-['🍗','🌭','🍕','☕','🍔','🍟'],
-['🍦','🧁','🍰','🥤','🍫','🍭']
-];
+var WARUNGS=[['🍳','🍜','🍵','🥤','🍚','🍩'],['🦐','🐟','🦀','🥥','🍤','🍹'],['🍢','🍲','🥘','🧋','🍡','🥟'],['🍗','🌭','🍕','☕','🍔','🍟'],['🍦','🧁','🍰','🥤','🍫','🍭']];
 var trays=[[],[],[],[],[]];
 var orders=[['🍳','🍜'],['🦐','🐟'],['🍢','🍲'],['🍗','🍕'],['🍦','🧁']];
 var customers=['👧','👦','👵','👴','👩','🧑','👱‍♀️','🧔','👶','🧕'];
@@ -173,29 +286,25 @@ function update(){
 function pelangganBaru(idx){
   var c=customers[Math.floor(Math.random()*customers.length)];
   var pel=document.getElementById('pel'+idx);
-  pel.style.transition='none';pel.style.left='-60px';pel.textContent='🚶';
+  pel.style.transition='none';pel.style.left='-50px';pel.textContent='🚶';
   document.getElementById('orderText'+idx).textContent='Ada yang jalan...';
   document.getElementById('orderIcons'+idx).textContent='🚶‍♂️💨';
   document.getElementById('msg'+idx).textContent='Ada pelanggan jalan ke warung...';
-  setTimeout(function(){
-    pel.classList.add('jalan');
-    pel.style.transition='left 1.1s linear';
-    pel.style.left='30%';
-  },200+idx*200);
+  setTimeout(function(){pel.classList.add('jalan');pel.style.transition='left 1.1s linear';pel.style.left='28%';},200+idx*150);
   setTimeout(function(){
     pel.classList.remove('jalan');pel.textContent=c;
     orders[idx]=[];var count=level>=3?3:(level>=2?2:1);
     for(var i=0;i<count;i++){orders[idx].push(WARUNGS[idx][Math.floor(Math.random()*6)]);}
     document.getElementById('orderText'+idx).textContent='AKU MAU INI...';
     document.getElementById('orderIcons'+idx).textContent=orders[idx].join(' + ');
-    document.getElementById('msg'+idx).textContent='Pelanggan udah duduk! Bikinin yuk!';
+    document.getElementById('msg'+idx).textContent='Pelanggan udah duduk di kursi plastik! Bikinin yuk!';
     trays[idx]=[];renderTray(idx);
-  },1400+idx*200);
+  },1400+idx*150);
 }
 function masak(idx,emoji,nama){
   if(trays[idx].length>=3){document.getElementById('msg'+idx).textContent='Nampan penuh! Kasih dulu!';return;}
   trays[idx].push(emoji);
-  document.getElementById('msg'+idx).textContent=nama+' udah jadi! Ting!';
+  document.getElementById('msg'+idx).textContent=nama+' udah diambil dari etalase! Ting!';
   var k=document.getElementById('koki'+idx);k.textContent='🥳';
   setTimeout(function(){document.getElementById('koki'+idx).textContent='🧑‍🍳';},500);
   renderTray(idx);
@@ -203,30 +312,19 @@ function masak(idx,emoji,nama){
 function hapus(idx){trays[idx]=[];renderTray(idx);document.getElementById('msg'+idx).textContent='Nampan dibersihin!';}
 function renderTray(idx){
   var t=document.getElementById('tray'+idx);
-  if(trays[idx].length==0){t.innerHTML='<span style="color:#aaa;font-size:11px">Nampan kosong...</span>';}
+  if(trays[idx].length==0){t.innerHTML='<span style="color:#aaa;font-size:11px">Nampan kosong... Ambil makanan dari etalase!</span>';}
   else{t.innerHTML='';for(var i=0;i<trays[idx].length;i++){t.innerHTML+='<div class="tray-item">'+trays[idx][i]+'</div>';}}
   document.getElementById('serve'+idx).disabled=trays[idx].length==0;
 }
 function kasih(idx){
   if(trays[idx].length==0)return;
-  var a=trays[idx].slice().sort().join('');
-  var b=orders[idx].slice().sort().join('');
-  var benar=(a===b);
-  if(benar){
-    combo++;var bayar=5000*(combo>=3?2:1);
-    stars++;served++;coins+=bayar;
-    document.getElementById('msg'+idx).textContent='YEAY! BENAR! +Rp '+bayar.toLocaleString('id-ID');
-    document.getElementById('pel'+idx).textContent='😍';
-  }else{
-    combo=0;served++;coins+=2000;
-    document.getElementById('msg'+idx).textContent='Hmm bukan ini, tapi makasih ya!';
-    document.getElementById('pel'+idx).textContent='🙂';
-  }
+  var a=trays[idx].slice().sort().join('');var b=orders[idx].slice().sort().join('');var benar=(a===b);
+  if(benar){combo++;var bayar=5000*(combo>=3?2:1);stars++;served++;coins+=bayar;document.getElementById('msg'+idx).textContent='YEAY! BENAR! +Rp '+bayar.toLocaleString('id-ID');document.getElementById('pel'+idx).textContent='😍';}
+  else{combo=0;served++;coins+=2000;document.getElementById('msg'+idx).textContent='Hmm bukan ini, tapi makasih ya!';document.getElementById('pel'+idx).textContent='🙂';}
   if(served%5==0){level++;}
   update();document.getElementById('serve'+idx).disabled=true;
   setTimeout(function(){
-    var pel=document.getElementById('pel'+idx);pel.textContent='👋';
-    document.getElementById('msg'+idx).textContent='Pelanggan pulang dadah... 👋';
+    var pel=document.getElementById('pel'+idx);pel.textContent='👋';document.getElementById('msg'+idx).textContent='Pelanggan pulang dadah... 👋';
     setTimeout(function(){pel.classList.add('jalan');pel.style.transition='left 1.1s linear';pel.style.left='110%';},500);
     setTimeout(function(){pel.classList.remove('jalan');pelangganBaru(idx);},1700);
   },1000);

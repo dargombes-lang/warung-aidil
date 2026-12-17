@@ -2,50 +2,65 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WARUNG AIDIL V8 FIX - by AIDIL Synowski</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>WARUNG AIDIL V9 - by AIDIL Synowski</title>
 <style>
-body{margin:0;background:#FFF3D6;font-family:Arial;text-align:center;padding-bottom:20px}
-.top{background:#FF6B00;color:#fff;padding:10px;font-weight:900;font-size:19px}
-.top small{display:block;font-size:10px;color:#FFE0B2}
-.hud{display:flex;justify-content:space-around;background:#fff;padding:8px 2px;font-weight:800;font-size:13px;border-bottom:3px solid #FF6B00}
-.warungRow{display:flex;gap:6px;padding:8px;background:#FFE0B2;overflow-x:auto;justify-content:flex-start}
-.warungRow button{border:2px solid #FF6B00;background:#fff;border-radius:20px;padding:10px 12px;font-weight:900;font-size:12px;white-space:nowrap;flex-shrink:0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#FFF3D6;font-family:Arial;text-align:center;height:100vh;display:flex;flex-direction:column;overflow:hidden}
+.top{background:#FF6B00;color:#fff;padding:4px;font-weight:900;font-size:16px;line-height:1.1}
+.top small{font-size:9px;color:#FFE0B2}
+.hud{display:flex;justify-content:space-around;background:#fff;padding:3px 2px;font-weight:800;font-size:11px;border-bottom:2px solid #FF6B00}
+.warungRow{display:flex;gap:4px;padding:4px;background:#FFE0B2;overflow-x:auto}
+.warungRow button{border:2px solid #FF6B00;background:#fff;border-radius:20px;padding:6px 9px;font-weight:900;font-size:11px;white-space:nowrap;flex-shrink:0}
 .warungRow button.active{background:#FF6B00;color:#fff}
-#street{height:120px;background:#87CEEB;position:relative;overflow:hidden;border-bottom:3px solid #333}
-#road{position:absolute;bottom:0;width:100%;height:32px;background:#555;border-top:3px dashed #fff}
-#gedung{position:absolute;right:5px;bottom:32px;font-size:58px}
-#koki{position:absolute;left:45%;bottom:32px;font-size:46px}
-#pelanggan{position:absolute;left:32%;bottom:32px;font-size:60px}
-#bubble{background:#fff;border:3px solid #FF6B00;border-radius:20px;padding:8px;margin:8px auto;max-width:330px;min-height:68px;display:flex;align-items:center;justify-content:center;font-size:32px}
-#bubble b{font-size:12px;display:block;color:#333}
-#msg{font-size:15px;font-weight:900;color:#2E7D32;min-height:22px;padding:0 10px}
-#tray{display:flex;justify-content:center;gap:6px;min-height:55px}
-.tray-item{font-size:40px;background:#fff;border-radius:12px;padding:3px;border:2px dashed #ccc}
-.btn-row{display:flex;justify-content:center;gap:8px;padding:5px 10px}
-#serveBtn{background:#2E7D32;color:#fff;border:0;width:62%;padding:15px;border-radius:30px;font-weight:900;font-size:18px}
+#street{height:92px;background:#87CEEB;position:relative;overflow:hidden;flex-shrink:0}
+#road{position:absolute;bottom:0;width:100%;height:24px;background:#555;border-top:2px dashed #fff}
+#gedung{position:absolute;right:2px;bottom:24px;font-size:44px;z-index:2}
+#koki{position:absolute;left:46%;bottom:24px;font-size:34px;z-index:5}
+#pelanggan{position:absolute;left:-50px;bottom:24px;font-size:44px;z-index:4}
+#pelanggan.jalan{animation:jalanKaki .3s infinite alternate}
+@keyframes jalanKaki{from{transform:rotate(-7deg) translateY(0)}to{transform:rotate(7deg) translateY(-4px)}}
+#mobil{position:absolute;top:28px;font-size:22px;animation:mobilJalan 6s linear infinite}
+@keyframes mobilJalan{from{left:105%}to{left:-25%}}
+#awan{position:absolute;top:2px;left:-30px;font-size:20px;animation:awanJalan 14s linear infinite}
+@keyframes awanJalan{from{left:-30px}to{left:105%}}
+#bubble{background:#fff;border:2px solid #FF6B00;border-radius:16px;padding:3px;margin:4px auto;width:94%;min-height:48px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
+#bubble b{font-size:10px;display:block;color:#333}
+#msg{font-size:12px;font-weight:900;color:#2E7D32;min-height:16px}
+#tray{display:flex;justify-content:center;gap:4px;min-height:38px}
+.tray-item{font-size:28px;background:#fff;border-radius:10px;padding:1px 4px;border:2px dashed #ccc;animation:pop .2s}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.btn-row{display:flex;justify-content:center;gap:6px;padding:2px 8px}
+#serveBtn{background:#2E7D32;color:#fff;border:0;width:62%;padding:9px;border-radius:30px;font-weight:900;font-size:15px}
 #serveBtn:disabled{background:#ccc}
-#clearBtn{background:#FF1744;color:#fff;border:0;padding:15px 12px;border-radius:30px;font-weight:900}
-.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px;background:#fff;border-top:3px solid #FF6B00}
-.mbtn{background:#FFF8E1;border:2px solid #FFCC80;border-radius:14px;padding:14px 2px;font-size:11px;font-weight:800;cursor:pointer}
-.mbtn div{font-size:36px}
-.box{background:#fff;margin:8px;border-radius:15px;padding:10px;border:2px solid #FFCC80;text-align:left}
-.box h3{margin:0 0 6px;font-size:14px;color:#FF6B00}
+#clearBtn{background:#FF1744;color:#fff;border:0;padding:9px 10px;border-radius:30px;font-weight:900;font-size:13px}
+.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:5px;background:#fff;border-top:2px solid #FF6B00;flex:1}
+.mbtn{background:#FFF8E1;border:2px solid #FFCC80;border-radius:12px;padding:4px 1px;font-size:10px;font-weight:800;cursor:pointer}
+.mbtn:active{background:#FFECB3;transform:scale(.95)}
+.mbtn div{font-size:28px}
+.bottomBar{display:flex;justify-content:space-around;background:#fff;border-top:2px solid #FF6B00;padding:4px;font-size:10px;font-weight:800}
+.bottomBar button{background:#FF6B00;color:#fff;border:0;padding:5px 10px;border-radius:20px;font-weight:900;font-size:10px}
+.kokiJoget{animation:joget .4s infinite}
+@keyframes joget{0%{transform:rotate(-10deg) translateY(0)}50%{transform:rotate(10deg) translateY(-8px)}100%{transform:rotate(-10deg) translateY(0)}}
+.coin{position:absolute;font-size:22px;animation:terbang 1s forwards;z-index:20;pointer-events:none}
+@keyframes terbang{from{transform:translateY(0);opacity:1}to{transform:translateY(-60px);opacity:0}}
 </style>
 </head>
 <body>
-<div class="top">🍳 WARUNG AIDIL V8 FIX 🍜<small>by AIDIL Synowski • SAKETI</small></div>
-<div class="hud"><span>⭐ <b id="stars">0</b></span><span>😊 <b id="served">0</b></span><span>💰 Rp <b id="coins">0</b></span><span>LV <b id="level">1</b></span><span>🔥 <b id="comboTxt">0</b></span></div>
+<div class="top">🍳 WARUNG AIDIL V9 🍜<small>by AIDIL Synowski • SAKETI • SEMUA 1 LAYAR</small></div>
+<div class="hud"><span>⭐ <b id="stars">0</b></span><span>😊 <b id="served">0</b></span><span>💰 Rp <b id="coins">0</b></span><span>LV <b id="level">1</b></span><span>🔥 <b id="comboTxt">0</b></span><span>🎯 <b id="mission">0/5</b></span></div>
 
 <div class="warungRow">
-<button onclick="pindahWarung(0,'🏠','Warung Aidil')" id="w0" class="active">🍳 Warung Aidil</button>
-<button onclick="pindahWarung(1,'🏖️','Warung Synowski')" id="w1">🦐 Warung Synowski</button>
-<button onclick="pindahWarung(2,'🏯','Warung Pandeglang')" id="w2">🍢 Warung Pandeglang</button>
-<button onclick="pindahWarung(3,'🌙','Warung Malam')" id="w3">🌙 Warung Malam</button>
-<button onclick="pindahWarung(4,'🍦','Warung Es Krim')" id="w4">🍦 Warung Es Krim</button>
+<button onclick="pindahWarung(0,'🏠')" id="w0" class="active">🍳 Aidil</button>
+<button onclick="pindahWarung(1,'🏖️')" id="w1">🦐 Synowski</button>
+<button onclick="pindahWarung(2,'🏯')" id="w2">🍢 Pandeglang</button>
+<button onclick="pindahWarung(3,'🌙')" id="w3">🌙 Malam</button>
+<button onclick="pindahWarung(4,'🍦')" id="w4">🍦 Es Krim</button>
 </div>
 
 <div id="street">
+<div id="awan">☁️</div>
+<div id="mobil">🚗💨</div>
 <div id="gedung">🏠</div>
 <div id="koki">🧑‍🍳</div>
 <div id="pelanggan">👧</div>
@@ -54,13 +69,13 @@ body{margin:0;background:#FFF3D6;font-family:Arial;text-align:center;padding-bot
 
 <div id="bubble"><div><b id="orderText">AKU MAU INI YA...</b><span id="orderIcons">🍳 + 🍜</span></div></div>
 <div id="msg">Pencet menu di bawah buat masak!</div>
-<div id="tray"><span style="color:#aaa;font-size:12px;padding-top:18px">Nampan kosong...</span></div>
+<div id="tray"><span style="color:#aaa;font-size:11px;padding-top:10px">Nampan kosong...</span></div>
 <div class="btn-row">
 <button id="serveBtn" onclick="kasih()" disabled>🍽️ KASIH KE PEMBELI</button>
 <button id="clearBtn" onclick="hapus()">🗑️ Hapus</button>
 </div>
 
-<!-- MENU DITULIS LANGSUNG, BUKAN DARI JAVASCRIPT, JADI PASTI MUNCUL -->
+<!-- SEMUA MENU LANGSUNG TAMPIL DI LAYAR, NGGAK USAH SCROLL -->
 <div class="menu" id="menuGrid">
 <button class="mbtn" onclick="masak('🍳','Telur Ceplok')"><div>🍳</div>Telur Ceplok</button>
 <button class="mbtn" onclick="masak('🍜','Mie Goreng')"><div>🍜</div>Mie Goreng</button>
@@ -70,9 +85,12 @@ body{margin:0;background:#FFF3D6;font-family:Arial;text-align:center;padding-bot
 <button class="mbtn" onclick="masak('🍩','Donat')"><div>🍩</div>Donat Manis</button>
 </div>
 
-<div class="box"><h3>🎯 MISI: Layani 5 pelanggan (<span id="mission">0/5</span>)</h3><p style="font-size:12px;margin:0">Hadiah misi: Rp 20.000 • VIP 👑 bayar Rp 20.000!</p></div>
-<div class="box"><h3>🛒 TOKO WARUNG</h3><p style="font-size:12px">Dekorasi: <span id="dekor">-</span></p><button onclick="beli('🪑','Meja',20000)" style="background:#FF6B00;color:#fff;border:0;padding:8px 12px;border-radius:20px;font-weight:900;margin:3px">🪑 Meja Rp 20.000</button><button onclick="beli('💡','Lampu',30000)" style="background:#FF6B00;color:#fff;border:0;padding:8px 12px;border-radius:20px;font-weight:900;margin:3px">💡 Lampu Rp 30.000</button><button onclick="beli('🏆','Piala',100000)" style="background:#FF6B00;color:#fff;border:0;padding:8px 12px;border-radius:20px;font-weight:900;margin:3px">🏆 Piala Rp 100.000</button></div>
-<div class="footer" style="font-size:10px;color:#999">AIDIL Synowski • V8 FIX • Semua Tombol HTML</div>
+<div class="bottomBar">
+<span>🏆 Dekor: <span id="dekor">-</span></span>
+<button onclick="beli('🪑','Meja',20000)">🪑 Meja 20rb</button>
+<button onclick="beli('💡','Lampu',30000)">💡 Lampu 30rb</button>
+<button onclick="beli('🏆','Piala',100000)">🏆 Piala 100rb</button>
+</div>
 
 <script>
 var tray=[],order=['🍳','🍜'],stars=0,served=0,coins=0,level=1,combo=0,mission=0,dekor=[],cur=0,isVip=false;
@@ -93,17 +111,13 @@ function update(){
   document.getElementById('mission').textContent=mission+'/5';
   document.getElementById('dekor').textContent=dekor.length?dekor.join(' '):'-';
 }
-function pindahWarung(idx,emoji,nama){
+function pindahWarung(idx,emoji){
   cur=idx;
   document.getElementById('gedung').textContent=emoji;
-  document.getElementById('msg').textContent='Pindah ke '+nama+'! Yeay!';
+  document.getElementById('msg').textContent='Pindah warung! Yeay!';
   for(var i=0;i<5;i++){document.getElementById('w'+i).className=i===idx?'active':'';}
-  var grid=document.getElementById('menuGrid');
-  var html='';
-  for(var j=0;j<WARUNGS[idx].length;j++){
-    var f=WARUNGS[idx][j];
-    html+='<button class="mbtn" onclick="masak(\''+f.e+'\',\''+f.n+'\')"><div>'+f.e+'</div>'+f.n+'</button>';
-  }
+  var grid=document.getElementById('menuGrid');var html='';
+  for(var j=0;j<WARUNGS[idx].length;j++){var f=WARUNGS[idx][j];html+='<button class="mbtn" onclick="masak(\''+f.e+'\',\''+f.n+'\')"><div>'+f.e+'</div>'+f.n+'</button>';}
   grid.innerHTML=html;
   pelangganBaru();
 }
@@ -111,10 +125,18 @@ function pelangganBaru(){
   isVip=Math.random()<0.15;
   var c=isVip?'👑':customers[Math.floor(Math.random()*customers.length)];
   var pel=document.getElementById('pelanggan');
-  pel.textContent='🚶';
+  pel.style.transition='none';pel.style.left='-50px';pel.textContent='🚶';
   document.getElementById('orderText').textContent='Ada yang jalan...';
   document.getElementById('orderIcons').textContent='🚶‍♂️💨';
+  document.getElementById('msg').textContent='Ada pelanggan jalan ke warung...';
+  // ANIMASI JALAN MASUK DARI KIRI
   setTimeout(function(){
+    pel.classList.add('jalan');
+    pel.style.transition='left 1.1s linear';
+    pel.style.left='32%';
+  },100);
+  setTimeout(function(){
+    pel.classList.remove('jalan');
     pel.textContent=c;
     order=[];var count=level>=3?3:(level>=2?2:1);
     for(var i=0;i<count;i++){order.push(WARUNGS[cur][Math.floor(Math.random()*WARUNGS[cur].length)].e);}
@@ -122,51 +144,24 @@ function pelangganBaru(){
     document.getElementById('orderIcons').textContent=order.join(' + ');
     document.getElementById('msg').textContent=isVip?'WOW! VIP DATANG! 👑':'Pelanggan udah sampe! Bikinin yuk!';
     tray=[];renderTray();
-  },800);
+  },1300);
 }
 function masak(emoji,nama){
   if(tray.length>=3){document.getElementById('msg').textContent='Nampan penuh! Kasih dulu!';return;}
   tray.push(emoji);
   document.getElementById('msg').textContent=nama+' udah jadi! Ting!';
-  document.getElementById('koki').textContent='🥳';
-  setTimeout(function(){document.getElementById('koki').textContent='🧑‍🍳';},500);
+  var k=document.getElementById('koki');k.classList.add('kokiJoget');k.textContent='🥳';
+  setTimeout(function(){k.classList.remove('kokiJoget');k.textContent='🧑‍🍳';},600);
   renderTray();
 }
 function hapus(){tray=[];renderTray();document.getElementById('msg').textContent='Nampan dibersihin!';}
 function renderTray(){
   var t=document.getElementById('tray');
-  if(tray.length==0){t.innerHTML='<span style="color:#aaa;font-size:12px;padding-top:18px">Nampan kosong...</span>';}
+  if(tray.length==0){t.innerHTML='<span style="color:#aaa;font-size:11px;padding-top:10px">Nampan kosong...</span>';}
   else{t.innerHTML='';for(var i=0;i<tray.length;i++){t.innerHTML+='<div class="tray-item">'+tray[i]+'</div>';}}
   document.getElementById('serveBtn').disabled=tray.length==0;
 }
 function kasih(){
   if(tray.length==0)return;
   var a=tray.slice().sort().join('');
-  var b=order.slice().sort().join('');
-  var benar=(a===b);
-  if(benar){
-    combo++;var bonus=combo>=3?2:1;var bayar=(isVip?20000:5000)*bonus;
-    stars++;served++;coins+=bayar;
-    document.getElementById('msg').textContent='YEAY! BENAR! +Rp '+bayar.toLocaleString('id-ID');
-    document.getElementById('pelanggan').textContent='😍';
-  }else{
-    combo=0;served++;coins+=2000;
-    document.getElementById('msg').textContent='Hmm bukan ini, tapi makasih ya!';
-    document.getElementById('pelanggan').textContent='🙂';
-  }
-  mission++;if(mission>=5){coins+=20000;alert('🎯 MISI SELESAI! +Rp 20.000');mission=0;}
-  if(served%5==0){level++;}
-  update();
-  document.getElementById('serveBtn').disabled=true;
-  setTimeout(function(){document.getElementById('pelanggan').textContent='👋';document.getElementById('msg').textContent='Pelanggan pulang dadah... 👋';},800);
-  setTimeout(pelangganBaru,1800);
-}
-function beli(emoji,nama,harga){
-  if(coins<harga){alert('Duit belum cukup! Layani pelanggan dulu!');return;}
-  coins-=harga;dekor.push(emoji);alert('Yeay! Beli '+nama);update();
-}
-update();
-pelangganBaru();
-</script>
-</body>
-</html>
+  var b=order.slice().sort

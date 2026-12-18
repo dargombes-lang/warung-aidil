@@ -3,138 +3,156 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>PASAR SAKETI V27 - FIX MUNDUR - by AIDIL Synowski</title>
+<title>PASAR SAKETI V29 - HD 3D - by AIDIL Synowski</title>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0;height:100%;height:100dvh;overflow:hidden}
-body{background:#0B1220;font-family:'Nunito',Arial,sans-serif;color:#fff;display:flex;flex-direction:column}
-h1,b{font-family:'Fredoka',Arial,sans-serif}
-.header{background:#0F172A;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;z-index:100;flex-shrink:0;border-bottom:1px solid rgba(255,255,255,.15)}
-.logo{display:flex;gap:9px;align-items:center}
-.logoIcon{width:40px;height:40px;background:linear-gradient(135deg,#FFB020,#FF4D00,#FF1E56);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:21px}
-.logo h1{margin:0;font-size:15px;line-height:1}
-.logo h1 span{color:#FFB020}
-.logo p{margin:2px 0 0;font-size:9px;color:#94A3B8}
-.topStats{display:flex;gap:5px}
-.chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:5px 8px;font-size:11px;font-weight:900}
-.chip b{color:#FDE047}
-.questBar{background:linear-gradient(90deg,#6D28D9,#DB2777,#F97316);padding:6px 12px;display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:900;z-index:100;flex-shrink:0}
-.questBar .progress{flex:1;height:9px;background:rgba(0,0,0,.35);border-radius:20px;margin:0 8px;overflow:hidden}
-.questBar .fill{height:100%;background:#FDE047;transition:width .4s}
-/* MAP - FULL, BISA DIAKSES SEMUA! */
-#mapWrap{position:relative;flex:1;min-height:0;background:#7ED957;overflow:hidden;touch-action:none}
-#map{position:absolute;inset:0;width:100%;height:100%;background:#7ED957;overflow:hidden}
-#map:before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(0,0,0,.07) 2px,transparent 2px);background-size:30px 30px;pointer-events:none;z-index:0}
-#hintTouch{position:absolute;top:8px;left:50%;transform:translateX(-50%);background:rgba(15,23,42,.92);color:#FDE047;font-size:11px;font-weight:900;padding:6px 12px;border-radius:20px;z-index:30;white-space:nowrap;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.4)}
-.jalanH{position:absolute;left:0;right:0;height:11%;background:#2A3442;box-shadow:inset 0 3px 0 #3D4A5E,inset 0 -3px 0 #1A2433;z-index:1}
-.jalanV{position:absolute;top:0;bottom:0;width:11%;background:#2A3442;box-shadow:inset 3px 0 0 #3D4A5E,inset -3px 0 0 #1A2433;z-index:1}
-.garisH{position:absolute;left:0;right:0;top:50%;height:4px;background:repeating-linear-gradient(90deg,#FDE047 0 26px,transparent 26px 52px);transform:translateY(-50%)}
-.garisV{position:absolute;top:0;bottom:0;left:50%;width:4px;background:repeating-linear-gradient(180deg,#FDE047 0 26px,transparent 26px 52px);transform:translateX(-50%)}
-.trotoar{position:absolute;background:#E8DCC8;z-index:1}
-.tamanCard{position:absolute;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:20px;z-index:2;box-shadow:0 4px 0 rgba(0,0,0,.15);border:2px solid rgba(0,0,0,.08)}
-.labelMap{position:absolute;font-size:9px;font-weight:900;background:#0F172A;color:#fff;border-radius:20px;padding:3px 7px;white-space:nowrap;z-index:3}
-.bangunan{position:absolute;border-radius:13px;overflow:hidden;cursor:pointer;z-index:8;background:#fff;box-shadow:6px 6px 0 rgba(0,0,0,.2);border:2.5px solid #0F172A;touch-action:manipulation}
-.bangunan:active{transform:scale(.96)}
-.bangunan.dekat{transform:scale(1.06);box-shadow:0 0 0 3px #FDE047,0 0 22px rgba(253,224,71,.9)}
-.bangunan .atap{height:24px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#fff}
-.bangunan .fasad{padding:5px 6px 6px;text-align:center;color:#0F172A;background:#FFFBEB}
-.bangunan .fasad .icon{font-size:28px;line-height:1}
-.bangunan .fasad b{font-size:10px;display:block;line-height:1.1}
-.bangunan .fasad span{font-size:9px;color:#64748B;font-weight:700}
-.bangunan .jendelaRow{display:flex;justify-content:center;gap:4px;margin-top:4px}
-.bangunan .jendelaRow i{width:18px;height:13px;background:#BAE6FD;border:2px solid #0F172A;border-radius:3px;display:block}
-.bangunan .pintu{width:22px;height:16px;background:#92400E;border:2px solid #0F172A;border-radius:5px 5px 0 0;margin:3px auto 0}
-.bangunan .neon{font-size:8px;font-weight:900;background:#0F172A;color:#FDE047;border-radius:20px;padding:2px 6px;display:inline-block;margin-top:4px}
-.mobilMap{position:absolute;font-size:22px;z-index:5;pointer-events:none;filter:drop-shadow(2px 2px 0 rgba(0,0,0,.3))}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none !important;-webkit-user-select:none !important;user-select:none !important}
+html,body{margin:0;padding:0;overscroll-behavior:none}
+body{background:#0B1220;font-family:'Nunito',Arial,sans-serif;color:#fff;overflow-x:hidden}
+/* HEADER HD GLASS */
+.header{background:linear-gradient(180deg,rgba(15,23,42,.98),rgba(15,23,42,.85));backdrop-filter:blur(16px);padding:10px 12px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;border-bottom:1px solid rgba(255,255,255,.15);box-shadow:0 8px 30px rgba(0,0,0,.4)}
+.logo{display:flex;gap:10px;align-items:center}
+.logoIcon{width:46px;height:46px;background:linear-gradient(135deg,#FFD600 0%,#FF8A00 45%,#FF2D55 100%);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 10px 24px rgba(255,138,0,.6),inset 0 2px 0 rgba(255,255,255,.6),inset 0 -3px 0 rgba(0,0,0,.2)}
+.logo h1{margin:0;font-size:17px;font-weight:700;line-height:1;font-family:'Fredoka',Arial,sans-serif}
+.logo h1 span{background:linear-gradient(90deg,#FFD600,#FF6B00);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.logo p{margin:2px 0 0;font-size:10px;color:#94A3B8;font-weight:800;letter-spacing:.5px}
+.topStats{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.chip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:6px 10px;font-size:11px;font-weight:900;display:flex;gap:5px;align-items:center;backdrop-filter:blur(8px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.chip b{color:#FDE047;text-shadow:0 0 10px rgba(253,224,71,.6)}
+.questBar{background:linear-gradient(90deg,#7C3AED,#DB2777,#F97316);padding:8px 12px;display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:900;position:sticky;top:66px;z-index:99;box-shadow:0 6px 20px rgba(219,39,119,.4)}
+.questBar .progress{flex:1;height:10px;background:rgba(0,0,0,.35);border-radius:20px;margin:0 10px;overflow:hidden;border:1px solid rgba(255,255,255,.3)}
+.questBar .fill{height:100%;background:linear-gradient(90deg,#FDE047,#FF8A00);box-shadow:0 0 12px #FDE047;transition:width .4s}
+/* HERO HD */
+.hero{margin:12px;background:linear-gradient(135deg,#1E293B 0%,#0F172A 100%);border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:14px;position:relative;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.hero:before{content:'';position:absolute;top:-40px;right:-40px;width:140px;height:140px;background:radial-gradient(circle,rgba(255,180,0,.35),transparent 70%);border-radius:50%}
+.hero h2{margin:0;font-size:18px;font-family:'Fredoka',Arial,sans-serif}
+.hero h2 span{color:#FDE047}
+.hero p{margin:6px 0 0;font-size:13px;line-height:1.6;color:#CBD5E1}
+/* PETA HD 3D - PERSPECTIVE! */
+#mapWrap{position:relative;width:100%;height:640px;background:linear-gradient(180deg,#A7F3D0 0%,#6EE7B7 60%,#34D399 100%);overflow:hidden;border-top:3px solid #0F172A;border-bottom:3px solid #0F172A;perspective:900px}
+#map{position:absolute;inset:0;width:100%;height:100%;transform:rotateX(8deg) scale(1.02);transform-origin:top center;background:linear-gradient(180deg,#86EFAC,#4ADE80);overflow:hidden;box-shadow:inset 0 0 80px rgba(0,0,0,.15)}
+#map:before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(0,0,0,.08) 2px,transparent 2px),radial-gradient(rgba(255,255,255,.2) 1px,transparent 1px);background-size:36px 36px,22px 22px;background-position:0 0,10px 10px;pointer-events:none}
+#hintTouch{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:rgba(15,23,42,.95);color:#FDE047;font-size:12px;font-weight:900;padding:7px 13px;border-radius:20px;z-index:30;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.4);border:1px solid rgba(253,224,71,.5)}
+.jalanH{position:absolute;left:0;right:0;height:11%;background:linear-gradient(180deg,#3A4455,#232E3E 50%,#1A2433);box-shadow:inset 0 3px 0 rgba(255,255,255,.15),inset 0 -3px 0 rgba(0,0,0,.4),0 4px 10px rgba(0,0,0,.3);z-index:1}
+.jalanV{position:absolute;top:0;bottom:0;width:11%;background:linear-gradient(90deg,#3A4455,#232E3E 50%,#1A2433);box-shadow:inset 3px 0 0 rgba(255,255,255,.12),inset -3px 0 0 rgba(0,0,0,.4);z-index:1}
+.garisH{position:absolute;left:0;right:0;top:50%;height:5px;background:repeating-linear-gradient(90deg,#FDE047 0 30px,transparent 30px 60px);transform:translateY(-50%);filter:drop-shadow(0 0 4px rgba(253,224,71,.6))}
+.garisV{position:absolute;top:0;bottom:0;left:50%;width:5px;background:repeating-linear-gradient(180deg,#FDE047 0 30px,transparent 30px 60px);transform:translateX(-50%)}
+.trotoar{position:absolute;background:linear-gradient(180deg,#F1E8D5,#D9CDB0);z-index:1;box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+.tamanCard{position:absolute;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:24px;z-index:2;box-shadow:0 8px 0 rgba(0,0,0,.18),inset 0 2px 0 rgba(255,255,255,.5),inset 0 -3px 0 rgba(0,0,0,.1);border:2px solid rgba(0,0,0,.08)}
+.labelMap{position:absolute;font-size:10px;font-weight:900;background:rgba(15,23,42,.95);color:#fff;border-radius:20px;padding:4px 9px;white-space:nowrap;z-index:3;box-shadow:0 4px 12px rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.2)}
+/* BANGUNAN 3D HD - ADA SISI KIRI KANAN! */
+.bangunan{position:absolute;border-radius:16px;overflow:hidden;cursor:pointer;z-index:8;background:#fff;box-shadow:10px 14px 0 rgba(0,0,0,.22),0 16px 32px rgba(0,0,0,.25);border:3px solid #0F172A;transform:perspective(600px) rotateX(4deg);transition:transform .15s;touch-action:manipulation}
+.bangunan:active{transform:perspective(600px) rotateX(4deg) scale(.96)}
+.bangunan.dekat{transform:perspective(600px) rotateX(4deg) scale(1.07) translateY(-6px);box-shadow:0 0 0 4px #FDE047,0 0 32px rgba(253,224,71,.9),14px 18px 0 rgba(0,0,0,.22)}
+.bangunan .atap{height:30px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.4);position:relative;box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -4px 0 rgba(0,0,0,.2)}
+.bangunan .fasad{padding:7px 7px 8px;text-align:center;color:#0F172A;background:linear-gradient(180deg,#FFFBEB,#FFF7ED);position:relative}
+.bangunan .fasad:before{content:'';position:absolute;top:0;left:0;right:0;height:8px;background:linear-gradient(180deg,rgba(255,255,255,.7),transparent)}
+.bangunan .fasad .icon{font-size:38px;line-height:1;filter:drop-shadow(0 4px 6px rgba(0,0,0,.2))}
+.bangunan .fasad b{font-size:12px;display:block;line-height:1.1;margin-top:2px}
+.bangunan .fasad span{font-size:10px;color:#64748B;font-weight:800}
+.bangunan .jendelaRow{display:flex;justify-content:center;gap:5px;margin-top:5px}
+.bangunan .jendelaRow i{width:22px;height:15px;background:linear-gradient(180deg,#BAE6FD,#7DD3FC);border:2px solid #0F172A;border-radius:4px;display:block;box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
+.bangunan .pintu{width:26px;height:19px;background:linear-gradient(180deg,#B45309,#92400E);border:2px solid #0F172A;border-radius:6px 6px 0 0;margin:4px auto 0;box-shadow:inset 0 2px 0 rgba(255,255,255,.3)}
+.bangunan .neon{font-size:9px;font-weight:900;background:#0F172A;color:#FDE047;border-radius:20px;padding:3px 8px;display:inline-block;margin-top:5px;box-shadow:0 0 14px rgba(253,224,71,.7)}
+.mobilMap{position:absolute;font-size:26px;z-index:5;pointer-events:none;filter:drop-shadow(3px 4px 0 rgba(0,0,0,.3))}
 .mobilKanan{animation:mobilKanan 7s linear infinite}
 @keyframes mobilKanan{from{left:-10%}to{left:110%}}
 .mobilKiri{animation:mobilKiri 8s linear infinite;transform:scaleX(-1)}
 @keyframes mobilKiri{from{left:110%}to{left:-10%}}
 .motorKanan{animation:mobilKanan 5s linear infinite}
 .motorKiri{animation:mobilKiri 6s linear infinite;transform:scaleX(-1)}
-.orangMap{position:absolute;font-size:20px;z-index:4;animation:orangJalan .45s infinite alternate;pointer-events:none}
+.orangMap{position:absolute;font-size:22px;z-index:4;animation:orangJalan .45s infinite alternate;pointer-events:none;filter:drop-shadow(2px 2px 0 rgba(0,0,0,.2))}
 @keyframes orangJalan{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
-/* PLAYER - FIX MUNDUR! SELALU NGADEP DEPAN + PANAH ARAH! */
-#playerWrap{position:absolute;width:50px;height:58px;z-index:20;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
-#playerBayangan{position:absolute;bottom:1px;left:10px;width:30px;height:8px;background:rgba(0,0,0,.35);border-radius:50%}
-#player{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-size:38px}
+/* PLAYER HD 3D */
+#playerWrap{position:absolute;width:58px;height:66px;z-index:20;pointer-events:none;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))}
+#playerBayangan{position:absolute;bottom:1px;left:14px;width:32px;height:9px;background:rgba(0,0,0,.35);border-radius:50%;filter:blur(1px)}
+#player{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-size:44px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.25))}
 #player.jalan{animation:playerJalan .28s infinite alternate}
-@keyframes playerJalan{0%{transform:translateX(-50%) translateY(0)}100%{transform:translateX(-50%) translateY(-5px)}}
-#playerName{position:absolute;top:-8px;left:50%;transform:translateX(-50%);background:#0F172A;color:#FDE047;font-size:8px;font-weight:900;padding:2px 6px;border-radius:10px;white-space:nowrap;border:1px solid #FDE047}
-#playerArah{position:absolute;top:-26px;left:50%;transform:translateX(-50%);font-size:16px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.4));transition:transform .1s}
-#playerKeranjang{position:absolute;top:22px;right:-2px;font-size:15px}
-#tapTarget{position:absolute;width:34px;height:34px;border:3px solid #EF4444;border-radius:50%;z-index:15;pointer-events:none;display:none;transform:translate(-50%,-50%)}
-#tapTarget:after{content:'';position:absolute;left:50%;top:50%;width:8px;height:8px;background:#EF4444;border-radius:50%;transform:translate(-50%,-50%)}
+@keyframes playerJalan{0%{transform:translateX(-50%) translateY(0) scale(1,1)}100%{transform:translateX(-50%) translateY(-6px) scale(.96,1.04)}}
+#playerName{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:rgba(15,23,42,.95);color:#FDE047;font-size:9px;font-weight:900;padding:3px 8px;border-radius:12px;white-space:nowrap;border:1px solid #FDE047;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+#playerArah{position:absolute;top:-30px;left:50%;transform:translateX(-50%);font-size:19px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.4))}
+#playerKeranjang{position:absolute;top:24px;right:-2px;font-size:17px}
+#tapTarget{position:absolute;width:38px;height:38px;border:3px solid #EF4444;border-radius:50%;z-index:15;pointer-events:none;display:none;transform:translate(-50%,-50%);box-shadow:0 0 16px rgba(239,68,68,.6)}
+#tapTarget:after{content:'';position:absolute;left:50%;top:50%;width:9px;height:9px;background:#EF4444;border-radius:50%;transform:translate(-50%,-50%)}
 #tapTarget.show{display:block;animation:targetPulse .6s infinite}
 @keyframes targetPulse{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:1}50%{transform:translate(-50%,-50%) scale(1.3);opacity:.6}}
-/* KONTROL - FLEX, GAK NUTUPIN PETA! */
-#kontrol{position:relative;flex-shrink:0;background:#0F172A;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;z-index:100;border-top:1px solid rgba(255,255,255,.15);gap:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
-#joyFixed{position:relative;width:112px;height:112px;flex-shrink:0;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.25);border-radius:50%;touch-action:none}
-#joyFixedThumb{position:absolute;width:50px;height:50px;border-radius:50%;background:linear-gradient(180deg,#FFB020,#FF4D00);box-shadow:0 4px 12px rgba(255,77,0,.6),inset 0 2px 0 rgba(255,255,255,.5);left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;font-size:21px}
+/* KONTROL HD */
+#kontrol{position:sticky;bottom:0;background:linear-gradient(180deg,#1E293B,#0F172A);padding:11px 12px;display:flex;justify-content:space-between;align-items:center;z-index:100;border-top:2px solid #FDE047;gap:10px;padding-bottom:calc(11px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.4)}
+#joyFixed{position:relative;width:124px;height:124px;flex-shrink:0;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.3);border-radius:50%;touch-action:none;box-shadow:inset 0 4px 12px rgba(0,0,0,.4),0 6px 16px rgba(0,0,0,.3)}
+#joyFixedThumb{position:absolute;width:56px;height:56px;border-radius:50%;background:linear-gradient(180deg,#FFD600,#FF6B00 60%,#FF2D55);box-shadow:0 6px 16px rgba(255,107,0,.6),inset 0 2px 0 rgba(255,255,255,.6),inset 0 -3px 0 rgba(0,0,0,.2);left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;font-size:24px}
 #infoToko{flex:1;min-width:0;text-align:center}
-#infoToko b{font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#infoToko small{color:#94A3B8;font-size:10px;display:block}
-#rightBtns{display:flex;flex-direction:column;gap:6px;flex-shrink:0}
-.btnMasuk{background:linear-gradient(90deg,#22C55E,#16A34A);color:#fff;border:0;border-radius:20px;padding:10px 13px;font-weight:900;font-size:11px;box-shadow:0 0 16px rgba(34,197,94,.6);display:none;animation:pulse 1s infinite;touch-action:manipulation;cursor:pointer;white-space:nowrap}
+#infoToko b{font-size:13px;display:block}
+#infoToko small{color:#94A3B8;font-size:11px;display:block}
+#rightBtns{display:flex;flex-direction:column;gap:7px;flex-shrink:0}
+.btnMasuk{background:linear-gradient(90deg,#22C55E,#16A34A);color:#fff;border:0;border-radius:22px;padding:11px 14px;font-weight:900;font-size:12px;box-shadow:0 0 18px rgba(34,197,94,.6),inset 0 1px 0 rgba(255,255,255,.4);display:none;animation:pulse 1s infinite;touch-action:manipulation;cursor:pointer}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
-.btnDash{background:linear-gradient(90deg,#8B5CF6,#EC4899);color:#fff;border:0;border-radius:18px;padding:9px 11px;font-weight:900;font-size:11px;touch-action:manipulation;cursor:pointer}
-#minimap{position:absolute;top:8px;right:8px;width:88px;height:68px;background:rgba(15,23,42,.92);border:2px solid #FDE047;border-radius:12px;z-index:10;padding:5px;font-size:8px;font-weight:900;color:#FDE047;pointer-events:none}
-#minimapDot{position:absolute;width:9px;height:9px;background:#EF4444;border-radius:50%;border:2px solid #fff}
-#popup{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:200;display:none;align-items:flex-end;justify-content:center}
-#popupCard{background:#F8FAFC;color:#0F172A;width:100%;max-width:780px;max-height:92dvh;overflow-y:auto;border-radius:24px 24px 0 0;padding:15px;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+.btnDash{background:linear-gradient(90deg,#8B5CF6,#EC4899);color:#fff;border:0;border-radius:18px;padding:10px 12px;font-weight:900;font-size:11px;box-shadow:0 6px 16px rgba(139,92,246,.5),inset 0 1px 0 rgba(255,255,255,.4);touch-action:manipulation;cursor:pointer}
+/* DAFTAR TOKO HD 3D */
+#daftarToko{padding:12px}
+#daftarToko h2{margin:0 0 10px;font-size:16px;font-family:'Fredoka',Arial,sans-serif}
+.tokoList{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tokoCard{background:linear-gradient(180deg,#FFFFFF,#F1F5F9);color:#0F172A;border-radius:18px;padding:12px;text-align:center;border:3px solid #0F172A;box-shadow:0 6px 0 #0F172A,0 12px 24px rgba(0,0,0,.25);cursor:pointer}
+.tokoCard:active{transform:translateY(4px);box-shadow:0 1px 0 #0F172A}
+.tokoCard .icon{font-size:40px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.15))}
+.tokoCard b{font-size:13px;display:block}
+.tokoCard span{font-size:11px;color:#64748B;font-weight:700}
+.tokoCard button{width:100%;background:linear-gradient(180deg,#0F172A,#1E293B);color:#fff;border:0;border-radius:20px;padding:9px;font-weight:900;margin-top:7px;font-size:12px;box-shadow:0 3px 0 #000}
+#minimap{position:absolute;top:10px;right:10px;width:92px;height:72px;background:rgba(15,23,42,.92);border:2px solid #FDE047;border-radius:14px;z-index:10;padding:6px;font-size:8px;font-weight:900;color:#FDE047;pointer-events:none;box-shadow:0 6px 16px rgba(0,0,0,.4)}
+#minimapDot{position:absolute;width:10px;height:10px;background:#EF4444;border-radius:50%;border:2px solid #fff;box-shadow:0 0 10px #EF4444}
+#popup{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);z-index:200;display:none;align-items:flex-end;justify-content:center}
+#popupCard{background:#F8FAFC;color:#0F172A;width:100%;max-width:780px;max-height:92dvh;overflow-y:auto;border-radius:26px 26px 0 0;padding:16px;padding-bottom:calc(20px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px rgba(0,0,0,.4)}
 .popupHeader{display:flex;justify-content:space-between;align-items:center}
-.popupHeader h2{margin:0;font-size:16px}
-.popupHeader button{background:#EF4444;color:#fff;border:0;border-radius:50%;width:32px;height:32px;font-weight:900;touch-action:manipulation;cursor:pointer}
+.popupHeader h2{margin:0;font-size:17px;font-family:'Fredoka',Arial,sans-serif}
+.popupHeader button{background:#EF4444;color:#fff;border:0;border-radius:50%;width:34px;height:34px;font-weight:900;touch-action:manipulation;cursor:pointer;box-shadow:0 3px 0 #991B1B}
 .pasarGrid{display:flex;gap:8px;overflow-x:auto;padding:8px 0}
-.supplierCard{flex:0 0 130px;border:2px solid #0F172A;border-radius:14px;padding:8px;text-align:center;background:#FFFBEB}
-.supplierCard button{width:100%;background:#22C55E;color:#fff;border:0;border-radius:20px;padding:7px;font-weight:900;margin-top:4px;touch-action:manipulation;cursor:pointer}
-.customerRow{display:flex;gap:10px;align-items:center;background:#FEF3C7;border:2px solid #0F172A;border-radius:14px;padding:9px;margin:8px 0}
+.supplierCard{flex:0 0 134px;border:2px solid #0F172A;border-radius:16px;padding:9px;text-align:center;background:linear-gradient(180deg,#FFFBEB,#FEF3C7);box-shadow:0 4px 0 #0F172A}
+.supplierCard button{width:100%;background:linear-gradient(180deg,#22C55E,#16A34A);color:#fff;border:0;border-radius:20px;padding:8px;font-weight:900;margin-top:5px;touch-action:manipulation;cursor:pointer;box-shadow:0 3px 0 #14532D}
+.customerRow{display:flex;gap:10px;align-items:center;background:linear-gradient(180deg,#FEF3C7,#FDE68A);border:2px solid #0F172A;border-radius:16px;padding:10px;margin:8px 0;box-shadow:0 3px 0 #0F172A}
 .menuGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.menuCard{border:2px solid #0F172A;border-radius:12px;padding:8px;text-align:center;background:#fff;touch-action:manipulation;cursor:pointer}
+.menuCard{border:2px solid #0F172A;border-radius:14px;padding:9px;text-align:center;background:#fff;touch-action:manipulation;cursor:pointer;box-shadow:0 3px 0 #0F172A}
 .menuCard:disabled{opacity:.4}
-.nampan{display:flex;gap:6px;justify-content:center;background:#E2E8F0;border-radius:10px;padding:8px;min-height:44px;margin:8px 0}
-.btnKasih{width:100%;background:#22C55E;color:#fff;border:0;border-radius:20px;padding:12px;font-weight:900;touch-action:manipulation;cursor:pointer}
+.nampan{display:flex;gap:6px;justify-content:center;background:#E2E8F0;border-radius:12px;padding:9px;min-height:46px;margin:8px 0}
+.btnKasih{width:100%;background:linear-gradient(180deg,#22C55E,#16A34A);color:#fff;border:0;border-radius:22px;padding:13px;font-weight:900;touch-action:manipulation;cursor:pointer;box-shadow:0 4px 0 #14532D}
 .btnKeluar{width:100%;background:#fff;border:2px solid #0F172A;border-radius:20px;padding:10px;font-weight:900;margin-top:8px;touch-action:manipulation;cursor:pointer}
-.confetti{position:fixed;font-size:18px;z-index:300;pointer-events:none;animation:confettiJatuh 1.2s forwards}
+.confetti{position:fixed;font-size:20px;z-index:300;pointer-events:none;animation:confettiJatuh 1.2s forwards}
 @keyframes confettiJatuh{0%{transform:translateY(-20px) rotate(0);opacity:1}100%{transform:translateY(300px) rotate(360deg);opacity:0}}
-#toast{position:fixed;top:68px;left:50%;transform:translateX(-50%);background:#0F172A;color:#FDE047;border:1px solid #FDE047;border-radius:20px;padding:8px 13px;font-size:11px;font-weight:900;z-index:300;display:none;max-width:90%;text-align:center}
+#toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:#0F172A;color:#FDE047;border:1px solid #FDE047;border-radius:20px;padding:9px 14px;font-size:12px;font-weight:900;z-index:300;display:none;max-width:90%;text-align:center;box-shadow:0 0 22px rgba(253,224,71,.5)}
 </style>
 </head>
 <body>
 <div class="header">
-<div class="logo"><div class="logoIcon">🗺️</div><div><h1>Pasar Saketi <span>PRO</span></h1><p>FIX MUNDUR • PETA FULL • AIDIL</p></div></div>
+<div class="logo"><div class="logoIcon">🗺️</div><div><h1>Pasar Saketi <span>HD 3D</span></h1><p>ULTRA HD • 12D • AIDIL Synowski</p></div></div>
 <div class="topStats"><div class="chip">💰 <b id="coins">Rp 50.000</b></div><div class="chip">😊 <b id="served">0</b></div><div class="chip">💹 <b id="untung">Rp 0</b></div></div>
 </div>
 <div class="questBar"><span>🎯 <span id="questText">Beli 3 Stok di Pasar Induk!</span></span><div class="progress"><div class="fill" id="questFill" style="width:0%"></div></div><span id="questCount">0/3</span></div>
-<div id="toast"></div>
+<div class="hero"><h2>🎮 PETA HD 3D - <span>Pasar Saketi!</span></h2><p><b>Geser joystick</b> buat jalan • <b>Tap peta</b> buat jalan otomatis • <b>Tap kartu toko di bawah</b> langsung masuk! Bangunan sekarang 3D, ada bayangan, ada kedalaman!</p></div>
 <div id="mapWrap">
 <div id="map">
-<div id="hintTouch">👆 TAP PETA = JALAN OTOMATIS! • Player gak mundur lagi!</div>
+<div id="hintTouch">👆 TAP PETA = JALAN! • BANGUNAN 3D HD!</div>
 <div class="jalanH" style="top:38%"><div class="garisH"></div></div>
 <div class="jalanH" style="top:74%"><div class="garisH"></div></div>
 <div class="jalanV" style="left:46%"><div class="garisV"></div></div>
 <div class="trotoar" style="left:0;right:0;top:36%;height:2%"></div>
 <div class="trotoar" style="left:0;right:0;top:49%;height:2%"></div>
-<div class="tamanCard" style="left:2%;top:13%;width:17%;height:12%;background:linear-gradient(180deg,#86EFAC,#4ADE80)">🌳 🪑 🌸</div>
-<div class="labelMap" style="left:2%;top:10%">🌳 Taman</div>
-<div class="tamanCard" style="left:21%;top:13%;width:20%;height:12%;background:linear-gradient(180deg,#E5E7EB,#CBD5E1)">🛵 🚗 🅿️</div>
-<div class="labelMap" style="left:21%;top:10%">🅿️ Parkir</div>
-<div class="tamanCard" style="left:60%;top:13%;width:18%;height:12%;background:linear-gradient(180deg,#FEF3C7,#FDE68A)">⛲ 🌳 🪑</div>
-<div class="labelMap" style="left:60%;top:10%">⛲ Alun-Alun</div>
-<div class="tamanCard" style="left:80%;top:13%;width:15%;height:12%;background:linear-gradient(180deg,#FDE68A,#F59E0B)">🕌 🙏</div>
-<div class="labelMap" style="left:80%;top:10%">🕌 Mushola</div>
-<div class="bangunan" data-w="-1" style="left:60%;top:26%;width:21%"><div class="atap" style="background:linear-gradient(90deg,#16A34A,#15803D)">🛒 PASAR INDUK</div><div class="fasad"><div class="icon">🛒</div><b>PASAR INDUK</b><span>Kulakan Murah</span><div class="jendelaRow"><i></i><i></i><i></i></div><div class="pintu"></div><div class="neon">✨ BUKA ✨</div></div></div>
-<div class="bangunan" data-w="0" style="left:2%;top:26%;width:15.5%"><div class="atap" style="background:linear-gradient(90deg,#EF4444,#B91C1C)">🍳 RUKO 1</div><div class="fasad"><div class="icon">🍳</div><b>WARUNG AIDIL</b><span>Mie • Nasi Goreng</span><div class="jendelaRow"><i></i><i></i></div><div class="pintu"></div><div class="neon">🔥 LARIS</div></div></div>
-<div class="bangunan" data-w="1" style="left:19%;top:26%;width:15.5%"><div class="atap" style="background:linear-gradient(90deg,#0891B2,#0E7490)">🦐 RUKO 2</div><div class="fasad"><div class="icon">🦐</div><b>SYNOWSKI</b><span>Seafood</span><div class="jendelaRow"><i></i><i></i></div><div class="pintu"></div><div class="neon">🌊 FRESH</div></div></div>
-<div class="bangunan" data-w="2" style="left:36%;top:26%;width:15.5%"><div class="atap" style="background:linear-gradient(90deg,#9333EA,#7E22CE)">🍢 RUKO 3</div><div class="fasad"><div class="icon">🍢</div><b>PANDEGLANG</b><span>Sate • Bakso</span><div class="jendelaRow"><i></i><i></i></div><div class="pintu"></div><div class="neon">⭐ KHAS</div></div></div>
-<div class="bangunan" data-w="3" style="left:8%;top:52%;width:15.5%"><div class="atap" style="background:linear-gradient(90deg,#1D4ED8,#1E40AF)">🌙 RUKO 4</div><div class="fasad"><div class="icon">🌙</div><b>WARUNG MALAM</b><span>Ayam • Burger</span><div class="jendelaRow"><i></i><i></i></div><div class="pintu"></div><div class="neon">🌙 MALAM</div></div></div>
-<div class="bangunan" data-w="4" style="left:25%;top:52%;width:15.5%"><div class="atap" style="background:linear-gradient(90deg,#EC4899,#BE185D)">🍦 RUKO 5</div><div class="fasad"><div class="icon">🍦</div><b>ES KRIM</b><span>Es Krim • Boba</span><div class="jendelaRow"><i></i><i></i></div><div class="pintu"></div><div class="neon">🍦 MANIS</div></div></div>
-<div class="bangunan" data-w="5" style="left:60%;top:52%;width:19%"><div class="atap" style="background:linear-gradient(90deg,#F59E0B,#D97706)">🏪 RUKO 6</div><div class="fasad"><div class="icon">🏪</div><b>TOKO KELONTONG</b><span>Sembako</span><div class="jendelaRow"><i></i><i></i><i></i></div><div class="pintu"></div><div class="neon">🛒 LENGKAP</div></div></div>
+<div class="tamanCard" style="left:2%;top:13%;width:17%;height:12%;background:linear-gradient(180deg,#86EFAC,#22C55E)">🌳 🪑 🌸</div>
+<div class="labelMap" style="left:2%;top:10%">🌳 Taman HD</div>
+<div class="tamanCard" style="left:21%;top:13%;width:20%;height:12%;background:linear-gradient(180deg,#E5E7EB,#94A3B8)">🛵 🚗 🅿️</div>
+<div class="labelMap" style="left:21%;top:10%">🅿️ Parkir HD</div>
+<div class="tamanCard" style="left:60%;top:13%;width:18%;height:12%;background:linear-gradient(180deg,#FEF3C7,#F59E0B)">⛲ 🌳 🪑</div>
+<div class="labelMap" style="left:60%;top:10%">⛲ Alun-Alun HD</div>
+<div class="tamanCard" style="left:80%;top:13%;width:15%;height:12%;background:linear-gradient(180deg,#FDE68A,#F97316)">🕌 🙏</div>
+<div class="labelMap" style="left:80%;top:10%">🕌 Mushola HD</div>
+<div class="bangunan" data-w="-1" style="left:60%;top:26%;width:21%"><div class="atap" style="background:linear-gradient(90deg,#16A34A,#14532D)">🛒 PASAR INDUK • 3D</div><div class="fasad"><div class="icon">🛒</div><b>PASAR INDUK</b><span>Kulakan Murah • HD</span><div class="jendelaRow"><i></i><i></i><i></i></div><div class="pintu"></div><div class="neon">✨ BUKA • HD ✨</div></div></div>
+<div class="bangunan" data-w="0" style="left:2%;top:26%;width:15.5%"><div class="atap" style="background:linear-gradient(90deg,#EF4444,#7F1D1D)">🍳 RUKO 1 • 3D</div><div class="fasad"><div class="icon">🍳</div><b>WARUNG AIDIL</b><span>Mie • Nasi Goreng</span><div class="jendelaRow"><i></i><i></i></div><div class="pintu"></div><div class="neon">🔥 LARIS • HD</div></div></div>
+<div class="bangunan" data-w="1" style="left:19%;top:26%;width:15.5%"><div class="atap" style="background:linear-gradient(90deg,#0891B2,#155E75)">🦐 RUKO 2 • 3D</div><div class="fasad"><div class="icon">🦐</div><b>SYNOWSKI</b><span>Seafood • HD</span><div class="jendelaRow"><i></i><i></i></div><div class="pintu"></div><div class="neon">🌊 FRESH • HD</div></div></div>
+<div class="bangunan" data-w="2" style="left:36%;top:26%;width:15.5%"><div class="atap" style="background:linear-gradient(90deg,#9333EA,#581C87)">🍢 RUKO 3 • 3D</div><div class="fasad"><div class="icon">🍢</div><b>PANDEGLANG</b><span>Sate • Bakso • HD</span><div class="jendelaRow"><i></i><i></i></div><div class="pintu"></div><div class="neon">⭐ KHAS • HD</div></div></div>
+<div class="bangunan" data-w="3" style="left:8%;top:52%;width:15.5%"><div class="atap" style="background:linear-gradient(90deg,#1D4ED8,#1E3A8A)">🌙 RUKO 4 • 3D</div><div class="fasad"><div class="icon">🌙</div><b>WARUNG MALAM</b><span>Ayam • Burger • HD</span><div class="jendelaRow"><i></i><i></i></div><div class="pintu"></div><div class="neon">🌙 MALAM • HD</div></div></div>
+<div class="bangunan" data-w="4" style="left:25%;top:52%;width:15.5%"><div class="atap" style="background:linear-gradient(90deg,#EC4899,#9D174D)">🍦 RUKO 5 • 3D</div><div class="fasad"><div class="icon">🍦</div><b>ES KRIM</b><span>Es Krim • Boba • HD</span><div class="jendelaRow"><i></i><i></i></div><div class="pintu"></div><div class="neon">🍦 MANIS • HD</div></div></div>
+<div class="bangunan" data-w="5" style="left:60%;top:52%;width:19%"><div class="atap" style="background:linear-gradient(90deg,#F59E0B,#92400E)">🏪 RUKO 6 • 3D</div><div class="fasad"><div class="icon">🏪</div><b>TOKO KELONTONG</b><span>Sembako • HD</span><div class="jendelaRow"><i></i><i></i><i></i></div><div class="pintu"></div><div class="neon">🛒 LENGKAP • HD</div></div></div>
 <div class="tamanCard" style="left:2%;top:77%;width:32%;height:11%;background:linear-gradient(180deg,#FDE68A,#F59E0B)">🏠 🏠 🌳 🏠</div>
-<div class="labelMap" style="left:2%;top:74%">🏘️ Perumahan - BISA DIAKSES!</div>
-<div class="tamanCard" style="left:60%;top:77%;width:21%;height:11%;background:linear-gradient(180deg,#BAE6FD,#38BDF8)">🏖️ 🌊 🐚</div>
-<div class="labelMap" style="left:60%;top:74%">🏖️ Pantai - BISA DIAKSES!</div>
+<div class="labelMap" style="left:2%;top:74%">🏘️ Perumahan HD</div>
+<div class="tamanCard" style="left:60%;top:77%;width:21%;height:11%;background:linear-gradient(180deg,#BAE6FD,#0284C7)">🏖️ 🌊 🐚</div>
+<div class="labelMap" style="left:60%;top:74%">🏖️ Pantai HD</div>
 <div class="mobilMap mobilKanan" style="top:39.5%">🚗</div>
 <div class="mobilMap mobilKanan" style="top:39.5%;animation-delay:-3s">🚙</div>
 <div class="mobilMap mobilKiri" style="top:75.5%">🚗</div>
@@ -144,18 +162,35 @@ h1,b{font-family:'Fredoka',Arial,sans-serif}
 <div class="orangMap" style="left:30%;top:39%">🚶‍♀️</div>
 <div class="orangMap" style="left:50%;top:40%">🚶‍♂️</div>
 <div id="tapTarget"></div>
-<!-- PLAYER FIX - ADA PANAH ARAH! -->
-<div id="playerWrap" style="left:48%;top:58%"><div id="playerArah">⬇️</div><div id="playerName">🧑 AIDIL</div><div id="playerBayangan"></div><div id="player">🧑‍🍳</div><div id="playerKeranjang">🧺</div></div>
-<div id="minimap">MINI MAP<div id="minimapDot" style="left:48%;top:58%"></div></div>
+<div id="playerWrap" style="left:48%;top:58%"><div id="playerArah">⬇️</div><div id="playerName">🧑 AIDIL • HD</div><div id="playerBayangan"></div><div id="player">🧑‍🍳</div><div id="playerKeranjang">🧺</div></div>
+<div id="minimap">MINI MAP HD<div id="minimapDot" style="left:48%;top:58%"></div></div>
 </div>
 </div>
 <div id="kontrol">
 <div id="joyFixed"><div id="joyFixedThumb">🧑</div></div>
-<div id="infoToko"><b id="infoText">👆 TAP PETA BUAT JALAN!</b><small id="infoSub">Tap = jalan otomatis! Geser joystick kiri juga bisa!</small></div>
+<div id="infoToko"><b id="infoText">👆 TAP PETA BUAT JALAN!</b><small id="infoSub">Tap peta / Geser joystick / Tap kartu toko di bawah!</small></div>
 <div id="rightBtns"><button class="btnDash" id="btnDash">⚡ DASH</button><button class="btnMasuk" id="btnMasuk">🚪 MASUK</button></div>
 </div>
+<div id="daftarToko">
+<h2>🏪 DAFTAR TOKO HD 3D - TAP LANGSUNG MASUK!</h2>
+<div class="tokoList">
+<div class="tokoCard" onclick="bukaTokoLangsung(-1)"><div class="icon">🛒</div><b>PASAR INDUK</b><span>Beli Stok Murah • HD</span><button>🚪 MASUK PASAR</button></div>
+<div class="tokoCard" onclick="bukaTokoLangsung(0)"><div class="icon">🍳</div><b>WARUNG AIDIL</b><span>Mie • Nasi Goreng • HD</span><button>🚪 MASUK WARUNG</button></div>
+<div class="tokoCard" onclick="bukaTokoLangsung(1)"><div class="icon">🦐</div><b>SYNOWSKI</b><span>Seafood • HD</span><button>🚪 MASUK WARUNG</button></div>
+<div class="tokoCard" onclick="bukaTokoLangsung(2)"><div class="icon">🍢</div><b>PANDEGLANG</b><span>Sate • Bakso • HD</span><button>🚪 MASUK WARUNG</button></div>
+<div class="tokoCard" onclick="bukaTokoLangsung(3)"><div class="icon">🌙</div><b>WARUNG MALAM</b><span>Ayam • Burger • HD</span><button>🚪 MASUK WARUNG</button></div>
+<div class="tokoCard" onclick="bukaTokoLangsung(4)"><div class="icon">🍦</div><b>ES KRIM</b><span>Es Krim • Boba • HD</span><button>🚪 MASUK WARUNG</button></div>
+<div class="tokoCard" onclick="bukaTokoLangsung(5)"><div class="icon">🏪</div><b>TOKO KELONTONG</b><span>Sembako • HD</span><button>🚪 MASUK TOKO</button></div>
+<div class="tokoCard" style="background:linear-gradient(180deg,#FEF3C7,#FDE68A)"><div class="icon">💰</div><b>SALDO KAMU</b><span id="saldoBawah">Rp 50.000</span><button onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆️ KE PETA HD</button></div>
+</div>
+</div>
+<div style="text-align:center;font-size:11px;color:#94A3B8;padding:10px 0 20px">Pasar Saketi • HD 3D • AIDIL Synowski • V29</div>
 <div id="popup"><div id="popupCard"></div></div>
 <script>
+document.addEventListener('contextmenu',function(e){e.preventDefault();return false;});
+document.addEventListener('gesturestart',function(e){e.preventDefault();});
+var lastTouch=0;
+document.addEventListener('touchend',function(e){ var now=Date.now(); if(now-lastTouch<300){e.preventDefault();} lastTouch=now; },{passive:false});
 var coins=50000,served=0,totalUntung=0,totalJual=0;
 var px=48,py=58,nearToko=-2,keranjang=0,lari=false,questStep=0,questCount=0;
 var targetX=null,targetY=null;
@@ -233,17 +268,11 @@ function confettiMeledak(){
     var c=document.createElement('div');c.className='confetti';c.textContent=emojis[i%emojis.length];c.style.left=(10+Math.random()*80)+'%';c.style.top='20%';document.body.appendChild(c);setTimeout((function(el){return function(){el.remove();};})(c),1200);
   }
 }
-function updateHUD(){document.getElementById('coins').textContent=fmt(coins);document.getElementById('served').textContent=served;document.getElementById('untung').textContent=fmt(totalUntung);updateQuest();}
-// FIX ARAH - Panah nunjukin arah jalan yang bener!
+function updateHUD(){document.getElementById('coins').textContent=fmt(coins);document.getElementById('served').textContent=served;document.getElementById('untung').textContent=fmt(totalUntung);var sb=document.getElementById('saldoBawah');if(sb)sb.textContent=fmt(coins);updateQuest();}
 function setArah(dx,dy){
   var a=document.getElementById('playerArah');
   if(!a) return;
-  if(Math.abs(dx)>Math.abs(dy)){
-    a.textContent=dx>0?'➡️':'⬅️';
-  } else {
-    a.textContent=dy>0?'⬇️':'⬆️';
-  }
-  // Player selalu ngadep depan, tidak dibalik!
+  if(Math.abs(dx)>Math.abs(dy)){ a.textContent=dx>0?'➡️':'⬅️'; } else { a.textContent=dy>0?'⬇️':'⬆️'; }
   document.getElementById('player').textContent='🧑‍🍳';
 }
 function gameLoop(){
@@ -251,34 +280,22 @@ function gameLoop(){
   var speed=lari?0.85:0.45;
   if(joyActive){
     var d=Math.sqrt(joyDX*joyDX+joyDY*joyDY);
-    if(d>0.15){
-      px+=joyDX*speed; py+=joyDY*speed; moved=true;
-      setArah(joyDX,joyDY);
-    }
+    if(d>0.15){ px+=joyDX*speed; py+=joyDY*speed; moved=true; setArah(joyDX,joyDY); }
   } else if(targetX!==null && targetY!==null){
     var dx=targetX-px, dy=targetY-py;
     var dist=Math.sqrt(dx*dx+dy*dy);
-    if(dist<1.2){
-      targetX=null; targetY=null;
-      document.getElementById('tapTarget').classList.remove('show');
-      document.getElementById('playerArah').textContent='⬇️';
-    } else {
-      px+=dx/dist*speed; py+=dy/dist*speed; moved=true;
-      setArah(dx,dy);
-    }
+    if(dist<1.2){ targetX=null; targetY=null; document.getElementById('tapTarget').classList.remove('show'); document.getElementById('playerArah').textContent='⬇️'; }
+    else { px+=dx/dist*speed; py+=dy/dist*speed; moved=true; setArah(dx,dy); }
   }
-  // FIX PETA - Bisa ke semua tempat! 2% sampai 98%!
   px=Math.max(2,Math.min(96,px)); py=Math.max(2,Math.min(96,py));
   var wrap=document.getElementById('playerWrap'); wrap.style.left=px+'%'; wrap.style.top=py+'%';
   var pl=document.getElementById('player');
-  if(moved){ pl.classList.remove('jalan','lari'); pl.classList.add(lari?'lari':'jalan'); }
-  else { pl.classList.remove('jalan','lari'); }
+  if(moved){ pl.classList.remove('jalan','lari'); pl.classList.add(lari?'lari':'jalan'); } else { pl.classList.remove('jalan','lari'); }
   document.getElementById('minimapDot').style.left=px+'%'; document.getElementById('minimapDot').style.top=py+'%';
   cekDekat();
   requestAnimationFrame(gameLoop);
 }
 requestAnimationFrame(gameLoop);
-// TAP TO MOVE - Tap peta = jalan, tap bangunan = masuk (tidak bentrok!)
 var mapWrap=document.getElementById('mapWrap');
 mapWrap.addEventListener('click',function(e){
   if(e.target.closest('.bangunan')) return;
@@ -291,7 +308,6 @@ mapWrap.addEventListener('click',function(e){
   tt.style.left=tx+'%'; tt.style.top=ty+'%'; tt.classList.add('show');
   var hint=document.getElementById('hintTouch'); if(hint) hint.style.display='none';
 });
-// JOYSTICK TETAP
 var joyFixed=document.getElementById('joyFixed');
 var joyThumb=document.getElementById('joyFixedThumb');
 function joyStart(e){
@@ -324,10 +340,7 @@ document.addEventListener('mouseup',function(){ joyEnd(); });
 document.getElementById('btnDash').addEventListener('click',function(){dash();});
 document.getElementById('btnMasuk').addEventListener('click',function(){masukToko();});
 function dash(){if(lari)return;lari=true;showToast('⚡ DASH! Lari Cepet 2 Detik!');setTimeout(function(){lari=false;},2000);}
-document.addEventListener('keydown',function(e){
-  if(e.key==='Shift')dash();
-  if(e.key==='Enter' && nearToko!==-2)masukToko();
-});
+function bukaTokoLangsung(w){ nearToko=w; masukToko(); }
 function cekDekat(){
   nearToko=-2;
   var tokos=document.querySelectorAll('.bangunan');
@@ -343,7 +356,7 @@ function cekDekat(){
   var info=document.getElementById('infoText'), sub=document.getElementById('infoSub'), btn=document.getElementById('btnMasuk');
   if(nearToko===-1){info.textContent='🛒 Di depan PASAR INDUK!';sub.textContent='Pencet MASUK buat beli stok!';btn.style.display='block';btn.textContent='🚪 MASUK PASAR';}
   else if(nearToko>=0){info.textContent='🏪 Di depan '+WARUNG_INFO[nearToko].name+'!';sub.textContent=WARUNG_INFO[nearToko].desc;btn.style.display='block';btn.textContent='🚪 MASUK WARUNG';}
-  else{info.textContent='👆 TAP PETA BUAT JALAN!';sub.textContent='Tap = jalan otomatis! Liat panah di atas player!';btn.style.display='none';}
+  else{info.textContent='👆 TAP PETA BUAT JALAN!';sub.textContent='Atau tap kartu toko di bawah, langsung masuk!';btn.style.display='none';}
 }
 document.querySelectorAll('.bangunan').forEach(function(t){
   t.addEventListener('click',function(e){e.stopPropagation();nearToko=parseInt(t.getAttribute('data-w'));masukToko();});
@@ -354,11 +367,11 @@ function masukToko(){
   var popup=document.getElementById('popup'), card=document.getElementById('popupCard');
   popup.style.display='flex';
   if(w===-1){
-    var html='<div class="popupHeader"><h2>🛒 Pasar Induk Saketi — Beli Stok</h2><button onclick="tutupPopup()">✕</button></div><p style="font-size:12px;color:#666">Duit kamu: <b>'+fmt(coins)+'</b> • Beli murah, jual mahal = untung!</p><div class="pasarGrid">';
+    var html='<div class="popupHeader"><h2>🛒 Pasar Induk Saketi — Beli Stok HD</h2><button onclick="tutupPopup()">✕</button></div><p style="font-size:12px;color:#666">Duit kamu: <b>'+fmt(coins)+'</b> • Beli murah, jual mahal = untung!</p><div class="pasarGrid">';
     for(var i=0;i<BARANG.length;i++){
       (function(idx){
         var b=BARANG[idx];
-        html+='<div class="supplierCard"><div style="font-size:30px">'+b.e+'</div><b>'+b.n+'</b><span>Beli '+fmt(b.beli)+'</span><br><span style="color:#16A34A;font-weight:800">Stok: '+b.stok+'</span><br><button onclick="beliStok('+idx+')">＋ Beli</button></div>';
+        html+='<div class="supplierCard"><div style="font-size:32px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.2))">'+b.e+'</div><b>'+b.n+'</b><span>Beli '+fmt(b.beli)+'</span><br><span style="color:#16A34A;font-weight:800">Stok: '+b.stok+'</span><br><button onclick="beliStok('+idx+')">＋ Beli</button></div>';
       })(i);
     }
     html+='</div><button onclick="tutupPopup()" class="btnKeluar">⬅️ Balik Jalan-Jalan</button>';
@@ -367,9 +380,9 @@ function masukToko(){
   }
   if(orders[w].length===0){buatPelanggan(w);}
   var info=WARUNG_INFO[w];
-  var h='<div class="popupHeader"><h2>'+info.icon+' '+info.name+'</h2><button onclick="tutupPopup()">✕</button></div>';
+  var h='<div class="popupHeader"><h2>'+info.icon+' '+info.name+' • HD</h2><button onclick="tutupPopup()">✕</button></div>';
   h+='<p style="font-size:12px;color:#666;margin:4px 0">'+info.desc+'</p>';
-  h+='<div class="customerRow"><div style="font-size:36px" id="pelPopup'+w+'">'+pelEmoji[w]+'</div><div><b>Pelanggan Mau:</b><br><span style="font-size:20px">'+orders[w].map(function(ix){return BARANG[ix].e;}).join(' + ')+'</span><br><small>'+orders[w].map(function(ix){return BARANG[ix].n;}).join(', ')+'</small></div></div>';
+  h+='<div class="customerRow"><div style="font-size:38px" id="pelPopup'+w+'">'+pelEmoji[w]+'</div><div><b>Pelanggan Mau:</b><br><span style="font-size:22px">'+orders[w].map(function(ix){return BARANG[ix].e;}).join(' + ')+'</span><br><small>'+orders[w].map(function(ix){return BARANG[ix].n;}).join(', ')+'</small></div></div>';
   h+='<div style="background:#DCFCE7;border-radius:8px;padding:7px;font-size:12px;font-weight:700" id="msgPopup'+w+'">Pilih menu, terus kasih ke pelanggan!</div>';
   h+='<div class="nampan" id="trayPopup'+w+'"><span style="color:#999;font-size:12px">Nampan kosong...</span></div>';
   h+='<div class="menuGrid">';
@@ -377,7 +390,7 @@ function masukToko(){
     if(BARANG[j].w!==w)continue;
     (function(idx){
       var b=BARANG[idx];
-      h+='<button class="menuCard" '+(b.stok==0?'disabled':'')+' onclick="masakPopup('+w+','+idx+')"><div style="font-size:28px">'+b.e+'</div><b>'+b.n+'</b><br><span style="color:#EA580C;font-weight:900">'+fmt(b.jual)+'</span><br><small>Stok '+b.stok+'</small></button>';
+      h+='<button class="menuCard" '+(b.stok==0?'disabled':'')+' onclick="masakPopup('+w+','+idx+')"><div style="font-size:30px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.15))">'+b.e+'</div><b>'+b.n+'</b><br><span style="color:#EA580C;font-weight:900">'+fmt(b.jual)+'</span><br><small>Stok '+b.stok+'</small></button>';
     })(j);
   }
   h+='</div><button class="btnKasih" onclick="kasihPopup('+w+')">🍽️ KASIH KE PEMBELI & TERIMA DUIT!</button><button onclick="tutupPopup()" class="btnKeluar">⬅️ Keluar & Jalan Lagi</button>';
@@ -437,7 +450,7 @@ function kasihPopup(w){
 document.getElementById('popup').addEventListener('click',function(e){if(e.target.id==='popup'){tutupPopup();}});
 updateHUD();
 cekDekat();
-showToast('👆 V27 FIX! Player gak mundur lagi! Peta full bisa diakses semua!');
+showToast('✨ V29 HD 3D! Bangunan 3D, bayangan HD, grafik tajam!');
 </script>
 </body>
 </html>

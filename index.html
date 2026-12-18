@@ -3,170 +3,171 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>PETA PASAR SAKETI - V20 - by AIDIL Synowski</title>
+<title>PASAR SAKETI V21 - ULTRA KEREN - by AIDIL Synowski</title>
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:none}
-body{margin:0;background:#87CEEB;font-family:'Comic Sans MS',Arial,sans-serif;overflow:hidden}
-.header{background:#fff;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #1F2937;position:relative;z-index:100}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#0F172A;font-family:'Segoe UI',Arial,sans-serif;overflow:hidden;color:#fff}
+/* HEADER KEREN - GLASS */
+.header{background:rgba(15,23,42,.85);backdrop-filter:blur(10px);padding:8px 12px;display:flex;justify-content:space-between;align-items:center;position:relative;z-index:100;border-bottom:1px solid rgba(255,255,255,.15)}
 .logo{display:flex;gap:8px;align-items:center}
-.logoIcon{width:38px;height:38px;background:#FF6B00;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;animation:logoGoyang 2s infinite}
-@keyframes logoGoyang{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
-.logo h1{margin:0;font-size:15px}
-.logo p{margin:0;font-size:10px;color:#666}
-.saldo{font-weight:900;font-size:12px;background:#FFF7ED;border:2px solid #FF6B00;border-radius:20px;padding:5px 10px}
-/* ===== PETA ===== */
-#mapWrap{position:relative;width:100%;height:calc(100vh - 118px);background:#A7F3D0;overflow:hidden;border-bottom:3px solid #1F2937}
-#map{position:absolute;width:1000px;height:700px;background:#FEF3C7;left:50%;top:50%;transform:translate(-50%,-50%);border:4px solid #1F2937;border-radius:16px;overflow:hidden}
-/* JALAN DI PETA */
-.jalanH{position:absolute;left:0;right:0;height:70px;background:#374151}
-.jalanV{position:absolute;top:0;bottom:0;width:70px;background:#374151}
-.garisH{position:absolute;left:0;right:0;top:50%;height:4px;background:repeating-linear-gradient(90deg,#fff 0 24px,transparent 24px 48px);transform:translateY(-50%)}
-.garisV{position:absolute;top:0;bottom:0;left:50%;width:4px;background:repeating-linear-gradient(180deg,#fff 0 24px,transparent 24px 48px);transform:translateX(-50%)}
-.trotoarH{position:absolute;left:0;right:0;height:16px;background:#D1D5DB;border-top:2px solid #9CA3AF;border-bottom:2px solid #9CA3AF}
-.taman{position:absolute;background:#86EFAC;border:2px solid #16A34A;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:28px}
-.parkir{position:absolute;background:#E5E7EB;border:2px dashed #6B7280;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:4px;font-size:22px}
-.gapuraMap{position:absolute;background:#16A34A;color:#fff;border-radius:10px;padding:6px 10px;font-size:11px;font-weight:900;text-align:center;border:2px solid #14532D}
-/* TOKO DI PETA */
-.toko{position:absolute;border:3px solid #1F2937;border-radius:12px;overflow:hidden;cursor:pointer;box-shadow:3px 3px 0 #1F2937;text-align:center;background:#fff;transition:transform .15s}
-.toko.dekat{transform:scale(1.08);box-shadow:0 0 0 3px #FFD600,3px 3px 0 #1F2937;animation:dekatGoyang .5s infinite}
-@keyframes dekatGoyang{0%,100%{transform:scale(1.08) rotate(-1deg)}50%{transform:scale(1.08) rotate(1deg)}}
-.tokoAtap{height:16px}
-.tokoNama{font-size:11px;font-weight:900;padding:3px 2px}
-.tokoIcon{font-size:28px}
-.tokoJual{font-size:9px;color:#666;padding:0 2px 4px}
-.labelPeta{position:absolute;font-size:10px;font-weight:900;background:#fff;border:2px solid #1F2937;border-radius:20px;padding:2px 8px;white-space:nowrap}
-/* MOBIL DI PETA */
-.mobilMap{position:absolute;font-size:26px;z-index:5;filter:drop-shadow(2px 2px 0 rgba(0,0,0,.2))}
-.mobilMap.m1{animation:mobilH 7s linear infinite}
-.mobilMap.m2{animation:mobilH2 9s linear infinite}
-@keyframes mobilH{from{left:-60px}to{left:1050px}}
-@keyframes mobilH2{from{left:1050px;transform:scaleX(-1)}to{left:-60px;transform:scaleX(-1)}}
-.orangLain{position:absolute;font-size:26px;z-index:4;animation:orangJalan .5s infinite alternate}
+.logoIcon{width:40px;height:40px;background:linear-gradient(135deg,#F97316,#EF4444);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 0 20px rgba(249,115,22,.6);animation:glow 2s infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 12px rgba(249,115,22,.6)}50%{box-shadow:0 0 28px rgba(249,115,22,1)}}
+.logo h1{margin:0;font-size:15px;font-weight:900;letter-spacing:-.3px}
+.logo p{margin:0;font-size:10px;color:#94A3B8}
+.topStats{display:flex;gap:6px}
+.chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:5px 10px;font-size:11px;font-weight:800}
+.chip b{color:#FBBF24}
+/* QUEST BAR */
+.questBar{background:linear-gradient(90deg,#7C3AED,#DB2777);padding:6px 12px;display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;position:relative;z-index:100}
+.questBar .progress{flex:1;height:8px;background:rgba(0,0,0,.3);border-radius:10px;margin:0 8px;overflow:hidden}
+.questBar .fill{height:100%;background:#FDE047;transition:width .4s;border-radius:10px}
+/* MAP */
+#mapWrap{position:relative;width:100%;height:calc(100vh - 158px);overflow:hidden;background:#1E293B}
+#map{position:absolute;width:1100px;height:760px;background:linear-gradient(180deg,#86EFAC 0%, #BBF7D0 40%, #FEF3C7 100%);left:50%;top:50%;transform:translate(-50%,-50%);border-radius:20px;overflow:hidden;box-shadow:0 0 0 4px #0F172A,0 20px 60px rgba(0,0,0,.6)}
+#map.malam{background:linear-gradient(180deg,#0F172A 0%, #1E293B 50%, #334155 100%)}
+#map.sore{background:linear-gradient(180deg,#FDBA74 0%, #FED7AA 50%, #FEF3C7 100%)}
+/* LANGIT MAP */
+.langitMap{position:absolute;top:0;left:0;right:0;height:90px;pointer-events:none;z-index:1}
+.bintang{position:absolute;color:#fff;font-size:10px;animation:kedip 1.5s infinite}
+@keyframes kedip{0%,100%{opacity:.2}50%{opacity:1}}
+.hujan{position:absolute;width:2px;height:14px;background:rgba(255,255,255,.7);animation:hujanJatuh .5s linear infinite;z-index:30;pointer-events:none}
+@keyframes hujanJatuh{from{transform:translateY(-20px)}to{transform:translateY(800px)}}
+/* JALAN */
+.jalanH{position:absolute;left:0;right:0;height:76px;background:#334155;box-shadow:inset 0 2px 0 #475569,inset 0 -2px 0 #475569}
+.jalanV{position:absolute;top:0;bottom:0;width:76px;background:#334155;box-shadow:inset 2px 0 0 #475569,inset -2px 0 0 #475569}
+.garisH{position:absolute;left:0;right:0;top:50%;height:4px;background:repeating-linear-gradient(90deg,#FDE047 0 28px,transparent 28px 56px);transform:translateY(-50%)}
+.garisV{position:absolute;top:0;bottom:0;left:50%;width:4px;background:repeating-linear-gradient(180deg,#FDE047 0 28px,transparent 28px 56px);transform:translateX(-50%)}
+.trotoar{position:absolute;background:#CBD5E1;border:1px solid #94A3B8}
+/* BANGUNAN 3D ISOMETRIK */
+.bangunan{position:absolute;border-radius:14px;overflow:hidden;cursor:pointer;box-shadow:8px 8px 0 rgba(0,0,0,.25),0 10px 25px rgba(0,0,0,.3);transition:transform .15s;border:3px solid #0F172A;background:#fff}
+.bangunan.dekat{transform:scale(1.08) translateY(-4px);box-shadow:0 0 0 4px #FDE047,10px 14px 0 rgba(0,0,0,.25)}
+.bangunan .atap3d{height:26px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#fff;text-shadow:1px 1px 0 rgba(0,0,0,.4)}
+.bangunan .isi{padding:6px;text-align:center;color:#0F172A}
+.bangunan .isi .icon{font-size:34px;filter:drop-shadow(2px 2px 0 rgba(0,0,0,.15))}
+.bangunan .isi b{font-size:12px;display:block}
+.bangunan .isi span{font-size:10px;color:#64748B}
+.taman3d{position:absolute;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:inset 0 0 0 2px rgba(0,0,0,.1),4px 4px 0 rgba(0,0,0,.15)}
+.labelMap{position:absolute;font-size:10px;font-weight:900;background:#0F172A;color:#fff;border-radius:20px;padding:3px 8px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.3);z-index:2}
+.lampu{position:absolute;font-size:22px;z-index:3}
+.lampu.nyala{filter:drop-shadow(0 0 8px #FDE047)}
+.mobilMap{position:absolute;font-size:28px;z-index:5;filter:drop-shadow(3px 3px 0 rgba(0,0,0,.25))}
+.mobilMap.m1{animation:mobilH 6s linear infinite}
+.mobilMap.m2{animation:mobilH2 8s linear infinite}
+@keyframes mobilH{from{left:-70px}to{left:1150px}}
+@keyframes mobilH2{from{left:1150px;transform:scaleX(-1)}to{left:-70px;transform:scaleX(-1)}}
+.orangMap{position:absolute;font-size:26px;z-index:4;animation:orangJalan .45s infinite alternate}
 @keyframes orangJalan{from{transform:rotate(-6deg) translateY(0)}to{transform:rotate(6deg) translateY(-3px)}}
-/* PLAYER */
-#playerWrap{position:absolute;width:52px;height:58px;z-index:20;transition:left .08s linear,top .08s linear;pointer-events:none}
-#playerBayangan{position:absolute;bottom:2px;left:6px;width:40px;height:9px;background:rgba(0,0,0,.3);border-radius:50%}
-#player{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);font-size:42px;filter:drop-shadow(2px 3px 0 rgba(0,0,0,.3))}
-#player.jalan{animation:playerJalan .3s infinite alternate}
-@keyframes playerJalan{0%{transform:translateX(-50%) rotate(-8deg) translateY(0) scale(1,1)}100%{transform:translateX(-50%) rotate(8deg) translateY(-6px) scale(.96,1.04)}}
-#playerName{position:absolute;top:-2px;left:50%;transform:translateX(-50%);background:#1F2937;color:#fff;font-size:9px;font-weight:900;padding:2px 6px;border-radius:10px;white-space:nowrap}
-#playerKeranjang{position:absolute;top:22px;right:-2px;font-size:16px}
-.jejak{position:absolute;width:14px;height:7px;background:rgba(0,0,0,.15);border-radius:50%;z-index:1;pointer-events:none}
-/* KONTROL */
-#kontrol{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:3px solid #1F2937;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;z-index:100}
-#infoToko{flex:1;font-size:12px;font-weight:700}
-#infoToko small{color:#666;font-weight:400;display:block}
+/* PLAYER ULTRA */
+#playerWrap{position:absolute;width:56px;height:64px;z-index:20;pointer-events:none;transition:left .06s linear,top .06s linear}
+#playerBayangan{position:absolute;bottom:2px;left:8px;width:40px;height:10px;background:rgba(0,0,0,.35);border-radius:50%;filter:blur(1px)}
+#player{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);font-size:46px;filter:drop-shadow(3px 4px 0 rgba(0,0,0,.3))}
+#player.jalan{animation:playerJalan .28s infinite alternate}
+@keyframes playerJalan{0%{transform:translateX(-50%) rotate(-9deg) translateY(0) scale(1,1)}100%{transform:translateX(-50%) rotate(9deg) translateY(-7px) scale(.94,1.06)}}
+#player.lari{animation:playerLari .18s infinite alternate}
+@keyframes playerLari{0%{transform:translateX(-50%) rotate(-14deg) translateY(0) scale(.95,1.05)}100%{transform:translateX(-50%) rotate(14deg) translateY(-10px) scale(1.05,.95)}}
+#playerName{position:absolute;top:-4px;left:50%;transform:translateX(-50%);background:#0F172A;color:#FDE047;font-size:9px;font-weight:900;padding:2px 7px;border-radius:12px;white-space:nowrap;border:1px solid #FDE047}
+#playerKeranjang{position:absolute;top:24px;right:-4px;font-size:18px;filter:drop-shadow(1px 1px 0 rgba(0,0,0,.3))}
+.efekAngin{position:absolute;font-size:16px;opacity:0;pointer-events:none}
+.efekAngin.show{animation:angin .4s forwards}
+@keyframes angin{from{transform:translateX(0);opacity:1}to{transform:translateX(-30px);opacity:0}}
+.jejak{position:absolute;width:14px;height:7px;background:rgba(0,0,0,.18);border-radius:50%;z-index:1;pointer-events:none}
+.kupu{position:absolute;font-size:16px;animation:kupuTerbang 5s ease-in-out infinite;z-index:6}
+@keyframes kupuTerbang{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(30px,-20px) rotate(15deg)}100%{transform:translate(0,0)}}
+/* KONTROL KEREN */
+#kontrol{position:fixed;left:0;right:0;bottom:0;background:rgba(15,23,42,.95);backdrop-filter:blur(12px);padding:10px 12px;display:flex;justify-content:space-between;align-items:center;z-index:100;border-top:1px solid rgba(255,255,255,.15)}
+#infoToko{flex:1}
+#infoToko b{font-size:13px}
+#infoToko small{color:#94A3B8;font-size:11px;display:block}
 #joystick{display:flex;gap:6px;align-items:center}
-.joyBtn{width:44px;height:44px;border:3px solid #1F2937;border-radius:50%;background:#FFD600;font-size:20px;font-weight:900;box-shadow:0 3px 0 #1F2937}
-.joyBtn:active{transform:translateY(2px);box-shadow:none;background:#FEF08A}
-.joyMid{width:44px;text-align:center;font-size:22px}
-.btnMasuk{background:#22C55E;color:#fff;border:3px solid #1F2937;border-radius:20px;padding:9px 14px;font-weight:900;font-size:12px;box-shadow:0 3px 0 #1F2937;display:none}
-.btnMasuk:active{transform:translateY(2px);box-shadow:none}
-/* POPUP WARUNG */
-#popup{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:200;display:none;align-items:flex-end;justify-content:center}
-#popupCard{background:#fff;width:100%;max-width:780px;max-height:88vh;overflow-y:auto;border-radius:22px 22px 0 0;padding:14px;padding-bottom:20px;animation:popupNaik .3s}
+.joyBtn{width:46px;height:46px;border-radius:50%;background:linear-gradient(180deg,#334155,#0F172A);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:18px;box-shadow:0 4px 0 #000}
+.joyBtn:active{transform:translateY(2px);box-shadow:none;background:#F97316}
+.btnMasuk{background:linear-gradient(90deg,#22C55E,#16A34A);color:#fff;border:0;border-radius:22px;padding:10px 16px;font-weight:900;font-size:12px;box-shadow:0 0 20px rgba(34,197,94,.6);display:none;animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.btnDash{background:linear-gradient(90deg,#8B5CF6,#EC4899);color:#fff;border:0;border-radius:20px;padding:8px 12px;font-weight:900;font-size:11px}
+#minimap{position:absolute;top:8px;right:8px;width:96px;height:76px;background:rgba(15,23,42,.9);border:2px solid #FDE047;border-radius:12px;z-index:10;padding:5px;font-size:9px;font-weight:900;color:#FDE047}
+#minimapDot{position:absolute;width:9px;height:9px;background:#EF4444;border-radius:50%;border:2px solid #fff;box-shadow:0 0 8px #EF4444}
+/* POPUP */
+#popup{position:fixed;inset:0;background:rgba(0,0,0,.65);backdrop-filter:blur(4px);z-index:200;display:none;align-items:flex-end;justify-content:center}
+#popupCard{background:#F8FAFC;color:#0F172A;width:100%;max-width:780px;max-height:90vh;overflow-y:auto;border-radius:24px 24px 0 0;padding:16px;padding-bottom:22px;animation:popupNaik .3s cubic-bezier(.68,-.55,.27,1.55)}
 @keyframes popupNaik{from{transform:translateY(100%)}to{transform:translateY(0)}}
 .popupHeader{display:flex;justify-content:space-between;align-items:center}
 .popupHeader h2{margin:0;font-size:17px}
-.popupHeader button{background:#EF4444;color:#fff;border:2px solid #1F2937;border-radius:50%;width:32px;height:32px;font-weight:900}
+.popupHeader button{background:#EF4444;color:#fff;border:0;border-radius:50%;width:32px;height:32px;font-weight:900}
 .pasarGrid{display:flex;gap:8px;overflow-x:auto;padding:8px 0}
-.supplierCard{flex:0 0 130px;border:2px solid #1F2937;border-radius:12px;padding:8px;text-align:center;background:#FFFDE7}
+.supplierCard{flex:0 0 132px;border:2px solid #0F172A;border-radius:14px;padding:8px;text-align:center;background:#FFFDE7}
 .supplierCard .thumb{font-size:30px}
-.supplierCard b{font-size:11px;display:block}
-.supplierCard button{width:100%;background:#22C55E;color:#fff;border:2px solid #1F2937;border-radius:20px;padding:6px;font-weight:900;margin-top:4px;font-size:11px}
-.customerRow{display:flex;gap:10px;align-items:center;background:#FEF3C7;border:2px solid #1F2937;border-radius:12px;padding:8px;margin:8px 0}
-.customerRow .ava{font-size:36px}
+.supplierCard button{width:100%;background:#22C55E;color:#fff;border:0;border-radius:20px;padding:7px;font-weight:900;margin-top:4px}
+.customerRow{display:flex;gap:10px;align-items:center;background:#FEF3C7;border:2px solid #0F172A;border-radius:14px;padding:9px;margin:8px 0}
 .menuGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.menuCard{border:2px solid #1F2937;border-radius:12px;padding:8px;text-align:center;background:#fff}
+.menuCard{border:2px solid #0F172A;border-radius:12px;padding:8px;text-align:center;background:#fff}
 .menuCard:disabled{opacity:.4}
-.menuCard div{font-size:28px}
-.menuCard b{font-size:11px;display:block}
-.nampan{display:flex;gap:6px;justify-content:center;background:#F3F4F6;border-radius:10px;padding:8px;min-height:44px;margin:8px 0}
-.btnKasih{width:100%;background:#22C55E;color:#fff;border:3px solid #1F2937;border-radius:20px;padding:11px;font-weight:900}
-.msgBar{background:#DCFCE7;border-radius:8px;padding:7px;font-size:12px;font-weight:700;margin:6px 0}
-#minimap{position:absolute;top:8px;right:8px;width:92px;height:72px;background:rgba(255,255,255,.95);border:2px solid #1F2937;border-radius:10px;z-index:10;padding:4px;font-size:9px;font-weight:900}
-#minimapDot{position:absolute;width:8px;height:8px;background:#EF4444;border-radius:50%;border:1px solid #fff}
+.nampan{display:flex;gap:6px;justify-content:center;background:#E2E8F0;border-radius:10px;padding:8px;min-height:44px;margin:8px 0}
+.btnKasih{width:100%;background:#22C55E;color:#fff;border:0;border-radius:20px;padding:12px;font-weight:900}
+.confetti{position:fixed;font-size:20px;z-index:300;pointer-events:none;animation:confettiJatuh 1.2s forwards}
+@keyframes confettiJatuh{0%{transform:translateY(-20px) rotate(0);opacity:1}100%{transform:translateY(300px) rotate(360deg);opacity:0}}
+#shake{animation:shakeAnim .3s}
+@keyframes shakeAnim{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+#toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:#0F172A;color:#FDE047;border:1px solid #FDE047;border-radius:20px;padding:8px 14px;font-size:12px;font-weight:900;z-index:300;display:none;box-shadow:0 0 20px rgba(253,224,71,.5)}
 </style>
 </head>
 <body>
 <div class="header">
-<div class="logo"><div class="logoIcon">🗺️</div><div><h1>Peta Pasar Saketi</h1><p>Petualangan Belanja • AIDIL Synowski</p></div></div>
-<div class="saldo">💰 <span id="coins">Rp 50.000</span> • 😊 <span id="served">0</span> • 💹 <span id="untung">Rp 0</span></div>
+<div class="logo"><div class="logoIcon">🗺️</div><div><h1>Pasar Saketi <span style="color:#FBBF24">PRO</span></h1><p>Petualangan Belanja • AIDIL Synowski</p></div></div>
+<div class="topStats"><div class="chip">💰 <b id="coins">Rp 50.000</b></div><div class="chip">😊 <b id="served">0</b></div><div class="chip">💹 <b id="untung">Rp 0</b></div><div class="chip">🌤️ <b id="waktu">Siang</b></div></div>
 </div>
-
+<div class="questBar"><span>🎯 <span id="questText">Beli 3 Stok di Pasar Induk!</span></span><div class="progress"><div class="fill" id="questFill" style="width:0%"></div></div><span id="questCount">0/3</span></div>
+<div id="toast"></div>
 <div id="mapWrap">
 <div id="map">
+<div class="langitMap" id="langitMap"><span style="position:absolute;right:14px;top:6px;font-size:26px" id="matahari">☀️</span></div>
 <!-- Jalan -->
-<div class="jalanH" style="top:280px"><div class="garisH"></div></div>
-<div class="jalanH" style="top:560px"><div class="garisH"></div></div>
-<div class="jalanV" style="left:480px"><div class="garisV"></div></div>
-<div class="trotoarH" style="top:262px"></div>
-<div class="trotoarH" style="top:350px"></div>
-<!-- Gapura -->
-<div class="gapuraMap" style="left:20px;top:10px">🇮🇩 GERBANG PASAR SAKETI 🇮🇩<br>Selamat Datang!</div>
-<div class="labelPeta" style="left:20px;top:60px">🌳 Taman Pasar</div>
-<div class="taman" style="left:20px;top:80px;width:160px;height:90px">🌳 🪑 🌸 🪑 🌳</div>
-<div class="labelPeta" style="left:200px;top:60px">🅿️ Parkir Motor</div>
-<div class="parkir" style="left:200px;top:80px;width:200px;height:90px">🛵 🛵 🚗 🛵</div>
-<div class="labelPeta" style="left:420px;top:60px">⛲ Alun-Alun</div>
-<div class="taman" style="left:420px;top:80px;width:180px;height:90px">⛲ 🌳 🪑 🌳</div>
-<div class="labelPeta" style="left:650px;top:60px">🕌 Mushola Pasar</div>
-<div class="taman" style="left:650px;top:80px;width:140px;height:90px;background:#FEF3C7">🕌 🙏 🕌</div>
-<!-- Pasar Induk -->
-<div class="toko" id="tokoPasar" data-w="-1" style="left:620px;top:190px;width:200px">
-<div class="tokoAtap" style="background:#16A34A"></div>
-<div class="tokoIcon">🛒</div><div class="tokoNama">PASAR INDUK SAKETI</div><div class="tokoJual">Beli Stok Murah Di Sini!</div>
-</div>
-<!-- Warung Atas -->
-<div class="toko" id="toko0" data-w="0" style="left:30px;top:190px;width:150px">
-<div class="tokoAtap" style="background:#EF4444"></div>
-<div class="tokoIcon">🍳</div><div class="tokoNama">WARUNG AIDIL</div><div class="tokoJual">Mie • Nasi Goreng</div>
-</div>
-<div class="toko" id="toko1" data-w="1" style="left:210px;top:190px;width:150px">
-<div class="tokoAtap" style="background:#0891B2"></div>
-<div class="tokoIcon">🦐</div><div class="tokoNama">SYNOWSKI</div><div class="tokoJual">Seafood Pantai</div>
-</div>
-<div class="toko" id="toko2" data-w="2" style="left:390px;top:190px;width:150px">
-<div class="tokoAtap" style="background:#9333EA"></div>
-<div class="tokoIcon">🍢</div><div class="tokoNama">PANDEGLANG</div><div class="tokoJual">Sate • Bakso</div>
-</div>
-<!-- Warung Bawah -->
-<div class="toko" id="toko3" data-w="3" style="left:90px;top:390px;width:150px">
-<div class="tokoAtap" style="background:#1D4ED8"></div>
-<div class="tokoIcon">🌙</div><div class="tokoNama">WARUNG MALAM</div><div class="tokoJual">Ayam • Burger</div>
-</div>
-<div class="toko" id="toko4" data-w="4" style="left:280px;top:390px;width:150px">
-<div class="tokoAtap" style="background:#EC4899"></div>
-<div class="tokoIcon">🍦</div><div class="tokoNama">ES KRIM</div><div class="tokoJual">Es Krim • Boba</div>
-</div>
-<div class="toko" id="toko5" data-w="5" style="left:620px;top:390px;width:180px">
-<div class="tokoAtap" style="background:#F59E0B"></div>
-<div class="tokoIcon">🏪</div><div class="tokoNama">TOKO KELONTONG</div><div class="tokoJual">Sembako • Jajan</div>
-</div>
-<div class="labelPeta" style="left:30px;top:560px">🏘️ Perumahan Warga Saketi</div>
-<div class="taman" style="left:30px;top:580px;width:300px;height:80px">🏠 🏠 🌳 🏠 🏠</div>
-<div class="labelPeta" style="left:600px;top:580px">🏖️ Ke Pantai Saketi →</div>
-<div class="taman" style="left:600px;top:580px;width:200px;height:80px;background:#BAE6FD">🏖️ 🌊 🐚 🌊</div>
+<div class="jalanH" style="top:300px"><div class="garisH"></div></div>
+<div class="jalanH" style="top:580px"><div class="garisH"></div></div>
+<div class="jalanV" style="left:520px"><div class="garisV"></div></div>
+<div class="trotoar" style="left:0;right:0;top:282px;height:18px"></div>
+<div class="trotoar" style="left:0;right:0;top:376px;height:18px"></div>
+<div class="trotoar" style="left:502px;top:0;bottom:0;width:18px"></div>
+<!-- Taman & Fasilitas -->
+<div class="taman3d" style="left:22px;top:110px;width:170px;height:92px;background:#86EFAC">🌳 🪑 🌸 🪑 🌳</div>
+<div class="labelMap" style="left:22px;top:86px">🌳 Taman Pasar</div>
+<div class="taman3d" style="left:210px;top:110px;width:200px;height:92px;background:#E5E7EB">🛵 🛵 🚗 🅿️ 🛵</div>
+<div class="labelMap" style="left:210px;top:86px">🅿️ Parkir Motor</div>
+<div class="taman3d" style="left:430px;top:110px;width:180px;height:92px;background:#FEF3C7">⛲ 🌳 🪑 🌳</div>
+<div class="labelMap" style="left:430px;top:86px">⛲ Alun-Alun</div>
+<div class="taman3d" style="left:660px;top:110px;width:150px;height:92px;background:#FDE68A">🕌 🙏 🕌</div>
+<div class="labelMap" style="left:660px;top:86px">🕌 Mushola</div>
+<div class="lampu" id="lampu1" style="left:480px;top:290px">💡</div>
+<div class="lampu" id="lampu2" style="left:560px;top:290px">💡</div>
+<div class="lampu" style="left:100px;top:290px">🚦</div>
+<!-- Bangunan 3D -->
+<div class="bangunan" id="tokoPasar" data-w="-1" style="left:680px;top:210px;width:210px"><div class="atap3d" style="background:#16A34A">🛒 PASAR INDUK</div><div class="isi"><div class="icon">🛒</div><b>PASAR INDUK SAKETI</b><span>Beli Stok Murah • Kulakan</span></div></div>
+<div class="bangunan" id="toko0" data-w="0" style="left:28px;top:210px;width:155px"><div class="atap3d" style="background:#EF4444">🍳 RUKO 1</div><div class="isi"><div class="icon">🍳</div><b>WARUNG AIDIL</b><span>Mie • Nasi Goreng</span></div></div>
+<div class="bangunan" id="toko1" data-w="1" style="left:210px;top:210px;width:155px"><div class="atap3d" style="background:#0891B2">🦐 RUKO 2</div><div class="isi"><div class="icon">🦐</div><b>SYNOWSKI</b><span>Seafood Pantai</span></div></div>
+<div class="bangunan" id="toko2" data-w="2" style="left:390px;top:210px;width:155px"><div class="atap3d" style="background:#9333EA">🍢 RUKO 3</div><div class="isi"><div class="icon">🍢</div><b>PANDEGLANG</b><span>Sate • Bakso</span></div></div>
+<div class="bangunan" id="toko3" data-w="3" style="left:90px;top:410px;width:155px"><div class="atap3d" style="background:#1D4ED8">🌙 RUKO 4</div><div class="isi"><div class="icon">🌙</div><b>WARUNG MALAM</b><span>Ayam • Burger</span></div></div>
+<div class="bangunan" id="toko4" data-w="4" style="left:280px;top:410px;width:155px"><div class="atap3d" style="background:#EC4899">🍦 RUKO 5</div><div class="isi"><div class="icon">🍦</div><b>ES KRIM</b><span>Es Krim • Boba</span></div></div>
+<div class="bangunan" id="toko5" data-w="5" style="left:680px;top:410px;width:185px"><div class="atap3d" style="background:#F59E0B">🏪 RUKO 6</div><div class="isi"><div class="icon">🏪</div><b>TOKO KELONTONG</b><span>Sembako • Jajan</span></div></div>
+<div class="taman3d" style="left:28px;top:600px;width:320px;height:86px;background:#FDE68A">🏠 🏠 🌳 🏠 🏠</div>
+<div class="labelMap" style="left:28px;top:576px">🏘️ Perumahan Warga</div>
+<div class="taman3d" style="left:660px;top:600px;width:210px;height:86px;background:#BAE6FD">🏖️ 🌊 🐚 🌊</div>
+<div class="labelMap" style="left:660px;top:576px">🏖️ Ke Pantai →</div>
 <!-- Mobil & Orang -->
-<div class="mobilMap m1" style="top:295px">🚗</div>
-<div class="mobilMap m2" style="top:575px">🛵</div>
-<div class="mobilMap m1" style="top:575px;animation-delay:-4s">🚚</div>
-<div class="orangLain" style="left:300px;top:280px">🚶‍♀️</div>
-<div class="orangLain" style="left:500px;top:300px;animation-delay:-.2s">🚶‍♂️</div>
-<div class="orangLain" style="left:700px;top:400px">🧕</div>
+<div class="mobilMap m1" style="top:312px">🚗</div>
+<div class="mobilMap m2" style="top:592px">🛵</div>
+<div class="mobilMap m1" style="top:592px;animation-delay:-3s">🚚</div>
+<div class="orangMap" style="left:300px;top:300px">🚶‍♀️</div>
+<div class="orangMap" style="left:520px;top:320px">🚶‍♂️</div>
+<div class="orangMap" style="left:760px;top:430px">🧕</div>
+<div class="kupu" style="left:100px;top:140px">🦋</div>
+<div class="kupu" style="left:480px;top:140px;animation-delay:-2s">🦋</div>
 <!-- PLAYER -->
-<div id="playerWrap" style="left:480px;top:440px">
-<div id="playerName">🧑 AIDIL • Petualang</div>
-<div id="playerBayangan"></div>
-<div id="player">🧑‍🍳</div>
-<div id="playerKeranjang">🧺</div>
-</div>
-<div id="minimap">MINI MAP<br>📍 Pasar Saketi<div id="minimapDot" style="left:44px;top:38px"></div></div>
+<div id="playerWrap" style="left:520px;top:460px"><div id="playerName">🧑 AIDIL • Lv Juragan</div><div id="playerBayangan"></div><div id="player">🧑‍🍳</div><div id="playerKeranjang">🧺</div></div>
+<div id="minimap">MINI MAP • SAKETI<div id="minimapDot" style="left:44px;top:40px"></div></div>
 </div>
 </div>
-
 <div id="kontrol">
-<div id="infoToko"><span id="infoText">🚶 Jalan-jalan di Pasar Saketi...</span><small id="infoSub">Deketin toko sampai kuning, terus pencet MASUK!</small></div>
+<div id="infoToko"><b id="infoText">🚶 Jalan-jalan di Pasar Saketi...</b><small id="infoSub">Deketin toko sampai kuning, pencet MASUK! • Tahan tombol = jalan, pencet DASH = lari!</small></div>
+<button class="btnDash" onclick="dash()">⚡ DASH</button>
 <button class="btnMasuk" id="btnMasuk" onclick="masukToko()">🚪 MASUK</button>
 <div id="joystick">
 <button class="joyBtn" onpointerdown="startMove('left')" onpointerup="stopMove()" onpointerleave="stopMove()">◀</button>
@@ -174,13 +175,10 @@ body{margin:0;background:#87CEEB;font-family:'Comic Sans MS',Arial,sans-serif;ov
 <button class="joyBtn" onpointerdown="startMove('right')" onpointerup="stopMove()" onpointerleave="stopMove()">▶</button>
 </div>
 </div>
-
-<!-- POPUP WARUNG / PASAR -->
 <div id="popup"><div id="popupCard"></div></div>
-
 <script>
 var coins=50000,served=0,totalUntung=0,totalJual=0;
-var px=480,py=440,dir='down',moving=null,nearToko=-2,keranjang=0;
+var px=520,py=460,dir='down',moving=null,nearToko=-2,keranjang=0,lari=false,waktuMode='Siang',questStep=0,questTarget=3,questCount=0;
 var WARUNG_INFO=[
 {name:'Warung Aidil',desc:'Mie • Nasi Goreng • Telur',icon:'🍳'},
 {name:'Warung Synowski',desc:'Seafood Pantai • Udang',icon:'🦐'},
@@ -188,6 +186,12 @@ var WARUNG_INFO=[
 {name:'Warung Malam',desc:'Ayam • Burger • Pizza',icon:'🌙'},
 {name:'Warung Es Krim',desc:'Es Krim • Cupcake • Boba',icon:'🍦'},
 {name:'Toko Kelontong',desc:'Sembako • Jajan • Minuman',icon:'🏪'}
+];
+var QUESTS=[
+{text:'Beli 3 Stok di Pasar Induk!',target:3,reward:5000},
+{text:'Layani 3 Pelanggan di Warung!',target:3,reward:10000},
+{text:'Kumpulin Duit Sampai Rp 80.000!',target:80000,reward:15000},
+{text:'Beli 5 Stok Lagi!',target:5,reward:8000}
 ];
 var BARANG=[
 {w:0,e:'🍳',n:'Telur Ceplok',beli:3000,jual:5000,stok:0},
@@ -229,88 +233,112 @@ var trays={},orders={},pelEmoji={};
 var customers=['👧','👦','👵','👴','👩','🧑','👱‍♀️','🧔','👶','🧕'];
 for(var i=0;i<6;i++){trays[i]=[];orders[i]=[];pelEmoji[i]=customers[Math.floor(Math.random()*customers.length)];}
 function fmt(n){return 'Rp '+n.toLocaleString('id-ID');}
-function updateHUD(){document.getElementById('coins').textContent=fmt(coins);document.getElementById('served').textContent=served;document.getElementById('untung').textContent=fmt(totalUntung);}
-function startMove(d){dir=d;if(moving)return;moving=setInterval(gerak,70);}
-function stopMove(){clearInterval(moving);moving=null;document.getElementById('player').classList.remove('jalan');}
+function showToast(t){var el=document.getElementById('toast');el.textContent=t;el.style.display='block';setTimeout(function(){el.style.display='none';},2200);}
+function updateQuest(){
+  var q=QUESTS[questStep];
+  document.getElementById('questText').textContent=q.text+' • Hadiah '+fmt(q.reward);
+  var prog=0;
+  if(questStep===0||questStep===3){prog=questCount;}
+  else if(questStep===1){prog=served;}
+  else if(questStep===2){prog=coins;}
+  var pct=Math.min(100,Math.round(prog/q.target*100));
+  document.getElementById('questFill').style.width=pct+'%';
+  document.getElementById('questCount').textContent=Math.min(prog,q.target)+'/'+q.target;
+  if(prog>=q.target){
+    coins+=q.reward;showToast('🎉 QUEST SELESAI! +'+fmt(q.reward)+' BONUS!');
+    confettiMeledak();
+    questStep=(questStep+1)%QUESTS.length;questCount=0;
+    setTimeout(updateQuest,600);
+  }
+}
+function confettiMeledak(){
+  var emojis=['🎉','✨','💰','⭐','🎊'];
+  for(var i=0;i<18;i++){
+    (function(ii){
+      var c=document.createElement('div');c.className='confetti';c.textContent=emojis[ii%emojis.length];c.style.left=(10+Math.random()*80)+'%';c.style.top='20%';document.body.appendChild(c);setTimeout(function(){c.remove();},1200);
+    })(i);
+  }
+}
+function updateHUD(){document.getElementById('coins').textContent=fmt(coins);document.getElementById('served').textContent=served;document.getElementById('untung').textContent=fmt(totalUntung);document.getElementById('waktu').textContent=waktuMode;updateQuest();}
+function startMove(d){dir=d;if(moving)return;moving=setInterval(gerak,60);}
+function stopMove(){clearInterval(moving);moving=null;var p=document.getElementById('player');p.classList.remove('jalan','lari');}
+function dash(){lari=true;showToast('⚡ DASH! Lari Cepet 2 Detik!');setTimeout(function(){lari=false;},2000);}
 document.addEventListener('keydown',function(e){
   if(e.key==='ArrowUp'||e.key==='w')startMove('up');
   if(e.key==='ArrowDown'||e.key==='s')startMove('down');
   if(e.key==='ArrowLeft'||e.key==='a')startMove('left');
   if(e.key==='ArrowRight'||e.key==='d')startMove('right');
+  if(e.key==='Shift')dash();
   if(e.key==='Enter' && nearToko!==-2)masukToko();
 });
 document.addEventListener('keyup',function(){stopMove();});
 function gerak(){
-  var step=14;
+  var step=lari?26:14;
   if(dir==='up')py-=step; if(dir==='down')py+=step; if(dir==='left')px-=step; if(dir==='right')px+=step;
-  px=Math.max(0,Math.min(950,px)); py=Math.max(0,Math.min(650,py));
+  px=Math.max(0,Math.min(1040,px)); py=Math.max(0,Math.min(700,py));
   var wrap=document.getElementById('playerWrap');wrap.style.left=px+'px';wrap.style.top=py+'px';
-  var p=document.getElementById('player');p.classList.add('jalan');
-  if(dir==='left')p.textContent='🚶‍♂️'; if(dir==='right')p.textContent='🚶'; if(dir==='up')p.textContent='🧑‍🍳'; if(dir==='down')p.textContent='🧑‍🍳';
-  // Jejak kaki
-  var jejak=document.createElement('div');jejak.className='jejak';jejak.style.left=(px+18)+'px';jejak.style.top=(py+50)+'px';document.getElementById('map').appendChild(jejak);setTimeout(function(){jejak.remove();},2000);
-  // Kamera ngikutin player
+  var p=document.getElementById('player');p.classList.remove('jalan','lari');p.classList.add(lari?'lari':'jalan');
+  if(dir==='left')p.textContent='🚶‍♂️'; if(dir==='right')p.textContent='🚶'; if(dir==='up'||dir==='down')p.textContent='🧑‍🍳';
+  if(lari){var a=document.createElement('div');a.className='efekAngin show';a.textContent='💨';a.style.left=(px-10)+'px';a.style.top=(py+20)+'px';document.getElementById('map').appendChild(a);setTimeout(function(){a.remove();},400);}
+  var jejak=document.createElement('div');jejak.className='jejak';jejak.style.left=(px+20)+'px';jejak.style.top=(py+55)+'px';document.getElementById('map').appendChild(jejak);setTimeout(function(){jejak.remove();},1800);
   var map=document.getElementById('map');
   var wrapW=document.getElementById('mapWrap').clientWidth, wrapH=document.getElementById('mapWrap').clientHeight;
-  var tx=Math.max(-(1000-wrapW),Math.min(0, wrapW/2 - px - 26));
-  var ty=Math.max(-(700-wrapH),Math.min(0, wrapH/2 - py - 29));
+  var tx=Math.max(-(1100-wrapW),Math.min(0, wrapW/2 - px - 28));
+  var ty=Math.max(-(760-wrapH),Math.min(0, wrapH/2 - py - 32));
   map.style.transform='translate('+tx+'px,'+ty+'px)';
-  // Minimap
-  document.getElementById('minimapDot').style.left=(px/1000*80)+'px';
-  document.getElementById('minimapDot').style.top=(py/700*60)+'px';
+  document.getElementById('minimapDot').style.left=(px/1100*84)+'px';
+  document.getElementById('minimapDot').style.top=(py/760*64)+'px';
   cekDekat();
 }
 function cekDekat(){
   nearToko=-2;
-  var tokos=document.querySelectorAll('.toko');
-  var bestDist=9999;
+  var tokos=document.querySelectorAll('.bangunan');
+  var best=9999;
   tokos.forEach(function(t){
     var w=parseInt(t.getAttribute('data-w'));
-    var rect={left:parseInt(t.style.left),top:parseInt(t.style.top),width:parseInt(t.style.width)};
-    var cx=rect.left+rect.width/2, cy=rect.top+50;
-    var dist=Math.sqrt(Math.pow(px+26-cx,2)+Math.pow(py+29-cy,2));
-    if(dist<110){t.classList.add('dekat'); if(dist<bestDist){bestDist=dist;nearToko=w;}}
+    var left=parseInt(t.style.left), top=parseInt(t.style.top), width=parseInt(t.style.width);
+    var cx=left+width/2, cy=top+60;
+    var dist=Math.sqrt(Math.pow(px+28-cx,2)+Math.pow(py+32-cy,2));
+    if(dist<120){t.classList.add('dekat'); if(dist<best){best=dist;nearToko=w;}}
     else{t.classList.remove('dekat');}
   });
   var info=document.getElementById('infoText'), sub=document.getElementById('infoSub'), btn=document.getElementById('btnMasuk');
-  if(nearToko===-1){info.textContent='🛒 Kamu di depan PASAR INDUK!';sub.textContent='Masuk buat beli stok murah!';btn.style.display='block';btn.textContent='🚪 MASUK PASAR';}
-  else if(nearToko>=0){info.textContent='🏪 Kamu di depan '+WARUNG_INFO[nearToko].name+'!';sub.textContent=WARUNG_INFO[nearToko].desc+' • Pencet MASUK buat jualan!';btn.style.display='block';btn.textContent='🚪 MASUK WARUNG';}
-  else{info.textContent='🚶 Jalan-jalan di Pasar Saketi...';sub.textContent='Deketin toko sampai kuning, terus pencet MASUK!';btn.style.display='none';}
+  if(nearToko===-1){info.textContent='🛒 Di depan PASAR INDUK!';sub.textContent='Masuk buat beli stok murah!';btn.style.display='block';btn.textContent='🚪 MASUK PASAR';}
+  else if(nearToko>=0){info.textContent='🏪 Di depan '+WARUNG_INFO[nearToko].name+'!';sub.textContent=WARUNG_INFO[nearToko].desc;btn.style.display='block';btn.textContent='🚪 MASUK WARUNG';}
+  else{info.textContent='🚶 Jalan-jalan di Pasar Saketi...';sub.textContent='Deketin toko sampai kuning, pencet MASUK! • Pencet DASH buat lari!';btn.style.display='none';}
 }
 function masukToko(){
   var w=nearToko;
   var popup=document.getElementById('popup'), card=document.getElementById('popupCard');
   popup.style.display='flex';
   if(w===-1){
-    // PASAR INDUK - BELI STOK
-    var html='<div class="popupHeader"><h2>🛒 Pasar Induk Saketi — Beli Stok</h2><button onclick="tutupPopup()">✕</button></div><p style="font-size:12px;color:#666">Beli murah di sini, jual mahal di warung! Duit kamu: <b>'+fmt(coins)+'</b></p><div class="pasarGrid">';
+    var html='<div class="popupHeader"><h2>🛒 Pasar Induk Saketi — Beli Stok</h2><button onclick="tutupPopup()">✕</button></div><p style="font-size:12px;color:#666">Duit kamu: <b>'+fmt(coins)+'</b> • Beli murah, jual mahal = untung!</p><div class="pasarGrid">';
     for(var i=0;i<BARANG.length;i++){
       (function(idx){
         var b=BARANG[idx];
         html+='<div class="supplierCard"><div class="thumb">'+b.e+'</div><b>'+b.n+'</b><span>Beli '+fmt(b.beli)+'</span><br><span style="color:#16A34A;font-weight:800">Stok: '+b.stok+'</span><br><button onclick="beliStok('+idx+')">＋ Beli</button></div>';
       })(i);
     }
-    html+='</div><p style="font-size:11px;color:#666">💡 Tips: Beli yang laris aja! Terus jalan ke Warung Aidil buat jualan!</p><button onclick="tutupPopup()" style="width:100%;background:#1F2937;color:#fff;border:0;padding:10px;border-radius:20px;font-weight:900">⬅️ Balik Jalan-Jalan</button>';
+    html+='</div><button onclick="tutupPopup()" style="width:100%;background:#0F172A;color:#fff;border:0;padding:11px;border-radius:20px;font-weight:900">⬅️ Balik Jalan-Jalan</button>';
     card.innerHTML=html;
     return;
   }
-  // WARUNG - JUALAN
   if(orders[w].length===0){buatPelanggan(w);}
   var info=WARUNG_INFO[w];
   var h='<div class="popupHeader"><h2>'+info.icon+' '+info.name+'</h2><button onclick="tutupPopup()">✕</button></div>';
-  h+='<p style="font-size:12px;color:#666;margin:4px 0">'+info.desc+' • Kamu lagi di dalam warung ini!</p>';
-  h+='<div class="customerRow"><div class="ava" id="pelPopup'+w+'">'+pelEmoji[w]+'</div><div><b>Pelanggan:</b><br><span style="font-size:20px" id="orderPopup'+w+'">'+orders[w].map(function(ix){return BARANG[ix].e;}).join(' + ')+'</span><br><small>Mau: '+orders[w].map(function(ix){return BARANG[ix].n;}).join(', ')+'</small></div></div>';
-  h+='<div class="msgBar" id="msgPopup'+w+'">Pilih menu dari etalase, terus kasih ke pelanggan!</div>';
+  h+='<p style="font-size:12px;color:#666;margin:4px 0">'+info.desc+'</p>';
+  h+='<div class="customerRow"><div style="font-size:36px" id="pelPopup'+w+'">'+pelEmoji[w]+'</div><div><b>Pelanggan Mau:</b><br><span style="font-size:20px" id="orderPopup'+w+'">'+orders[w].map(function(ix){return BARANG[ix].e;}).join(' + ')+'</span><br><small>'+orders[w].map(function(ix){return BARANG[ix].n;}).join(', ')+'</small></div></div>';
+  h+='<div style="background:#DCFCE7;border-radius:8px;padding:7px;font-size:12px;font-weight:700" id="msgPopup'+w+'">Pilih menu, terus kasih ke pelanggan!</div>';
   h+='<div class="nampan" id="trayPopup'+w+'"><span style="color:#999;font-size:12px">Nampan kosong...</span></div>';
   h+='<div class="menuGrid">';
   for(var j=0;j<BARANG.length;j++){
     if(BARANG[j].w!==w)continue;
     (function(idx){
       var b=BARANG[idx];
-      h+='<button class="menuCard" '+(b.stok==0?'disabled':'')+' onclick="masakPopup('+w+','+idx+')"><div>'+b.e+'</div><b>'+b.n+'</b><span style="color:#EA580C;font-weight:900">'+fmt(b.jual)+'</span><br><small>Stok '+b.stok+'</small></button>';
+      h+='<button class="menuCard" '+(b.stok==0?'disabled':'')+' onclick="masakPopup('+w+','+idx+')"><div style="font-size:28px">'+b.e+'</div><b>'+b.n+'</b><br><span style="color:#EA580C;font-weight:900">'+fmt(b.jual)+'</span><br><small>Stok '+b.stok+'</small></button>';
     })(j);
   }
-  h+='</div><button class="btnKasih" onclick="kasihPopup('+w+')">🍽️ KASIH KE PEMBELI & TERIMA DUIT!</button><button onclick="tutupPopup()" style="width:100%;background:#fff;border:2px solid #1F2937;border-radius:20px;padding:9px;font-weight:900;margin-top:8px">⬅️ Keluar Warung & Jalan Lagi</button>';
+  h+='</div><button class="btnKasih" onclick="kasihPopup('+w+')">🍽️ KASIH KE PEMBELI & TERIMA DUIT!</button><button onclick="tutupPopup()" style="width:100%;background:#fff;border:2px solid #0F172A;border-radius:20px;padding:9px;font-weight:900;margin-top:8px">⬅️ Keluar & Jalan Lagi</button>';
   card.innerHTML=h;
   renderTrayPopup(w);
 }
@@ -325,17 +353,16 @@ function buatPelanggan(w){
 }
 function beliStok(idx){
   var b=BARANG[idx];
-  if(coins<b.beli){alert('Saldo kurang! Jual dulu stok yang ada di warung.');return;}
-  coins-=b.beli;b.stok++;keranjang++;
+  if(coins<b.beli){showToast('Saldo kurang! Jual dulu di warung!');return;}
+  coins-=b.beli;b.stok++;keranjang++;questCount++;
   document.getElementById('playerKeranjang').textContent='🧺 x'+keranjang;
   updateHUD();
-  // Refresh popup pasar
   masukToko();
 }
 function masakPopup(w,idx){
   var b=BARANG[idx];
-  if(b.stok<=0){alert('Stok habis! Balik ke Pasar Induk dulu beli stok!');return;}
-  if(trays[w].length>=3){alert('Nampan penuh!');return;}
+  if(b.stok<=0){showToast('Stok habis! Balik ke Pasar Induk!');return;}
+  if(trays[w].length>=3){showToast('Nampan penuh!');return;}
   trays[w].push(idx);
   renderTrayPopup(w);
 }
@@ -345,7 +372,7 @@ function renderTrayPopup(w){
   else{t.innerHTML='';for(var i=0;i<trays[w].length;i++){t.innerHTML+='<div style="font-size:28px">'+BARANG[trays[w][i]].e+'</div>';}}
 }
 function kasihPopup(w){
-  if(trays[w].length==0){alert('Nampan kosong! Pilih menu dulu!');return;}
+  if(trays[w].length==0){showToast('Nampan kosong! Pilih menu dulu!');return;}
   var a=trays[w].slice().sort().join(',');
   var b=orders[w].slice().sort().join(',');
   var benar=(a===b);
@@ -354,28 +381,46 @@ function kasihPopup(w){
     var tj=0,tb=0;
     for(var i=0;i<trays[w].length;i++){var br=BARANG[trays[w][i]];tj+=br.jual;tb+=br.beli;br.stok--;}
     coins+=tj;totalJual+=tj;totalUntung+=(tj-tb);served++;
-    if(msg)msg.textContent='YEAY! BENAR! Pelanggan bayar '+fmt(tj)+'! Untung '+fmt(tj-tb)+'! 💰🎉';
+    if(msg)msg.textContent='YEAY! BENAR! Bayar '+fmt(tj)+'! Untung '+fmt(tj-tb)+'! 💰';
     var pel=document.getElementById('pelPopup'+w);if(pel)pel.textContent='😍';
+    document.body.id='shake';setTimeout(function(){document.body.id='';},350);
+    confettiMeledak();
   }else{
     coins+=2000;totalJual+=2000;served++;
-    if(msg)msg.textContent='Aduh salah... Pelanggan tetep bayar Rp 2.000. 😅';
+    if(msg)msg.textContent='Aduh salah... Tetep bayar Rp 2.000. 😅';
     var pel2=document.getElementById('pelPopup'+w);if(pel2)pel2.textContent='😕';
   }
   updateHUD();
-  setTimeout(function(){
-    buatPelanggan(w);
-    masukToko();
-  },1200);
+  setTimeout(function(){buatPelanggan(w);masukToko();},1100);
 }
-// Klik toko langsung masuk
-document.querySelectorAll('.toko').forEach(function(t){
-  t.addEventListener('click',function(){
-    nearToko=parseInt(t.getAttribute('data-w'));
-    masukToko();
-  });
+document.querySelectorAll('.bangunan').forEach(function(t){
+  t.addEventListener('click',function(){nearToko=parseInt(t.getAttribute('data-w'));masukToko();});
 });
+// Siklus Waktu: Siang -> Sore -> Malam -> Siang
+var waktuIdx=0;
+setInterval(function(){
+  waktuIdx=(waktuIdx+1)%3;
+  var map=document.getElementById('map');
+  var matahari=document.getElementById('matahari');
+  if(waktuIdx===0){waktuMode='Siang';map.className='';matahari.textContent='☀️';document.getElementById('lampu1').classList.remove('nyala');document.getElementById('lampu2').classList.remove('nyala');}
+  else if(waktuIdx===1){waktuMode='Sore';map.classList.add('sore');map.classList.remove('malam');matahari.textContent='🌇';}
+  else{waktuMode='Malam';map.classList.add('malam');map.classList.remove('sore');matahari.textContent='🌙';document.getElementById('lampu1').classList.add('nyala');document.getElementById('lampu2').classList.add('nyala');showToast('🌙 Malam tiba! Lampu jalan nyala! Warung Malam rame!');}
+  updateHUD();
+},25000);
+// Hujan sesekali
+setInterval(function(){
+  if(Math.random()<0.35){
+    showToast('🌧️ Hujan rintik-rintik di Pasar Saketi!');
+    for(var i=0;i<14;i++){
+      (function(ii){
+        var h=document.createElement('div');h.className='hujan';h.style.left=(Math.random()*100)+'%';h.style.top='0';document.getElementById('map').appendChild(h);setTimeout(function(){h.remove();},600);
+      })(i);
+    }
+  }
+},30000);
 updateHUD();
 cekDekat();
+showToast('🎮 Selamat Datang di Pasar Saketi PRO! Jalan ke Pasar Induk dulu!');
 </script>
 </body>
 </html>

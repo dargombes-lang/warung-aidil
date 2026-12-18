@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>PASAR SAKETI V25 - TOUCHSCREEN - by AIDIL Synowski</title>
+<title>PASAR SAKETI V26 - TOUCH FIX - by AIDIL Synowski</title>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:#0B1220;font-family:'Nunito',Arial,sans-serif;overflow:hidden;color:#fff;touch-action:none}
+body{margin:0;background:#0B1220;font-family:'Nunito',Arial,sans-serif;overflow:hidden;color:#fff}
 h1,b{font-family:'Fredoka',Arial,sans-serif}
 .header{background:#0F172A;padding:9px 12px;display:flex;justify-content:space-between;align-items:center;z-index:100;position:relative;border-bottom:1px solid rgba(255,255,255,.15)}
 .logo{display:flex;gap:9px;align-items:center}
-.logoIcon{width:42px;height:42px;background:linear-gradient(135deg,#FFB020,#FF4D00,#FF1E56);border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 6px 16px rgba(255,77,0,.5)}
+.logoIcon{width:42px;height:42px;background:linear-gradient(135deg,#FFB020,#FF4D00,#FF1E56);border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:22px}
 .logo h1{margin:0;font-size:16px;line-height:1}
 .logo h1 span{color:#FFB020}
 .logo p{margin:2px 0 0;font-size:10px;color:#94A3B8}
@@ -21,12 +21,11 @@ h1,b{font-family:'Fredoka',Arial,sans-serif}
 .questBar{background:linear-gradient(90deg,#6D28D9,#DB2777,#F97316);padding:6px 12px;display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:900;z-index:100;position:relative}
 .questBar .progress{flex:1;height:9px;background:rgba(0,0,0,.35);border-radius:20px;margin:0 8px;overflow:hidden}
 .questBar .fill{height:100%;background:#FDE047;transition:width .4s}
-/* MAP - TOUCH AREA */
-#mapWrap{position:relative;width:100%;height:calc(100vh - 138px);background:#7ED957;overflow:hidden;touch-action:none;cursor:grab}
+/* MAP */
+#mapWrap{position:relative;width:100%;height:calc(100vh - 140px);background:#7ED957;overflow:hidden}
 #map{position:absolute;inset:0;width:100%;height:100%;background:#7ED957;overflow:hidden}
 #map:before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(0,0,0,.07) 2px,transparent 2px);background-size:30px 30px;pointer-events:none;z-index:0}
-#hintTouch{position:absolute;top:8px;left:50%;transform:translateX(-50%);background:rgba(15,23,42,.9);color:#FDE047;font-size:11px;font-weight:900;padding:6px 12px;border-radius:20px;z-index:30;white-space:nowrap;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.4);animation:hintPulse 2s infinite}
-@keyframes hintPulse{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.05)}}
+#hintTouch{position:absolute;top:8px;left:50%;transform:translateX(-50%);background:rgba(15,23,42,.92);color:#FDE047;font-size:11px;font-weight:900;padding:6px 12px;border-radius:20px;z-index:30;white-space:nowrap;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.4)}
 .jalanH{position:absolute;left:0;right:0;height:11%;background:#2A3442;box-shadow:inset 0 3px 0 #3D4A5E,inset 0 -3px 0 #1A2433;z-index:1}
 .jalanV{position:absolute;top:0;bottom:0;width:11%;background:#2A3442;box-shadow:inset 3px 0 0 #3D4A5E,inset -3px 0 0 #1A2433;z-index:1}
 .garisH{position:absolute;left:0;right:0;top:50%;height:4px;background:repeating-linear-gradient(90deg,#FDE047 0 26px,transparent 26px 52px);transform:translateY(-50%)}
@@ -55,27 +54,31 @@ h1,b{font-family:'Fredoka',Arial,sans-serif}
 .motorKiri{animation:mobilKiri 6s linear infinite;transform:scaleX(-1)}
 .orangMap{position:absolute;font-size:20px;z-index:4;animation:orangJalan .45s infinite alternate;pointer-events:none}
 @keyframes orangJalan{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
-#playerWrap{position:absolute;width:44px;height:52px;z-index:20;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
-#playerBayangan{position:absolute;bottom:1px;left:7px;width:30px;height:8px;background:rgba(0,0,0,.35);border-radius:50%}
-#player{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-size:36px}
+#playerWrap{position:absolute;width:46px;height:54px;z-index:20;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3));transition:left .05s linear,top .05s linear}
+#playerBayangan{position:absolute;bottom:1px;left:8px;width:30px;height:8px;background:rgba(0,0,0,.35);border-radius:50%}
+#player{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-size:37px}
 #player.jalan{animation:playerJalan .28s infinite alternate}
 @keyframes playerJalan{0%{transform:translateX(-50%) rotate(-9deg)}100%{transform:translateX(-50%) rotate(9deg) translateY(-5px)}}
 #player.lari{animation:playerLari .18s infinite alternate}
 @keyframes playerLari{0%{transform:translateX(-50%) rotate(-14deg)}100%{transform:translateX(-50%) rotate(14deg) translateY(-7px)}}
 #playerName{position:absolute;top:-6px;left:50%;transform:translateX(-50%);background:#0F172A;color:#FDE047;font-size:8px;font-weight:900;padding:2px 6px;border-radius:10px;white-space:nowrap;border:1px solid #FDE047}
 #playerKeranjang{position:absolute;top:20px;right:-2px;font-size:15px}
-/* VIRTUAL JOYSTICK - MUNCUL DI JARI! */
-#joyBase{position:absolute;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.6);backdrop-filter:blur(2px);z-index:40;pointer-events:none;display:none;transform:translate(-50%,-50%)}
-#joyStick{position:absolute;width:48px;height:48px;border-radius:50%;background:linear-gradient(180deg,#FFB020,#FF4D00);box-shadow:0 4px 12px rgba(255,77,0,.6),inset 0 2px 0 rgba(255,255,255,.5);left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;font-size:20px}
-#joyBase.show{display:block}
-/* BOTTOM BAR - TANPA JOYSTICK LAGI! */
-#kontrol{position:fixed;left:0;right:0;bottom:0;background:#0F172A;padding:11px 12px;display:flex;justify-content:space-between;align-items:center;z-index:100;border-top:1px solid rgba(255,255,255,.15);gap:8px}
-#infoToko{flex:1;min-width:0}
-#infoToko b{font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#infoToko small{color:#94A3B8;font-size:11px;display:block}
-.btnMasuk{background:linear-gradient(90deg,#22C55E,#16A34A);color:#fff;border:0;border-radius:22px;padding:11px 15px;font-weight:900;font-size:12px;box-shadow:0 0 18px rgba(34,197,94,.6);display:none;animation:pulse 1s infinite;touch-action:manipulation;cursor:pointer;white-space:nowrap}
+/* TARGET TAP - TITIK TUJUAN */
+#tapTarget{position:absolute;width:34px;height:34px;border:3px solid #EF4444;border-radius:50%;z-index:15;pointer-events:none;display:none;transform:translate(-50%,-50%)}
+#tapTarget:after{content:'';position:absolute;left:50%;top:50%;width:8px;height:8px;background:#EF4444;border-radius:50%;transform:translate(-50%,-50%)}
+#tapTarget.show{display:block;animation:targetPulse .6s infinite}
+@keyframes targetPulse{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:1}50%{transform:translate(-50%,-50%) scale(1.3);opacity:.6}}
+/* KONTROL BAWAH - JOYSTICK TETAP KIRI! */
+#kontrol{position:fixed;left:0;right:0;bottom:0;background:#0F172A;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;z-index:100;border-top:1px solid rgba(255,255,255,.15);gap:8px}
+#joyFixed{position:relative;width:118px;height:118px;flex-shrink:0;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.25);border-radius:50%;touch-action:none}
+#joyFixedThumb{position:absolute;width:52px;height:52px;border-radius:50%;background:linear-gradient(180deg,#FFB020,#FF4D00);box-shadow:0 4px 12px rgba(255,77,0,.6),inset 0 2px 0 rgba(255,255,255,.5);left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;font-size:22px}
+#infoToko{flex:1;min-width:0;text-align:center}
+#infoToko b{font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#infoToko small{color:#94A3B8;font-size:10px;display:block}
+#rightBtns{display:flex;flex-direction:column;gap:6px;flex-shrink:0}
+.btnMasuk{background:linear-gradient(90deg,#22C55E,#16A34A);color:#fff;border:0;border-radius:20px;padding:10px 13px;font-weight:900;font-size:11px;box-shadow:0 0 16px rgba(34,197,94,.6);display:none;animation:pulse 1s infinite;touch-action:manipulation;cursor:pointer;white-space:nowrap}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
-.btnDash{background:linear-gradient(90deg,#8B5CF6,#EC4899);color:#fff;border:0;border-radius:20px;padding:10px 13px;font-weight:900;font-size:11px;touch-action:manipulation;cursor:pointer;box-shadow:0 4px 14px rgba(139,92,246,.5)}
+.btnDash{background:linear-gradient(90deg,#8B5CF6,#EC4899);color:#fff;border:0;border-radius:18px;padding:9px 11px;font-weight:900;font-size:11px;touch-action:manipulation;cursor:pointer}
 #minimap{position:absolute;top:8px;right:8px;width:88px;height:68px;background:rgba(15,23,42,.92);border:2px solid #FDE047;border-radius:12px;z-index:10;padding:5px;font-size:8px;font-weight:900;color:#FDE047;pointer-events:none}
 #minimapDot{position:absolute;width:9px;height:9px;background:#EF4444;border-radius:50%;border:2px solid #fff}
 #popup{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:200;display:none;align-items:flex-end;justify-content:center}
@@ -100,14 +103,14 @@ h1,b{font-family:'Fredoka',Arial,sans-serif}
 </head>
 <body>
 <div class="header">
-<div class="logo"><div class="logoIcon">🗺️</div><div><h1>Pasar Saketi <span>PRO</span></h1><p>TOUCHSCREEN • AIDIL</p></div></div>
+<div class="logo"><div class="logoIcon">🗺️</div><div><h1>Pasar Saketi <span>PRO</span></h1><p>TOUCHSCREEN FIX • AIDIL</p></div></div>
 <div class="topStats"><div class="chip">💰 <b id="coins">Rp 50.000</b></div><div class="chip">😊 <b id="served">0</b></div><div class="chip">💹 <b id="untung">Rp 0</b></div></div>
 </div>
 <div class="questBar"><span>🎯 <span id="questText">Beli 3 Stok di Pasar Induk!</span></span><div class="progress"><div class="fill" id="questFill" style="width:0%"></div></div><span id="questCount">0/3</span></div>
 <div id="toast"></div>
 <div id="mapWrap">
 <div id="map">
-<div id="hintTouch">👆 GESER JARI DI PETA BUAT JALAN! • TAP TOKO BUAT MASUK!</div>
+<div id="hintTouch">👆 TAP PETA = JALAN OTOMATIS! • GESER JOYSTICK KIRI BAWAH JUGA BISA!</div>
 <div class="jalanH" style="top:38%"><div class="garisH"></div></div>
 <div class="jalanH" style="top:74%"><div class="garisH"></div></div>
 <div class="jalanV" style="left:46%"><div class="garisV"></div></div>
@@ -140,21 +143,23 @@ h1,b{font-family:'Fredoka',Arial,sans-serif}
 <div class="mobilMap motorKiri" style="top:77.5%;animation-delay:-2s">🏍️</div>
 <div class="orangMap" style="left:30%;top:39%">🚶‍♀️</div>
 <div class="orangMap" style="left:50%;top:40%">🚶‍♂️</div>
+<div id="tapTarget"></div>
 <div id="playerWrap" style="left:48%;top:58%"><div id="playerName">🧑 AIDIL</div><div id="playerBayangan"></div><div id="player">🧑‍🍳</div><div id="playerKeranjang">🧺</div></div>
 <div id="minimap">MINI MAP<div id="minimapDot" style="left:48%;top:58%"></div></div>
-<!-- VIRTUAL JOYSTICK -->
-<div id="joyBase"><div id="joyStick">🧑</div></div>
 </div>
 </div>
 <div id="kontrol">
-<div id="infoToko"><b id="infoText">👆 Geser jari di peta buat jalan!</b><small id="infoSub">Joystick muncul di jari kamu! Tap toko buat masuk!</small></div>
-<button class="btnDash" id="btnDash">⚡ DASH</button>
-<button class="btnMasuk" id="btnMasuk">🚪 MASUK</button>
+<!-- JOYSTICK TETAP KIRI BAWAH - GAK PINDAH-PINDAH! -->
+<div id="joyFixed"><div id="joyFixedThumb">🧑</div></div>
+<div id="infoToko"><b id="infoText">👆 TAP PETA BUAT JALAN!</b><small id="infoSub">Tap di peta = jalan otomatis! Atau geser joystick kiri!</small></div>
+<div id="rightBtns"><button class="btnDash" id="btnDash">⚡ DASH</button><button class="btnMasuk" id="btnMasuk">🚪 MASUK</button></div>
 </div>
 <div id="popup"><div id="popupCard"></div></div>
 <script>
 var coins=50000,served=0,totalUntung=0,totalJual=0;
 var px=48,py=58,nearToko=-2,keranjang=0,lari=false,questStep=0,questCount=0;
+var targetX=null,targetY=null;
+var joyDX=0,joyDY=0,joyActive=false;
 var WARUNG_INFO=[
 {name:'Warung Aidil',desc:'Mie • Nasi Goreng • Telur',icon:'🍳'},
 {name:'Warung Synowski',desc:'Seafood Pantai • Udang',icon:'🦐'},
@@ -229,104 +234,90 @@ function confettiMeledak(){
   }
 }
 function updateHUD(){document.getElementById('coins').textContent=fmt(coins);document.getElementById('served').textContent=served;document.getElementById('untung').textContent=fmt(totalUntung);updateQuest();}
-// ===== TOUCHSCREEN - VIRTUAL JOYSTICK! =====
-var mapWrap=document.getElementById('mapWrap');
-var joyBase=document.getElementById('joyBase');
-var joyStick=document.getElementById('joyStick');
-var touchId=null, startX=0, startY=0, curX=0, curY=0, isDragging=false, moveLoop=null;
-var hintShown=true;
-function getPos(e){
-  var t=e.touches ? e.touches[0] : e;
-  var r=mapWrap.getBoundingClientRect();
-  return {x:t.clientX-r.left, y:t.clientY-r.top, cx:t.clientX, cy:t.clientY};
-}
-mapWrap.addEventListener('touchstart',function(e){
-  if(e.target.closest('.bangunan'))return; // Kalau tap toko, biarin klik toko, jangan jalan
-  var p=getPos(e);
-  touchId=0; startX=p.x; startY=p.y; curX=p.x; curY=p.y;
-  joyBase.style.left=p.x+'px'; joyBase.style.top=p.y+'px';
-  joyBase.classList.add('show');
-  joyStick.style.left='50%'; joyStick.style.top='50%';
-  if(hintShown){hintShown=false; var h=document.getElementById('hintTouch'); if(h) h.style.display='none';}
-  if(moveLoop) clearInterval(moveLoop);
-  moveLoop=setInterval(gerakTouch,50);
-}, {passive:true});
-mapWrap.addEventListener('touchmove',function(e){
-  if(touchId===null) return;
-  var p=getPos(e);
-  curX=p.x; curY=p.y;
-  var dx=curX-startX, dy=curY-startY;
-  var dist=Math.sqrt(dx*dx+dy*dy);
-  var max=38;
-  if(dist>max){ dx=dx/dist*max; dy=dy/dist*max; }
-  joyStick.style.left=(50+dx/110*100)+'%';
-  joyStick.style.top=(50+dy/110*100)+'%';
-  e.preventDefault();
-}, {passive:false});
-function endTouch(){
-  touchId=null; isDragging=false;
-  joyBase.classList.remove('show');
-  if(moveLoop){clearInterval(moveLoop); moveLoop=null;}
-  var pl=document.getElementById('player'); if(pl) pl.classList.remove('jalan','lari');
-}
-mapWrap.addEventListener('touchend',endTouch);
-mapWrap.addEventListener('touchcancel',endTouch);
-// Mouse juga bisa (buat di laptop)
-var mouseDown=false;
-mapWrap.addEventListener('mousedown',function(e){
-  if(e.target.closest('.bangunan'))return;
-  mouseDown=true; var p=getPos(e); startX=p.x; startY=p.y; curX=p.x; curY=p.y;
-  joyBase.style.left=p.x+'px'; joyBase.style.top=p.y+'px'; joyBase.classList.add('show');
-  if(moveLoop) clearInterval(moveLoop);
-  moveLoop=setInterval(gerakTouch,50);
-});
-mapWrap.addEventListener('mousemove',function(e){
-  if(!mouseDown) return;
-  var p=getPos(e); curX=p.x; curY=p.y;
-  var dx=curX-startX, dy=curY-startY;
-  var dist=Math.sqrt(dx*dx+dy*dy); var max=38;
-  if(dist>max){dx=dx/dist*max; dy=dy/dist*max;}
-  joyStick.style.left=(50+dx/110*100)+'%'; joyStick.style.top=(50+dy/110*100)+'%';
-});
-mapWrap.addEventListener('mouseup',function(){mouseDown=false; endTouch();});
-mapWrap.addEventListener('mouseleave',function(){mouseDown=false; endTouch();});
-// Gerak ngikutin arah jari
-function gerakTouch(){
-  var dx=curX-startX, dy=curY-startY;
-  var dist=Math.sqrt(dx*dx+dy*dy);
-  if(dist<8){ var pl=document.getElementById('player'); if(pl) pl.classList.remove('jalan','lari'); return; }
-  var nx=dx/dist, ny=dy/dist;
-  var speed=lari?1.1:0.55;
-  px+=nx*speed; py+=ny*speed;
+// ===== GAME LOOP - MULUS PAKE requestAnimationFrame! =====
+function gameLoop(){
+  var moved=false;
+  var speed=lari?0.85:0.45;
+  if(joyActive){
+    var d=Math.sqrt(joyDX*joyDX+joyDY*joyDY);
+    if(d>0.15){
+      px+=joyDX*speed; py+=joyDY*speed; moved=true;
+      var p=document.getElementById('player');
+      if(Math.abs(joyDX)>Math.abs(joyDY)){ p.textContent=joyDX>0?'🚶':'🚶‍♂️'; } else { p.textContent='🧑‍🍳'; }
+    }
+  } else if(targetX!==null && targetY!==null){
+    var dx=targetX-px, dy=targetY-py;
+    var dist=Math.sqrt(dx*dx+dy*dy);
+    if(dist<1.2){
+      targetX=null; targetY=null;
+      document.getElementById('tapTarget').classList.remove('show');
+    } else {
+      px+=dx/dist*speed; py+=dy/dist*speed; moved=true;
+      var p2=document.getElementById('player');
+      if(Math.abs(dx)>Math.abs(dy)){ p2.textContent=dx>0?'🚶':'🚶‍♂️'; } else { p2.textContent='🧑‍🍳'; }
+    }
+  }
   px=Math.max(1,Math.min(94,px)); py=Math.max(1,Math.min(93,py));
   var wrap=document.getElementById('playerWrap'); wrap.style.left=px+'%'; wrap.style.top=py+'%';
-  var p=document.getElementById('player'); p.classList.remove('jalan','lari'); p.classList.add(lari?'lari':'jalan');
-  if(Math.abs(dx)>Math.abs(dy)){
-    p.textContent=dx>0?'🚶':'🚶‍♂️';
-  } else {
-    p.textContent='🧑‍🍳';
-  }
-  document.getElementById('minimapDot').style.left=px+'%';
-  document.getElementById('minimapDot').style.top=py+'%';
+  var pl=document.getElementById('player');
+  if(moved){ pl.classList.remove('jalan','lari'); pl.classList.add(lari?'lari':'jalan'); }
+  else { pl.classList.remove('jalan','lari'); }
+  document.getElementById('minimapDot').style.left=px+'%'; document.getElementById('minimapDot').style.top=py+'%';
   cekDekat();
+  requestAnimationFrame(gameLoop);
 }
+requestAnimationFrame(gameLoop);
+// ===== TAP TO MOVE - TAP DI PETA = JALAN OTOMATIS! =====
+var mapWrap=document.getElementById('mapWrap');
+mapWrap.addEventListener('click',function(e){
+  if(e.target.closest('.bangunan')) return;
+  if(e.target.closest('#minimap')) return;
+  var r=mapWrap.getBoundingClientRect();
+  var tx=(e.clientX-r.left)/r.width*100;
+  var ty=(e.clientY-r.top)/r.height*100;
+  targetX=tx; targetY=ty; joyActive=false;
+  var tt=document.getElementById('tapTarget');
+  tt.style.left=tx+'%'; tt.style.top=ty+'%'; tt.classList.add('show');
+  var hint=document.getElementById('hintTouch'); if(hint) hint.style.display='none';
+});
+// ===== JOYSTICK TETAP KIRI BAWAH =====
+var joyFixed=document.getElementById('joyFixed');
+var joyThumb=document.getElementById('joyFixedThumb');
+var joyTouchId=null;
+function joyStart(e){
+  e.preventDefault();
+  var t=e.touches ? e.touches[0] : e;
+  joyTouchId=1;
+  joyMove(t);
+}
+function joyMove(t){
+  var r=joyFixed.getBoundingClientRect();
+  var cx=r.left+r.width/2, cy=r.top+r.height/2;
+  var dx=(t.clientX-cx)/(r.width/2), dy=(t.clientY-cy)/(r.height/2);
+  var d=Math.sqrt(dx*dx+dy*dy);
+  if(d>1){ dx/=d; dy/=d; d=1; }
+  joyDX=dx; joyDY=dy; joyActive=d>0.2;
+  joyThumb.style.left=(50+dx*32)+'%'; joyThumb.style.top=(50+dy*32)+'%';
+  targetX=null; targetY=null; document.getElementById('tapTarget').classList.remove('show');
+}
+function joyEnd(){
+  joyDX=0; joyDY=0; joyActive=false; joyTouchId=null;
+  joyThumb.style.left='50%'; joyThumb.style.top='50%';
+}
+joyFixed.addEventListener('touchstart',joyStart,{passive:false});
+joyFixed.addEventListener('touchmove',function(e){e.preventDefault(); if(e.touches[0]) joyMove(e.touches[0]);},{passive:false});
+joyFixed.addEventListener('touchend',joyEnd);
+joyFixed.addEventListener('touchcancel',joyEnd);
+joyFixed.addEventListener('mousedown',function(e){joyStart(e);});
+document.addEventListener('mousemove',function(e){ if(joyTouchId!==null && !e.touches) joyMove(e); });
+document.addEventListener('mouseup',function(){ if(joyTouchId!==null) joyEnd(); });
 document.getElementById('btnDash').addEventListener('click',function(){dash();});
 document.getElementById('btnMasuk').addEventListener('click',function(){masukToko();});
 function dash(){if(lari)return;lari=true;showToast('⚡ DASH! Lari Cepet 2 Detik!');setTimeout(function(){lari=false;},2000);}
 document.addEventListener('keydown',function(e){
   if(e.key==='Shift')dash();
   if(e.key==='Enter' && nearToko!==-2)masukToko();
-  // Keyboard tetep bisa buat ngetes
-  if(e.key==='ArrowUp'||e.key==='w'){py=Math.max(1,py-1.5); updatePlayerPos();}
-  if(e.key==='ArrowDown'||e.key==='s'){py=Math.min(93,py+1.5); updatePlayerPos();}
-  if(e.key==='ArrowLeft'||e.key==='a'){px=Math.max(1,px-1.5); updatePlayerPos();}
-  if(e.key==='ArrowRight'||e.key==='d'){px=Math.min(94,px+1.5); updatePlayerPos();}
 });
-function updatePlayerPos(){
-  var wrap=document.getElementById('playerWrap'); wrap.style.left=px+'%'; wrap.style.top=py+'%';
-  document.getElementById('minimapDot').style.left=px+'%'; document.getElementById('minimapDot').style.top=py+'%';
-  cekDekat();
-}
 function cekDekat(){
   nearToko=-2;
   var tokos=document.querySelectorAll('.bangunan');
@@ -342,7 +333,7 @@ function cekDekat(){
   var info=document.getElementById('infoText'), sub=document.getElementById('infoSub'), btn=document.getElementById('btnMasuk');
   if(nearToko===-1){info.textContent='🛒 Di depan PASAR INDUK!';sub.textContent='Pencet MASUK buat beli stok!';btn.style.display='block';btn.textContent='🚪 MASUK PASAR';}
   else if(nearToko>=0){info.textContent='🏪 Di depan '+WARUNG_INFO[nearToko].name+'!';sub.textContent=WARUNG_INFO[nearToko].desc;btn.style.display='block';btn.textContent='🚪 MASUK WARUNG';}
-  else{info.textContent='👆 Geser jari di peta buat jalan!';sub.textContent='Joystick muncul di jari kamu! Tap toko buat masuk!';btn.style.display='none';}
+  else{info.textContent='👆 TAP PETA BUAT JALAN!';sub.textContent='Tap di peta = jalan otomatis! Atau geser joystick kiri!';btn.style.display='none';}
 }
 document.querySelectorAll('.bangunan').forEach(function(t){
   t.addEventListener('click',function(e){e.stopPropagation();nearToko=parseInt(t.getAttribute('data-w'));masukToko();});
@@ -436,7 +427,7 @@ function kasihPopup(w){
 document.getElementById('popup').addEventListener('click',function(e){if(e.target.id==='popup'){tutupPopup();}});
 updateHUD();
 cekDekat();
-showToast('👆 TOUCHSCREEN AKTIF! Geser jari di peta buat jalan!');
+showToast('👆 V26! TAP PETA buat jalan otomatis! Atau geser joystick kiri bawah!');
 </script>
 </body>
 </html>

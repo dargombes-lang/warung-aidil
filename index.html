@@ -3,310 +3,279 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>PASAR SAKETI V29 - HD 3D - by AIDIL Synowski</title>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+<title>AKTIVITAS PASAR - PAZU STYLE - by AIDIL Synowski</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none !important;-webkit-user-select:none !important;user-select:none !important}
-html,body{margin:0;padding:0;overscroll-behavior:none}
-body{background:#0B1220;font-family:'Nunito',Arial,sans-serif;color:#fff;overflow-x:hidden}
-/* HEADER HD GLASS */
-.header{background:linear-gradient(180deg,rgba(15,23,42,.98),rgba(15,23,42,.85));backdrop-filter:blur(16px);padding:10px 12px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;border-bottom:1px solid rgba(255,255,255,.15);box-shadow:0 8px 30px rgba(0,0,0,.4)}
+body{margin:0;background:#FFF6E5;font-family:'Baloo 2',Arial,sans-serif;overflow-x:hidden;color:#4A3728}
+/* HEADER PAZU - LEMBUT */
+.header{background:#FFD93D;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;box-shadow:0 4px 0 #F5A623}
 .logo{display:flex;gap:10px;align-items:center}
-.logoIcon{width:46px;height:46px;background:linear-gradient(135deg,#FFD600 0%,#FF8A00 45%,#FF2D55 100%);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 10px 24px rgba(255,138,0,.6),inset 0 2px 0 rgba(255,255,255,.6),inset 0 -3px 0 rgba(0,0,0,.2)}
-.logo h1{margin:0;font-size:17px;font-weight:700;line-height:1;font-family:'Fredoka',Arial,sans-serif}
-.logo h1 span{background:linear-gradient(90deg,#FFD600,#FF6B00);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.logo p{margin:2px 0 0;font-size:10px;color:#94A3B8;font-weight:800;letter-spacing:.5px}
-.topStats{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.chip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:6px 10px;font-size:11px;font-weight:900;display:flex;gap:5px;align-items:center;backdrop-filter:blur(8px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
-.chip b{color:#FDE047;text-shadow:0 0 10px rgba(253,224,71,.6)}
-.questBar{background:linear-gradient(90deg,#7C3AED,#DB2777,#F97316);padding:8px 12px;display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:900;position:sticky;top:66px;z-index:99;box-shadow:0 6px 20px rgba(219,39,119,.4)}
-.questBar .progress{flex:1;height:10px;background:rgba(0,0,0,.35);border-radius:20px;margin:0 10px;overflow:hidden;border:1px solid rgba(255,255,255,.3)}
-.questBar .fill{height:100%;background:linear-gradient(90deg,#FDE047,#FF8A00);box-shadow:0 0 12px #FDE047;transition:width .4s}
-/* HERO HD */
-.hero{margin:12px;background:linear-gradient(135deg,#1E293B 0%,#0F172A 100%);border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:14px;position:relative;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.4)}
-.hero:before{content:'';position:absolute;top:-40px;right:-40px;width:140px;height:140px;background:radial-gradient(circle,rgba(255,180,0,.35),transparent 70%);border-radius:50%}
-.hero h2{margin:0;font-size:18px;font-family:'Fredoka',Arial,sans-serif}
-.hero h2 span{color:#FDE047}
-.hero p{margin:6px 0 0;font-size:13px;line-height:1.6;color:#CBD5E1}
-/* PETA HD 3D - PERSPECTIVE! */
-#mapWrap{position:relative;width:100%;height:640px;background:linear-gradient(180deg,#A7F3D0 0%,#6EE7B7 60%,#34D399 100%);overflow:hidden;border-top:3px solid #0F172A;border-bottom:3px solid #0F172A;perspective:900px}
-#map{position:absolute;inset:0;width:100%;height:100%;transform:rotateX(8deg) scale(1.02);transform-origin:top center;background:linear-gradient(180deg,#86EFAC,#4ADE80);overflow:hidden;box-shadow:inset 0 0 80px rgba(0,0,0,.15)}
-#map:before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(0,0,0,.08) 2px,transparent 2px),radial-gradient(rgba(255,255,255,.2) 1px,transparent 1px);background-size:36px 36px,22px 22px;background-position:0 0,10px 10px;pointer-events:none}
-#hintTouch{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:rgba(15,23,42,.95);color:#FDE047;font-size:12px;font-weight:900;padding:7px 13px;border-radius:20px;z-index:30;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.4);border:1px solid rgba(253,224,71,.5)}
-.jalanH{position:absolute;left:0;right:0;height:11%;background:linear-gradient(180deg,#3A4455,#232E3E 50%,#1A2433);box-shadow:inset 0 3px 0 rgba(255,255,255,.15),inset 0 -3px 0 rgba(0,0,0,.4),0 4px 10px rgba(0,0,0,.3);z-index:1}
-.jalanV{position:absolute;top:0;bottom:0;width:11%;background:linear-gradient(90deg,#3A4455,#232E3E 50%,#1A2433);box-shadow:inset 3px 0 0 rgba(255,255,255,.12),inset -3px 0 0 rgba(0,0,0,.4);z-index:1}
-.garisH{position:absolute;left:0;right:0;top:50%;height:5px;background:repeating-linear-gradient(90deg,#FDE047 0 30px,transparent 30px 60px);transform:translateY(-50%);filter:drop-shadow(0 0 4px rgba(253,224,71,.6))}
-.garisV{position:absolute;top:0;bottom:0;left:50%;width:5px;background:repeating-linear-gradient(180deg,#FDE047 0 30px,transparent 30px 60px);transform:translateX(-50%)}
-.trotoar{position:absolute;background:linear-gradient(180deg,#F1E8D5,#D9CDB0);z-index:1;box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
-.tamanCard{position:absolute;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:24px;z-index:2;box-shadow:0 8px 0 rgba(0,0,0,.18),inset 0 2px 0 rgba(255,255,255,.5),inset 0 -3px 0 rgba(0,0,0,.1);border:2px solid rgba(0,0,0,.08)}
-.labelMap{position:absolute;font-size:10px;font-weight:900;background:rgba(15,23,42,.95);color:#fff;border-radius:20px;padding:4px 9px;white-space:nowrap;z-index:3;box-shadow:0 4px 12px rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.2)}
-/* BANGUNAN 3D HD - ADA SISI KIRI KANAN! */
-.bangunan{position:absolute;border-radius:16px;overflow:hidden;cursor:pointer;z-index:8;background:#fff;box-shadow:10px 14px 0 rgba(0,0,0,.22),0 16px 32px rgba(0,0,0,.25);border:3px solid #0F172A;transform:perspective(600px) rotateX(4deg);transition:transform .15s;touch-action:manipulation}
-.bangunan:active{transform:perspective(600px) rotateX(4deg) scale(.96)}
-.bangunan.dekat{transform:perspective(600px) rotateX(4deg) scale(1.07) translateY(-6px);box-shadow:0 0 0 4px #FDE047,0 0 32px rgba(253,224,71,.9),14px 18px 0 rgba(0,0,0,.22)}
-.bangunan .atap{height:30px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.4);position:relative;box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -4px 0 rgba(0,0,0,.2)}
-.bangunan .fasad{padding:7px 7px 8px;text-align:center;color:#0F172A;background:linear-gradient(180deg,#FFFBEB,#FFF7ED);position:relative}
-.bangunan .fasad:before{content:'';position:absolute;top:0;left:0;right:0;height:8px;background:linear-gradient(180deg,rgba(255,255,255,.7),transparent)}
-.bangunan .fasad .icon{font-size:38px;line-height:1;filter:drop-shadow(0 4px 6px rgba(0,0,0,.2))}
-.bangunan .fasad b{font-size:12px;display:block;line-height:1.1;margin-top:2px}
-.bangunan .fasad span{font-size:10px;color:#64748B;font-weight:800}
-.bangunan .jendelaRow{display:flex;justify-content:center;gap:5px;margin-top:5px}
-.bangunan .jendelaRow i{width:22px;height:15px;background:linear-gradient(180deg,#BAE6FD,#7DD3FC);border:2px solid #0F172A;border-radius:4px;display:block;box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
-.bangunan .pintu{width:26px;height:19px;background:linear-gradient(180deg,#B45309,#92400E);border:2px solid #0F172A;border-radius:6px 6px 0 0;margin:4px auto 0;box-shadow:inset 0 2px 0 rgba(255,255,255,.3)}
-.bangunan .neon{font-size:9px;font-weight:900;background:#0F172A;color:#FDE047;border-radius:20px;padding:3px 8px;display:inline-block;margin-top:5px;box-shadow:0 0 14px rgba(253,224,71,.7)}
-.mobilMap{position:absolute;font-size:26px;z-index:5;pointer-events:none;filter:drop-shadow(3px 4px 0 rgba(0,0,0,.3))}
-.mobilKanan{animation:mobilKanan 7s linear infinite}
+.logoIcon{width:46px;height:46px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 3px 0 rgba(0,0,0,.1)}
+.logo h1{margin:0;font-size:19px;line-height:1;color:#4A3728}
+.logo p{margin:2px 0 0;font-size:11px;color:#8A6D3B;font-weight:700}
+.keranjangBtn{background:#fff;border:3px solid #4A3728;border-radius:20px;padding:6px 12px;font-weight:800;font-size:13px;box-shadow:0 3px 0 #4A3728;display:flex;gap:6px;align-items:center;cursor:pointer}
+.keranjangBtn:active{transform:translateY(2px);box-shadow:none}
+/* JUDUL AKTIVITAS */
+.judul{padding:14px 14px 0;text-align:center}
+.judul h2{margin:0;font-size:22px;color:#4A3728}
+.judul p{margin:4px 0 0;font-size:14px;color:#8A6D3B}
+/* AREA PASAR PAZU - LAPANG, WARNA PASTEL */
+#mapWrap{position:relative;width:100%;height:640px;background:#C8F7C5;overflow:hidden;margin:12px 0;border-top:4px solid #8ED081;border-bottom:4px solid #8ED081;touch-action:none}
+#map{position:absolute;inset:0;background:#C8F7C5;overflow:hidden}
+#map:before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.4) 3px,transparent 3px);background-size:44px 44px;pointer-events:none}
+#hint{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:#fff;color:#4A3728;font-size:13px;font-weight:800;padding:7px 14px;border-radius:20px;z-index:30;white-space:nowrap;box-shadow:0 3px 0 rgba(0,0,0,.12);border:2px solid #4A3728}
+/* JALAN PAZU - LEMBUT */
+.jalanH{position:absolute;left:0;right:0;height:11%;background:#F5E6C8;z-index:1;border-top:2px dashed #D9C69A;border-bottom:2px dashed #D9C69A}
+.jalanV{position:absolute;top:0;bottom:0;width:11%;background:#F5E6C8;z-index:1;border-left:2px dashed #D9C69A;border-right:2px dashed #D9C69A}
+.tamanPazu{position:absolute;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:26px;z-index:2;box-shadow:0 4px 0 rgba(0,0,0,.08)}
+.labelPazu{position:absolute;font-size:11px;font-weight:800;background:#fff;color:#4A3728;border-radius:20px;padding:4px 10px;white-space:nowrap;z-index:3;border:2px solid #4A3728;box-shadow:0 2px 0 #4A3728}
+/* LAPAK PAZU - TENDA WARNA-WARNI, PENJUAL GEDE LUCU! */
+.lapak{position:absolute;width:150px;border-radius:22px;overflow:hidden;cursor:pointer;z-index:8;background:#fff;border:3px solid #4A3728;box-shadow:0 6px 0 rgba(0,0,0,.12);text-align:center;touch-action:manipulation;transition:transform .15s}
+.lapak:active{transform:scale(.96)}
+.lapak.dekat{transform:scale(1.08);box-shadow:0 0 0 4px #FFD93D,0 8px 0 rgba(0,0,0,.12)}
+.lapak .tenda{height:30px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;position:relative}
+/* Tenda garis-garis kaya PAZU */
+.lapak .tenda.stripe1{background:repeating-linear-gradient(90deg,#FF6B6B 0 16px,#fff 16px 32px)}
+.lapak .tenda.stripe1 span{background:#4A3728;color:#fff;padding:2px 8px;border-radius:10px}
+.lapak .tenda.stripe2{background:repeating-linear-gradient(90deg,#4ECDC4 0 16px,#fff 16px 32px)}
+.lapak .tenda.stripe2 span{background:#4A3728;color:#fff;padding:2px 8px;border-radius:10px}
+.lapak .tenda.stripe3{background:repeating-linear-gradient(90deg,#FFD93D 0 16px,#fff 16px 32px)}
+.lapak .tenda.stripe3 span{background:#4A3728;color:#fff;padding:2px 8px;border-radius:10px}
+.lapak .tenda.stripe4{background:repeating-linear-gradient(90deg,#A78BFA 0 16px,#fff 16px 32px)}
+.lapak .tenda.stripe4 span{background:#4A3728;color:#fff;padding:2px 8px;border-radius:10px}
+.lapak .tenda.stripe5{background:repeating-linear-gradient(90deg,#F472B6 0 16px,#fff 16px 32px)}
+.lapak .tenda.stripe5 span{background:#4A3728;color:#fff;padding:2px 8px;border-radius:10px}
+.lapak .tenda.stripe6{background:repeating-linear-gradient(90deg,#60A5FA 0 16px,#fff 16px 32px)}
+.lapak .tenda.stripe6 span{background:#4A3728;color:#fff;padding:2px 8px;border-radius:10px}
+.lapak .isi{padding:6px 6px 8px}
+.lapak .penjual{font-size:44px;line-height:1;filter:drop-shadow(0 3px 0 rgba(0,0,0,.1))}
+.lapak .barangRow{font-size:22px;margin:4px 0}
+.lapak b{font-size:13px;display:block;line-height:1.1}
+.lapak span{font-size:11px;color:#8A6D3B;font-weight:700}
+.lapak .btnLapak{background:#FFD93D;border:2px solid #4A3728;border-radius:20px;padding:5px 10px;font-weight:800;font-size:11px;margin-top:6px;box-shadow:0 2px 0 #4A3728;width:100%}
+.mobilPazu{position:absolute;font-size:24px;z-index:5;pointer-events:none}
+.mobilKanan{animation:mobilKanan 8s linear infinite}
 @keyframes mobilKanan{from{left:-10%}to{left:110%}}
-.mobilKiri{animation:mobilKiri 8s linear infinite;transform:scaleX(-1)}
+.mobilKiri{animation:mobilKiri 9s linear infinite;transform:scaleX(-1)}
 @keyframes mobilKiri{from{left:110%}to{left:-10%}}
-.motorKanan{animation:mobilKanan 5s linear infinite}
-.motorKiri{animation:mobilKiri 6s linear infinite;transform:scaleX(-1)}
-.orangMap{position:absolute;font-size:22px;z-index:4;animation:orangJalan .45s infinite alternate;pointer-events:none;filter:drop-shadow(2px 2px 0 rgba(0,0,0,.2))}
-@keyframes orangJalan{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
-/* PLAYER HD 3D */
-#playerWrap{position:absolute;width:58px;height:66px;z-index:20;pointer-events:none;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))}
-#playerBayangan{position:absolute;bottom:1px;left:14px;width:32px;height:9px;background:rgba(0,0,0,.35);border-radius:50%;filter:blur(1px)}
-#player{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-size:44px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.25))}
-#player.jalan{animation:playerJalan .28s infinite alternate}
-@keyframes playerJalan{0%{transform:translateX(-50%) translateY(0) scale(1,1)}100%{transform:translateX(-50%) translateY(-6px) scale(.96,1.04)}}
-#playerName{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:rgba(15,23,42,.95);color:#FDE047;font-size:9px;font-weight:900;padding:3px 8px;border-radius:12px;white-space:nowrap;border:1px solid #FDE047;box-shadow:0 4px 12px rgba(0,0,0,.4)}
-#playerArah{position:absolute;top:-30px;left:50%;transform:translateX(-50%);font-size:19px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.4))}
-#playerKeranjang{position:absolute;top:24px;right:-2px;font-size:17px}
-#tapTarget{position:absolute;width:38px;height:38px;border:3px solid #EF4444;border-radius:50%;z-index:15;pointer-events:none;display:none;transform:translate(-50%,-50%);box-shadow:0 0 16px rgba(239,68,68,.6)}
-#tapTarget:after{content:'';position:absolute;left:50%;top:50%;width:9px;height:9px;background:#EF4444;border-radius:50%;transform:translate(-50%,-50%)}
+.orangPazu{position:absolute;font-size:24px;z-index:4;animation:orangJalan .5s infinite alternate;pointer-events:none}
+@keyframes orangJalan{from{transform:rotate(-5deg)}to{transform:rotate(5deg) translateY(-3px)}}
+.kupu{position:absolute;font-size:18px;animation:kupu 5s ease-in-out infinite;z-index:6;pointer-events:none}
+@keyframes kupu{0%{transform:translate(0,0)}50%{transform:translate(28px,-18px)}100%{transform:translate(0,0)}}
+/* PLAYER PAZU - GEDE, LUCU! */
+#playerWrap{position:absolute;width:62px;height:70px;z-index:20;pointer-events:none}
+#playerBayangan{position:absolute;bottom:1px;left:16px;width:30px;height:8px;background:rgba(0,0,0,.18);border-radius:50%}
+#player{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-size:48px}
+#player.jalan{animation:playerJalan .32s infinite alternate}
+@keyframes playerJalan{0%{transform:translateX(-50%) rotate(-6deg) translateY(0)}100%{transform:translateX(-50%) rotate(6deg) translateY(-5px)}}
+#playerName{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:#fff;color:#4A3728;font-size:10px;font-weight:800;padding:3px 8px;border-radius:12px;white-space:nowrap;border:2px solid #4A3728}
+#playerKeranjang{position:absolute;top:24px;right:-4px;font-size:19px}
+#tapTarget{position:absolute;width:38px;height:38px;border:3px solid #FF6B6B;border-radius:50%;z-index:15;pointer-events:none;display:none;transform:translate(-50%,-50%)}
+#tapTarget:after{content:'';position:absolute;left:50%;top:50%;width:9px;height:9px;background:#FF6B6B;border-radius:50%;transform:translate(-50%,-50%)}
 #tapTarget.show{display:block;animation:targetPulse .6s infinite}
 @keyframes targetPulse{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:1}50%{transform:translate(-50%,-50%) scale(1.3);opacity:.6}}
-/* KONTROL HD */
-#kontrol{position:sticky;bottom:0;background:linear-gradient(180deg,#1E293B,#0F172A);padding:11px 12px;display:flex;justify-content:space-between;align-items:center;z-index:100;border-top:2px solid #FDE047;gap:10px;padding-bottom:calc(11px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.4)}
-#joyFixed{position:relative;width:124px;height:124px;flex-shrink:0;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.3);border-radius:50%;touch-action:none;box-shadow:inset 0 4px 12px rgba(0,0,0,.4),0 6px 16px rgba(0,0,0,.3)}
-#joyFixedThumb{position:absolute;width:56px;height:56px;border-radius:50%;background:linear-gradient(180deg,#FFD600,#FF6B00 60%,#FF2D55);box-shadow:0 6px 16px rgba(255,107,0,.6),inset 0 2px 0 rgba(255,255,255,.6),inset 0 -3px 0 rgba(0,0,0,.2);left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;font-size:24px}
+/* KONTROL PAZU - SIMPEL, GAK ADA DASH / QUEST! */
+#kontrol{position:sticky;bottom:0;background:#fff;padding:11px 12px;display:flex;justify-content:space-between;align-items:center;z-index:100;border-top:3px solid #FFD93D;gap:10px;padding-bottom:calc(11px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(0,0,0,.08)}
+#joyFixed{position:relative;width:118px;height:118px;flex-shrink:0;background:#FFF6E5;border:3px solid #4A3728;border-radius:50%;touch-action:none}
+#joyFixedThumb{position:absolute;width:54px;height:54px;border-radius:50%;background:#FFD93D;border:3px solid #4A3728;box-shadow:0 3px 0 #4A3728;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;font-size:24px}
 #infoToko{flex:1;min-width:0;text-align:center}
-#infoToko b{font-size:13px;display:block}
-#infoToko small{color:#94A3B8;font-size:11px;display:block}
-#rightBtns{display:flex;flex-direction:column;gap:7px;flex-shrink:0}
-.btnMasuk{background:linear-gradient(90deg,#22C55E,#16A34A);color:#fff;border:0;border-radius:22px;padding:11px 14px;font-weight:900;font-size:12px;box-shadow:0 0 18px rgba(34,197,94,.6),inset 0 1px 0 rgba(255,255,255,.4);display:none;animation:pulse 1s infinite;touch-action:manipulation;cursor:pointer}
+#infoToko b{font-size:14px;display:block;color:#4A3728}
+#infoToko small{color:#8A6D3B;font-size:11px;display:block;font-weight:700}
+.btnMasuk{background:#4ECDC4;color:#fff;border:3px solid #4A3728;border-radius:22px;padding:11px 14px;font-weight:800;font-size:12px;box-shadow:0 3px 0 #4A3728;display:none;animation:pulse 1s infinite;touch-action:manipulation;cursor:pointer;white-space:nowrap}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
-.btnDash{background:linear-gradient(90deg,#8B5CF6,#EC4899);color:#fff;border:0;border-radius:18px;padding:10px 12px;font-weight:900;font-size:11px;box-shadow:0 6px 16px rgba(139,92,246,.5),inset 0 1px 0 rgba(255,255,255,.4);touch-action:manipulation;cursor:pointer}
-/* DAFTAR TOKO HD 3D */
-#daftarToko{padding:12px}
-#daftarToko h2{margin:0 0 10px;font-size:16px;font-family:'Fredoka',Arial,sans-serif}
-.tokoList{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.tokoCard{background:linear-gradient(180deg,#FFFFFF,#F1F5F9);color:#0F172A;border-radius:18px;padding:12px;text-align:center;border:3px solid #0F172A;box-shadow:0 6px 0 #0F172A,0 12px 24px rgba(0,0,0,.25);cursor:pointer}
-.tokoCard:active{transform:translateY(4px);box-shadow:0 1px 0 #0F172A}
-.tokoCard .icon{font-size:40px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.15))}
-.tokoCard b{font-size:13px;display:block}
-.tokoCard span{font-size:11px;color:#64748B;font-weight:700}
-.tokoCard button{width:100%;background:linear-gradient(180deg,#0F172A,#1E293B);color:#fff;border:0;border-radius:20px;padding:9px;font-weight:900;margin-top:7px;font-size:12px;box-shadow:0 3px 0 #000}
-#minimap{position:absolute;top:10px;right:10px;width:92px;height:72px;background:rgba(15,23,42,.92);border:2px solid #FDE047;border-radius:14px;z-index:10;padding:6px;font-size:8px;font-weight:900;color:#FDE047;pointer-events:none;box-shadow:0 6px 16px rgba(0,0,0,.4)}
-#minimapDot{position:absolute;width:10px;height:10px;background:#EF4444;border-radius:50%;border:2px solid #fff;box-shadow:0 0 10px #EF4444}
-#popup{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);z-index:200;display:none;align-items:flex-end;justify-content:center}
-#popupCard{background:#F8FAFC;color:#0F172A;width:100%;max-width:780px;max-height:92dvh;overflow-y:auto;border-radius:26px 26px 0 0;padding:16px;padding-bottom:calc(20px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px rgba(0,0,0,.4)}
+/* DAFTAR LAPAK PAZU - GEDE, WARNA PASTEL */
+#daftarLapak{padding:14px}
+#daftarLapak h2{margin:0 0 10px;font-size:18px;text-align:center}
+.lapakList{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lapakCard{background:#fff;border:3px solid #4A3728;border-radius:20px;padding:12px;text-align:center;box-shadow:0 4px 0 rgba(0,0,0,.1);cursor:pointer}
+.lapakCard:active{transform:translateY(3px);box-shadow:none}
+.lapakCard .penjual{font-size:46px}
+.lapakCard .barang{font-size:24px}
+.lapakCard b{font-size:14px;display:block;color:#4A3728}
+.lapakCard span{font-size:11px;color:#8A6D3B;font-weight:700}
+.lapakCard button{width:100%;background:#FFD93D;border:2px solid #4A3728;border-radius:20px;padding:8px;font-weight:800;margin-top:7px;font-size:12px;color:#4A3728;box-shadow:0 2px 0 #4A3728}
+#popup{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:200;display:none;align-items:flex-end;justify-content:center}
+#popupCard{background:#FFF6E5;width:100%;max-width:780px;max-height:92dvh;overflow-y:auto;border-radius:28px 28px 0 0;padding:16px;padding-bottom:calc(20px + env(safe-area-inset-bottom));border-top:4px solid #FFD93D}
 .popupHeader{display:flex;justify-content:space-between;align-items:center}
-.popupHeader h2{margin:0;font-size:17px;font-family:'Fredoka',Arial,sans-serif}
-.popupHeader button{background:#EF4444;color:#fff;border:0;border-radius:50%;width:34px;height:34px;font-weight:900;touch-action:manipulation;cursor:pointer;box-shadow:0 3px 0 #991B1B}
-.pasarGrid{display:flex;gap:8px;overflow-x:auto;padding:8px 0}
-.supplierCard{flex:0 0 134px;border:2px solid #0F172A;border-radius:16px;padding:9px;text-align:center;background:linear-gradient(180deg,#FFFBEB,#FEF3C7);box-shadow:0 4px 0 #0F172A}
-.supplierCard button{width:100%;background:linear-gradient(180deg,#22C55E,#16A34A);color:#fff;border:0;border-radius:20px;padding:8px;font-weight:900;margin-top:5px;touch-action:manipulation;cursor:pointer;box-shadow:0 3px 0 #14532D}
-.customerRow{display:flex;gap:10px;align-items:center;background:linear-gradient(180deg,#FEF3C7,#FDE68A);border:2px solid #0F172A;border-radius:16px;padding:10px;margin:8px 0;box-shadow:0 3px 0 #0F172A}
-.menuGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.menuCard{border:2px solid #0F172A;border-radius:14px;padding:9px;text-align:center;background:#fff;touch-action:manipulation;cursor:pointer;box-shadow:0 3px 0 #0F172A}
-.menuCard:disabled{opacity:.4}
-.nampan{display:flex;gap:6px;justify-content:center;background:#E2E8F0;border-radius:12px;padding:9px;min-height:46px;margin:8px 0}
-.btnKasih{width:100%;background:linear-gradient(180deg,#22C55E,#16A34A);color:#fff;border:0;border-radius:22px;padding:13px;font-weight:900;touch-action:manipulation;cursor:pointer;box-shadow:0 4px 0 #14532D}
-.btnKeluar{width:100%;background:#fff;border:2px solid #0F172A;border-radius:20px;padding:10px;font-weight:900;margin-top:8px;touch-action:manipulation;cursor:pointer}
+.popupHeader h2{margin:0;font-size:19px;color:#4A3728}
+.popupHeader button{background:#FF6B6B;color:#fff;border:3px solid #4A3728;border-radius:50%;width:34px;height:34px;font-weight:800;box-shadow:0 2px 0 #4A3728}
+.penjualSapa{display:flex;gap:10px;align-items:center;background:#fff;border:3px solid #4A3728;border-radius:18px;padding:10px;margin:10px 0}
+.penjualSapa .ava{font-size:48px}
+.penjualSapa b{font-size:15px;color:#4A3728}
+.penjualSapa p{margin:2px 0 0;font-size:13px;color:#8A6D3B}
+.barangGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.barangCard{background:#fff;border:3px solid #4A3728;border-radius:18px;padding:10px;text-align:center;box-shadow:0 3px 0 #4A3728;cursor:pointer}
+.barangCard:active{transform:translateY(2px);box-shadow:none}
+.barangCard div{font-size:38px}
+.barangCard b{font-size:13px;display:block;color:#4A3728}
+.barangCard span{font-size:11px;color:#8A6D3B;font-weight:700}
+.barangCard button{width:100%;background:#4ECDC4;color:#fff;border:2px solid #4A3728;border-radius:20px;padding:7px;font-weight:800;margin-top:6px;font-size:12px;box-shadow:0 2px 0 #4A3728}
+.keranjangBox{background:#fff;border:3px solid #4A3728;border-radius:18px;padding:10px;margin:10px 0;text-align:center}
+.keranjangBox b{font-size:14px}
+.btnKeluar{width:100%;background:#fff;border:3px solid #4A3728;border-radius:20px;padding:11px;font-weight:800;margin-top:8px;box-shadow:0 3px 0 #4A3728;cursor:pointer}
 .confetti{position:fixed;font-size:20px;z-index:300;pointer-events:none;animation:confettiJatuh 1.2s forwards}
 @keyframes confettiJatuh{0%{transform:translateY(-20px) rotate(0);opacity:1}100%{transform:translateY(300px) rotate(360deg);opacity:0}}
-#toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:#0F172A;color:#FDE047;border:1px solid #FDE047;border-radius:20px;padding:9px 14px;font-size:12px;font-weight:900;z-index:300;display:none;max-width:90%;text-align:center;box-shadow:0 0 22px rgba(253,224,71,.5)}
+#toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:#4A3728;color:#FFD93D;border:2px solid #FFD93D;border-radius:20px;padding:9px 14px;font-size:13px;font-weight:800;z-index:300;display:none;max-width:90%;text-align:center}
 </style>
 </head>
 <body>
 <div class="header">
-<div class="logo"><div class="logoIcon">🗺️</div><div><h1>Pasar Saketi <span>HD 3D</span></h1><p>ULTRA HD • 12D • AIDIL Synowski</p></div></div>
-<div class="topStats"><div class="chip">💰 <b id="coins">Rp 50.000</b></div><div class="chip">😊 <b id="served">0</b></div><div class="chip">💹 <b id="untung">Rp 0</b></div></div>
+<div class="logo"><div class="logoIcon">🧺</div><div><h1>Pasar Ceria</h1><p>AKTIVITAS PASAR • AIDIL</p></div></div>
+<button class="keranjangBtn" onclick="bukaKeranjang()">🧺 Keranjang: <span id="keranjangCount">0</span> Barang</button>
 </div>
-<div class="questBar"><span>🎯 <span id="questText">Beli 3 Stok di Pasar Induk!</span></span><div class="progress"><div class="fill" id="questFill" style="width:0%"></div></div><span id="questCount">0/3</span></div>
-<div class="hero"><h2>🎮 PETA HD 3D - <span>Pasar Saketi!</span></h2><p><b>Geser joystick</b> buat jalan • <b>Tap peta</b> buat jalan otomatis • <b>Tap kartu toko di bawah</b> langsung masuk! Bangunan sekarang 3D, ada bayangan, ada kedalaman!</p></div>
+<div class="judul"><h2>🌞 Selamat Datang di Pasar Ceria!</h2><p>Jalan-jalan santai, mampir ke lapak, ambil yang kamu suka!</p></div>
 <div id="mapWrap">
 <div id="map">
-<div id="hintTouch">👆 TAP PETA = JALAN! • BANGUNAN 3D HD!</div>
-<div class="jalanH" style="top:38%"><div class="garisH"></div></div>
-<div class="jalanH" style="top:74%"><div class="garisH"></div></div>
-<div class="jalanV" style="left:46%"><div class="garisV"></div></div>
-<div class="trotoar" style="left:0;right:0;top:36%;height:2%"></div>
-<div class="trotoar" style="left:0;right:0;top:49%;height:2%"></div>
-<div class="tamanCard" style="left:2%;top:13%;width:17%;height:12%;background:linear-gradient(180deg,#86EFAC,#22C55E)">🌳 🪑 🌸</div>
-<div class="labelMap" style="left:2%;top:10%">🌳 Taman HD</div>
-<div class="tamanCard" style="left:21%;top:13%;width:20%;height:12%;background:linear-gradient(180deg,#E5E7EB,#94A3B8)">🛵 🚗 🅿️</div>
-<div class="labelMap" style="left:21%;top:10%">🅿️ Parkir HD</div>
-<div class="tamanCard" style="left:60%;top:13%;width:18%;height:12%;background:linear-gradient(180deg,#FEF3C7,#F59E0B)">⛲ 🌳 🪑</div>
-<div class="labelMap" style="left:60%;top:10%">⛲ Alun-Alun HD</div>
-<div class="tamanCard" style="left:80%;top:13%;width:15%;height:12%;background:linear-gradient(180deg,#FDE68A,#F97316)">🕌 🙏</div>
-<div class="labelMap" style="left:80%;top:10%">🕌 Mushola HD</div>
-<div class="bangunan" data-w="-1" style="left:60%;top:26%;width:21%"><div class="atap" style="background:linear-gradient(90deg,#16A34A,#14532D)">🛒 PASAR INDUK • 3D</div><div class="fasad"><div class="icon">🛒</div><b>PASAR INDUK</b><span>Kulakan Murah • HD</span><div class="jendelaRow"><i></i><i></i><i></i></div><div class="pintu"></div><div class="neon">✨ BUKA • HD ✨</div></div></div>
-<div class="bangunan" data-w="0" style="left:2%;top:26%;width:15.5%"><div class="atap" style="background:linear-gradient(90deg,#EF4444,#7F1D1D)">🍳 RUKO 1 • 3D</div><div class="fasad"><div class="icon">🍳</div><b>WARUNG AIDIL</b><span>Mie • Nasi Goreng</span><div class="jendelaRow"><i></i><i></i></div><div class="pintu"></div><div class="neon">🔥 LARIS • HD</div></div></div>
-<div class="bangunan" data-w="1" style="left:19%;top:26%;width:15.5%"><div class="atap" style="background:linear-gradient(90deg,#0891B2,#155E75)">🦐 RUKO 2 • 3D</div><div class="fasad"><div class="icon">🦐</div><b>SYNOWSKI</b><span>Seafood • HD</span><div class="jendelaRow"><i></i><i></i></div><div class="pintu"></div><div class="neon">🌊 FRESH • HD</div></div></div>
-<div class="bangunan" data-w="2" style="left:36%;top:26%;width:15.5%"><div class="atap" style="background:linear-gradient(90deg,#9333EA,#581C87)">🍢 RUKO 3 • 3D</div><div class="fasad"><div class="icon">🍢</div><b>PANDEGLANG</b><span>Sate • Bakso • HD</span><div class="jendelaRow"><i></i><i></i></div><div class="pintu"></div><div class="neon">⭐ KHAS • HD</div></div></div>
-<div class="bangunan" data-w="3" style="left:8%;top:52%;width:15.5%"><div class="atap" style="background:linear-gradient(90deg,#1D4ED8,#1E3A8A)">🌙 RUKO 4 • 3D</div><div class="fasad"><div class="icon">🌙</div><b>WARUNG MALAM</b><span>Ayam • Burger • HD</span><div class="jendelaRow"><i></i><i></i></div><div class="pintu"></div><div class="neon">🌙 MALAM • HD</div></div></div>
-<div class="bangunan" data-w="4" style="left:25%;top:52%;width:15.5%"><div class="atap" style="background:linear-gradient(90deg,#EC4899,#9D174D)">🍦 RUKO 5 • 3D</div><div class="fasad"><div class="icon">🍦</div><b>ES KRIM</b><span>Es Krim • Boba • HD</span><div class="jendelaRow"><i></i><i></i></div><div class="pintu"></div><div class="neon">🍦 MANIS • HD</div></div></div>
-<div class="bangunan" data-w="5" style="left:60%;top:52%;width:19%"><div class="atap" style="background:linear-gradient(90deg,#F59E0B,#92400E)">🏪 RUKO 6 • 3D</div><div class="fasad"><div class="icon">🏪</div><b>TOKO KELONTONG</b><span>Sembako • HD</span><div class="jendelaRow"><i></i><i></i><i></i></div><div class="pintu"></div><div class="neon">🛒 LENGKAP • HD</div></div></div>
-<div class="tamanCard" style="left:2%;top:77%;width:32%;height:11%;background:linear-gradient(180deg,#FDE68A,#F59E0B)">🏠 🏠 🌳 🏠</div>
-<div class="labelMap" style="left:2%;top:74%">🏘️ Perumahan HD</div>
-<div class="tamanCard" style="left:60%;top:77%;width:21%;height:11%;background:linear-gradient(180deg,#BAE6FD,#0284C7)">🏖️ 🌊 🐚</div>
-<div class="labelMap" style="left:60%;top:74%">🏖️ Pantai HD</div>
-<div class="mobilMap mobilKanan" style="top:39.5%">🚗</div>
-<div class="mobilMap mobilKanan" style="top:39.5%;animation-delay:-3s">🚙</div>
-<div class="mobilMap mobilKiri" style="top:75.5%">🚗</div>
-<div class="mobilMap mobilKiri" style="top:75.5%;animation-delay:-4s">🚚</div>
-<div class="mobilMap motorKanan" style="top:41.5%">🛵</div>
-<div class="mobilMap motorKiri" style="top:77.5%;animation-delay:-2s">🏍️</div>
-<div class="orangMap" style="left:30%;top:39%">🚶‍♀️</div>
-<div class="orangMap" style="left:50%;top:40%">🚶‍♂️</div>
+<div id="hint">👆 Tap di pasar buat jalan! • Tap lapak buat mampir!</div>
+<div class="jalanH" style="top:38%"></div>
+<div class="jalanH" style="top:74%"></div>
+<div class="jalanV" style="left:46%"></div>
+<div class="tamanPazu" style="left:2%;top:12%;width:17%;height:12%;background:#A7E8A7">🌳 🪑 🌸</div>
+<div class="labelPazu" style="left:2%;top:9%">🌳 Taman</div>
+<div class="tamanPazu" style="left:21%;top:12%;width:20%;height:12%;background:#FFE4B5">🛵 🚗 🅿️</div>
+<div class="labelPazu" style="left:21%;top:9%">🅿️ Parkir</div>
+<div class="tamanPazu" style="left:60%;top:12%;width:18%;height:12%;background:#FFF2CC">⛲ 🌳 🪑</div>
+<div class="labelPazu" style="left:60%;top:9%">⛲ Alun-Alun</div>
+<div class="tamanPazu" style="left:80%;top:12%;width:15%;height:12%;background:#FFD6E8">🕌 🙏</div>
+<div class="labelPazu" style="left:80%;top:9%">🕌 Mushola</div>
+<!-- LAPAK PAZU - TENDA + PENJUAL GEDE -->
+<div class="lapak" data-w="-1" style="left:60%;top:26%;width:21%"><div class="tenda stripe1"><span>🛒 PASAR INDUK</span></div><div class="isi"><div class="penjual">🧑‍🌾</div><div class="barangRow">🥕 🥬 🍅 🥚</div><b>Pasar Induk</b><span>Sayur • Buah • Telur</span><button class="btnLapak">👋 Mampir Yuk!</button></div></div>
+<div class="lapak" data-w="0" style="left:2%;top:26%;width:15.5%"><div class="tenda stripe2"><span>🍳 LAPAK 1</span></div><div class="isi"><div class="penjual">👨‍🍳</div><div class="barangRow">🍳 🍜 🍚</div><b>Warung Aidil</b><span>Mie • Nasi Goreng</span><button class="btnLapak">👋 Mampir Yuk!</button></div></div>
+<div class="lapak" data-w="1" style="left:19%;top:26%;width:15.5%"><div class="tenda stripe3"><span>🦐 LAPAK 2</span></div><div class="isi"><div class="penjual">👩‍🦰</div><div class="barangRow">🦐 🐟 🦀</div><b>Synowski</b><span>Seafood Pantai</span><button class="btnLapak">👋 Mampir Yuk!</button></div></div>
+<div class="lapak" data-w="2" style="left:36%;top:26%;width:15.5%"><div class="tenda stripe4"><span>🍢 LAPAK 3</span></div><div class="isi"><div class="penjual">🧔</div><div class="barangRow">🍢 🍲 🥘</div><b>Pandeglang</b><span>Sate • Bakso</span><button class="btnLapak">👋 Mampir Yuk!</button></div></div>
+<div class="lapak" data-w="3" style="left:8%;top:52%;width:15.5%"><div class="tenda stripe5"><span>🌙 LAPAK 4</span></div><div class="isi"><div class="penjual">👵</div><div class="barangRow">🍗 🍔 🍕</div><b>Warung Malam</b><span>Ayam • Burger</span><button class="btnLapak">👋 Mampir Yuk!</button></div></div>
+<div class="lapak" data-w="4" style="left:25%;top:52%;width:15.5%"><div class="tenda stripe6"><span>🍦 LAPAK 5</span></div><div class="isi"><div class="penjual">👧</div><div class="barangRow">🍦 🧁 🍰</div><b>Es Krim</b><span>Es Krim • Boba</span><button class="btnLapak">👋 Mampir Yuk!</button></div></div>
+<div class="lapak" data-w="5" style="left:60%;top:52%;width:19%"><div class="tenda stripe1"><span>🏪 LAPAK 6</span></div><div class="isi"><div class="penjual">👴</div><div class="barangRow">🍞 🥛 🍪</div><b>Toko Kelontong</b><span>Sembako • Jajan</span><button class="btnLapak">👋 Mampir Yuk!</button></div></div>
+<div class="tamanPazu" style="left:2%;top:77%;width:32%;height:11%;background:#FFE4B5">🏠 🏠 🌳 🏠</div>
+<div class="labelPazu" style="left:2%;top:74%">🏘️ Rumah Warga</div>
+<div class="tamanPazu" style="left:60%;top:77%;width:21%;height:11%;background:#BDE8FF">🏖️ 🌊 🐚</div>
+<div class="labelPazu" style="left:60%;top:74%">🏖️ Pantai</div>
+<div class="mobilPazu mobilKanan" style="top:39.5%">🚗</div>
+<div class="mobilPazu mobilKanan" style="top:39.5%;animation-delay:-3s">🚙</div>
+<div class="mobilPazu mobilKiri" style="top:75.5%">🚗</div>
+<div class="mobilPazu mobilKiri" style="top:75.5%;animation-delay:-4s">🚚</div>
+<div class="mobilPazu mobilKanan" style="top:41.5%">🛵</div>
+<div class="mobilPazu mobilKiri" style="top:77.5%;animation-delay:-2s">🏍️</div>
+<div class="orangPazu" style="left:30%;top:39%">🚶‍♀️</div>
+<div class="orangPazu" style="left:50%;top:40%">🚶‍♂️</div>
+<div class="kupu" style="left:100px;top:120px">🦋</div>
+<div class="kupu" style="left:300px;top:130px;animation-delay:-2s">🦋</div>
 <div id="tapTarget"></div>
-<div id="playerWrap" style="left:48%;top:58%"><div id="playerArah">⬇️</div><div id="playerName">🧑 AIDIL • HD</div><div id="playerBayangan"></div><div id="player">🧑‍🍳</div><div id="playerKeranjang">🧺</div></div>
-<div id="minimap">MINI MAP HD<div id="minimapDot" style="left:48%;top:58%"></div></div>
+<div id="playerWrap" style="left:48%;top:58%"><div id="playerName">🧑 AIDIL</div><div id="playerBayangan"></div><div id="player">🧒</div><div id="playerKeranjang">🧺</div></div>
 </div>
 </div>
 <div id="kontrol">
-<div id="joyFixed"><div id="joyFixedThumb">🧑</div></div>
-<div id="infoToko"><b id="infoText">👆 TAP PETA BUAT JALAN!</b><small id="infoSub">Tap peta / Geser joystick / Tap kartu toko di bawah!</small></div>
-<div id="rightBtns"><button class="btnDash" id="btnDash">⚡ DASH</button><button class="btnMasuk" id="btnMasuk">🚪 MASUK</button></div>
+<div id="joyFixed"><div id="joyFixedThumb">🧒</div></div>
+<div id="infoToko"><b id="infoText">👋 Hai! Jalan-jalan yuk!</b><small id="infoSub">Tap di pasar buat jalan! Tap lapak buat mampir!</small></div>
+<button class="btnMasuk" id="btnMasuk">👋 MAMPIR!</button>
 </div>
-<div id="daftarToko">
-<h2>🏪 DAFTAR TOKO HD 3D - TAP LANGSUNG MASUK!</h2>
-<div class="tokoList">
-<div class="tokoCard" onclick="bukaTokoLangsung(-1)"><div class="icon">🛒</div><b>PASAR INDUK</b><span>Beli Stok Murah • HD</span><button>🚪 MASUK PASAR</button></div>
-<div class="tokoCard" onclick="bukaTokoLangsung(0)"><div class="icon">🍳</div><b>WARUNG AIDIL</b><span>Mie • Nasi Goreng • HD</span><button>🚪 MASUK WARUNG</button></div>
-<div class="tokoCard" onclick="bukaTokoLangsung(1)"><div class="icon">🦐</div><b>SYNOWSKI</b><span>Seafood • HD</span><button>🚪 MASUK WARUNG</button></div>
-<div class="tokoCard" onclick="bukaTokoLangsung(2)"><div class="icon">🍢</div><b>PANDEGLANG</b><span>Sate • Bakso • HD</span><button>🚪 MASUK WARUNG</button></div>
-<div class="tokoCard" onclick="bukaTokoLangsung(3)"><div class="icon">🌙</div><b>WARUNG MALAM</b><span>Ayam • Burger • HD</span><button>🚪 MASUK WARUNG</button></div>
-<div class="tokoCard" onclick="bukaTokoLangsung(4)"><div class="icon">🍦</div><b>ES KRIM</b><span>Es Krim • Boba • HD</span><button>🚪 MASUK WARUNG</button></div>
-<div class="tokoCard" onclick="bukaTokoLangsung(5)"><div class="icon">🏪</div><b>TOKO KELONTONG</b><span>Sembako • HD</span><button>🚪 MASUK TOKO</button></div>
-<div class="tokoCard" style="background:linear-gradient(180deg,#FEF3C7,#FDE68A)"><div class="icon">💰</div><b>SALDO KAMU</b><span id="saldoBawah">Rp 50.000</span><button onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆️ KE PETA HD</button></div>
+<div id="daftarLapak">
+<h2>🏪 Daftar Lapak - Tap Langsung Mampir!</h2>
+<div class="lapakList">
+<div class="lapakCard" onclick="bukaLapakLangsung(-1)"><div class="penjual">🧑‍🌾</div><div class="barang">🥕 🥬 🍅</div><b>Pasar Induk</b><span>Sayur • Buah • Telur</span><button>👋 Mampir!</button></div>
+<div class="lapakCard" onclick="bukaLapakLangsung(0)"><div class="penjual">👨‍🍳</div><div class="barang">🍳 🍜 🍚</div><b>Warung Aidil</b><span>Mie • Nasi Goreng</span><button>👋 Mampir!</button></div>
+<div class="lapakCard" onclick="bukaLapakLangsung(1)"><div class="penjual">👩‍🦰</div><div class="barang">🦐 🐟 🦀</div><b>Synowski</b><span>Seafood Pantai</span><button>👋 Mampir!</button></div>
+<div class="lapakCard" onclick="bukaLapakLangsung(2)"><div class="penjual">🧔</div><div class="barang">🍢 🍲 🥘</div><b>Pandeglang</b><span>Sate • Bakso</span><button>👋 Mampir!</button></div>
+<div class="lapakCard" onclick="bukaLapakLangsung(3)"><div class="penjual">👵</div><div class="barang">🍗 🍔 🍕</div><b>Warung Malam</b><span>Ayam • Burger</span><button>👋 Mampir!</button></div>
+<div class="lapakCard" onclick="bukaLapakLangsung(4)"><div class="penjual">👧</div><div class="barang">🍦 🧁 🍰</div><b>Es Krim</b><span>Es Krim • Boba</span><button>👋 Mampir!</button></div>
+<div class="lapakCard" onclick="bukaLapakLangsung(5)"><div class="penjual">👴</div><div class="barang">🍞 🥛 🍪</div><b>Toko Kelontong</b><span>Sembako • Jajan</span><button>👋 Mampir!</button></div>
+<div class="lapakCard" style="background:#FFF2CC"><div class="penjual">🧺</div><div class="barang">🎉</div><b>Keranjang Kamu</b><span id="keranjangBawah">0 Barang</span><button onclick="bukaKeranjang()">🧺 Lihat Keranjang</button></div>
 </div>
 </div>
-<div style="text-align:center;font-size:11px;color:#94A3B8;padding:10px 0 20px">Pasar Saketi • HD 3D • AIDIL Synowski • V29</div>
+<div style="text-align:center;font-size:12px;color:#8A6D3B;padding:10px 0 20px">Pasar Ceria • Aktivitas Pasar • AIDIL Synowski • PAZU Style</div>
 <div id="popup"><div id="popupCard"></div></div>
 <script>
 document.addEventListener('contextmenu',function(e){e.preventDefault();return false;});
-document.addEventListener('gesturestart',function(e){e.preventDefault();});
-var lastTouch=0;
-document.addEventListener('touchend',function(e){ var now=Date.now(); if(now-lastTouch<300){e.preventDefault();} lastTouch=now; },{passive:false});
-var coins=50000,served=0,totalUntung=0,totalJual=0;
-var px=48,py=58,nearToko=-2,keranjang=0,lari=false,questStep=0,questCount=0;
+var px=48,py=58,nearLapak=-2,keranjang=[];
 var targetX=null,targetY=null;
 var joyDX=0,joyDY=0,joyActive=false;
-var WARUNG_INFO=[
-{name:'Warung Aidil',desc:'Mie • Nasi Goreng • Telur',icon:'🍳'},
-{name:'Warung Synowski',desc:'Seafood Pantai • Udang',icon:'🦐'},
-{name:'Warung Pandeglang',desc:'Sate • Bakso • Soto',icon:'🍢'},
-{name:'Warung Malam',desc:'Ayam • Burger • Pizza',icon:'🌙'},
-{name:'Warung Es Krim',desc:'Es Krim • Cupcake • Boba',icon:'🍦'},
-{name:'Toko Kelontong',desc:'Sembako • Jajan • Minuman',icon:'🏪'}
-];
-var QUESTS=[
-{text:'Beli 3 Stok di Pasar Induk!',target:3,reward:5000},
-{text:'Layani 3 Pelanggan di Warung!',target:3,reward:10000},
-{text:'Kumpulin Duit Sampai Rp 80.000!',target:80000,reward:15000},
-{text:'Beli 5 Stok Lagi!',target:5,reward:8000}
+var LAPAK_INFO=[
+{name:'Warung Aidil',penjual:'👨‍🍳',sapa:'Halo! Selamat datang di Warung Aidil! Mau makan apa hari ini?',desc:'Mie • Nasi Goreng • Telur'},
+{name:'Synowski',penjual:'👩‍🦰',sapa:'Hai! Di sini seafoodnya segar-segar loh! Mau coba yang mana?',desc:'Seafood Pantai • Udang • Ikan'},
+{name:'Pandeglang',penjual:'🧔',sapa:'Selamat datang! Sate dan baksonya masih hangat nih!',desc:'Sate • Bakso • Soto'},
+{name:'Warung Malam',penjual:'👵',sapa:'Malam-malam gini enaknya makan ayam goreng hangat!',desc:'Ayam • Burger • Pizza'},
+{name:'Es Krim',penjual:'👧',sapa:'Hai! Es krimnya dingin dan manis! Mau rasa apa?',desc:'Es Krim • Cupcake • Boba'},
+{name:'Toko Kelontong',penjual:'👴',sapa:'Selamat datang di toko kakek! Semua ada di sini!',desc:'Sembako • Jajan • Minuman'}
 ];
 var BARANG=[
-{w:0,e:'🍳',n:'Telur Ceplok',beli:3000,jual:5000,stok:0},
-{w:0,e:'🍜',n:'Mie Goreng',beli:5000,jual:8000,stok:0},
-{w:0,e:'🍵',n:'Teh Manis',beli:1000,jual:3000,stok:0},
-{w:0,e:'🥤',n:'Es Jeruk',beli:3000,jual:5000,stok:0},
-{w:0,e:'🍚',n:'Nasi Goreng',beli:6000,jual:10000,stok:0},
-{w:0,e:'🍩',n:'Donat',beli:3000,jual:5000,stok:0},
-{w:1,e:'🦐',n:'Udang Goreng',beli:9000,jual:15000,stok:0},
-{w:1,e:'🐟',n:'Ikan Bakar',beli:7000,jual:12000,stok:0},
-{w:1,e:'🦀',n:'Kepiting',beli:12000,jual:20000,stok:0},
-{w:1,e:'🥥',n:'Es Kelapa',beli:4000,jual:8000,stok:0},
-{w:1,e:'🍤',n:'Udang Crispy',beli:6000,jual:10000,stok:0},
-{w:1,e:'🍹',n:'Jus Pantai',beli:4000,jual:7000,stok:0},
-{w:2,e:'🍢',n:'Sate Ayam',beli:6000,jual:10000,stok:0},
-{w:2,e:'🍲',n:'Bakso',beli:7000,jual:12000,stok:0},
-{w:2,e:'🥘',n:'Soto',beli:6000,jual:10000,stok:0},
-{w:2,e:'🧋',n:'Es Teh Jumbo',beli:2000,jual:5000,stok:0},
-{w:2,e:'🍡',n:'Cilok',beli:2000,jual:5000,stok:0},
-{w:2,e:'🥟',n:'Siomay',beli:4000,jual:8000,stok:0},
-{w:3,e:'🍗',n:'Ayam Goreng',beli:7000,jual:12000,stok:0},
-{w:3,e:'🌭',n:'Hotdog',beli:6000,jual:10000,stok:0},
-{w:3,e:'🍕',n:'Pizza',beli:12000,jual:20000,stok:0},
-{w:3,e:'☕',n:'Kopi Susu',beli:3000,jual:6000,stok:0},
-{w:3,e:'🍔',n:'Burger',beli:9000,jual:15000,stok:0},
-{w:3,e:'🍟',n:'Kentang',beli:4000,jual:8000,stok:0},
-{w:4,e:'🍦',n:'Es Krim',beli:4000,jual:8000,stok:0},
-{w:4,e:'🧁',n:'Cupcake',beli:4000,jual:7000,stok:0},
-{w:4,e:'🍰',n:'Kue',beli:6000,jual:10000,stok:0},
-{w:4,e:'🥤',n:'Boba',beli:5000,jual:9000,stok:0},
-{w:4,e:'🍫',n:'Coklat',beli:3000,jual:6000,stok:0},
-{w:4,e:'🍭',n:'Permen',beli:1000,jual:3000,stok:0},
-{w:5,e:'🍞',n:'Roti',beli:4000,jual:7000,stok:0},
-{w:5,e:'🥛',n:'Susu',beli:5000,jual:8000,stok:0},
-{w:5,e:'🍪',n:'Biskuit',beli:3000,jual:5000,stok:0},
-{w:5,e:'🧃',n:'Jus Kotak',beli:3000,jual:5000,stok:0}
+{w:-1,e:'🥕',n:'Wortel',harga:'Yuk Ambil!'},
+{w:-1,e:'🥬',n:'Sayur',harga:'Yuk Ambil!'},
+{w:-1,e:'🍅',n:'Tomat',harga:'Yuk Ambil!'},
+{w:-1,e:'🥚',n:'Telur',harga:'Yuk Ambil!'},
+{w:-1,e:'🍎',n:'Apel',harga:'Yuk Ambil!'},
+{w:-1,e:'🍌',n:'Pisang',harga:'Yuk Ambil!'},
+{w:0,e:'🍳',n:'Telur Ceplok',harga:'Yuk Ambil!'},
+{w:0,e:'🍜',n:'Mie Goreng',harga:'Yuk Ambil!'},
+{w:0,e:'🍵',n:'Teh Manis',harga:'Yuk Ambil!'},
+{w:0,e:'🥤',n:'Es Jeruk',harga:'Yuk Ambil!'},
+{w:0,e:'🍚',n:'Nasi Goreng',harga:'Yuk Ambil!'},
+{w:0,e:'🍩',n:'Donat',harga:'Yuk Ambil!'},
+{w:1,e:'🦐',n:'Udang Goreng',harga:'Yuk Ambil!'},
+{w:1,e:'🐟',n:'Ikan Bakar',harga:'Yuk Ambil!'},
+{w:1,e:'🦀',n:'Kepiting',harga:'Yuk Ambil!'},
+{w:1,e:'🥥',n:'Es Kelapa',harga:'Yuk Ambil!'},
+{w:1,e:'🍤',n:'Udang Crispy',harga:'Yuk Ambil!'},
+{w:1,e:'🍹',n:'Jus Pantai',harga:'Yuk Ambil!'},
+{w:2,e:'🍢',n:'Sate Ayam',harga:'Yuk Ambil!'},
+{w:2,e:'🍲',n:'Bakso',harga:'Yuk Ambil!'},
+{w:2,e:'🥘',n:'Soto',harga:'Yuk Ambil!'},
+{w:2,e:'🧋',n:'Es Teh Jumbo',harga:'Yuk Ambil!'},
+{w:2,e:'🍡',n:'Cilok',harga:'Yuk Ambil!'},
+{w:2,e:'🥟',n:'Siomay',harga:'Yuk Ambil!'},
+{w:3,e:'🍗',n:'Ayam Goreng',harga:'Yuk Ambil!'},
+{w:3,e:'🌭',n:'Hotdog',harga:'Yuk Ambil!'},
+{w:3,e:'🍕',n:'Pizza',harga:'Yuk Ambil!'},
+{w:3,e:'☕',n:'Kopi Susu',harga:'Yuk Ambil!'},
+{w:3,e:'🍔',n:'Burger',harga:'Yuk Ambil!'},
+{w:3,e:'🍟',n:'Kentang',harga:'Yuk Ambil!'},
+{w:4,e:'🍦',n:'Es Krim',harga:'Yuk Ambil!'},
+{w:4,e:'🧁',n:'Cupcake',harga:'Yuk Ambil!'},
+{w:4,e:'🍰',n:'Kue',harga:'Yuk Ambil!'},
+{w:4,e:'🥤',n:'Boba',harga:'Yuk Ambil!'},
+{w:4,e:'🍫',n:'Coklat',harga:'Yuk Ambil!'},
+{w:4,e:'🍭',n:'Permen',harga:'Yuk Ambil!'},
+{w:5,e:'🍞',n:'Roti',harga:'Yuk Ambil!'},
+{w:5,e:'🥛',n:'Susu',harga:'Yuk Ambil!'},
+{w:5,e:'🍪',n:'Biskuit',harga:'Yuk Ambil!'},
+{w:5,e:'🧃',n:'Jus Kotak',harga:'Yuk Ambil!'}
 ];
-var trays={},orders={},pelEmoji={};
-var customers=['👧','👦','👵','👴','👩','🧑','👱‍♀️','🧔','👶','🧕'];
-for(var i=0;i<6;i++){trays[i]=[];orders[i]=[];pelEmoji[i]=customers[Math.floor(Math.random()*customers.length)];}
-function fmt(n){return 'Rp '+n.toLocaleString('id-ID');}
 function showToast(t){var el=document.getElementById('toast');el.textContent=t;el.style.display='block';setTimeout(function(){el.style.display='none';},2200);}
-function updateQuest(){
-  var q=QUESTS[questStep];
-  document.getElementById('questText').textContent=q.text+' • Hadiah '+fmt(q.reward);
-  var prog=0;
-  if(questStep===0||questStep===3){prog=questCount;}
-  else if(questStep===1){prog=served;}
-  else if(questStep===2){prog=coins;}
-  var pct=Math.min(100,Math.round(prog/q.target*100));
-  document.getElementById('questFill').style.width=pct+'%';
-  document.getElementById('questCount').textContent=Math.min(prog,q.target)+'/'+q.target;
-  if(prog>=q.target){coins+=q.reward;showToast('🎉 QUEST SELESAI! +'+fmt(q.reward)+' BONUS!');confettiMeledak();questStep=(questStep+1)%QUESTS.length;questCount=0;setTimeout(updateQuest,600);}
-}
-function confettiMeledak(){
-  var emojis=['🎉','✨','💰','⭐','🎊'];
-  for(var i=0;i<18;i++){
-    var c=document.createElement('div');c.className='confetti';c.textContent=emojis[i%emojis.length];c.style.left=(10+Math.random()*80)+'%';c.style.top='20%';document.body.appendChild(c);setTimeout((function(el){return function(){el.remove();};})(c),1200);
-  }
-}
-function updateHUD(){document.getElementById('coins').textContent=fmt(coins);document.getElementById('served').textContent=served;document.getElementById('untung').textContent=fmt(totalUntung);var sb=document.getElementById('saldoBawah');if(sb)sb.textContent=fmt(coins);updateQuest();}
-function setArah(dx,dy){
-  var a=document.getElementById('playerArah');
-  if(!a) return;
-  if(Math.abs(dx)>Math.abs(dy)){ a.textContent=dx>0?'➡️':'⬅️'; } else { a.textContent=dy>0?'⬇️':'⬆️'; }
-  document.getElementById('player').textContent='🧑‍🍳';
+function updateKeranjang(){
+  document.getElementById('keranjangCount').textContent=keranjang.length;
+  var kb=document.getElementById('keranjangBawah'); if(kb) kb.textContent=keranjang.length+' Barang';
+  document.getElementById('playerKeranjang').textContent='🧺 x'+keranjang.length;
 }
 function gameLoop(){
   var moved=false;
-  var speed=lari?0.85:0.45;
+  var speed=0.55;
   if(joyActive){
     var d=Math.sqrt(joyDX*joyDX+joyDY*joyDY);
-    if(d>0.15){ px+=joyDX*speed; py+=joyDY*speed; moved=true; setArah(joyDX,joyDY); }
+    if(d>0.15){ px+=joyDX*speed; py+=joyDY*speed; moved=true; }
   } else if(targetX!==null && targetY!==null){
     var dx=targetX-px, dy=targetY-py;
     var dist=Math.sqrt(dx*dx+dy*dy);
-    if(dist<1.2){ targetX=null; targetY=null; document.getElementById('tapTarget').classList.remove('show'); document.getElementById('playerArah').textContent='⬇️'; }
-    else { px+=dx/dist*speed; py+=dy/dist*speed; moved=true; setArah(dx,dy); }
+    if(dist<1.2){ targetX=null; targetY=null; document.getElementById('tapTarget').classList.remove('show'); }
+    else { px+=dx/dist*speed; py+=dy/dist*speed; moved=true; }
   }
   px=Math.max(2,Math.min(96,px)); py=Math.max(2,Math.min(96,py));
   var wrap=document.getElementById('playerWrap'); wrap.style.left=px+'%'; wrap.style.top=py+'%';
   var pl=document.getElementById('player');
-  if(moved){ pl.classList.remove('jalan','lari'); pl.classList.add(lari?'lari':'jalan'); } else { pl.classList.remove('jalan','lari'); }
-  document.getElementById('minimapDot').style.left=px+'%'; document.getElementById('minimapDot').style.top=py+'%';
+  if(moved){ pl.classList.add('jalan'); } else { pl.classList.remove('jalan'); }
   cekDekat();
   requestAnimationFrame(gameLoop);
 }
 requestAnimationFrame(gameLoop);
 var mapWrap=document.getElementById('mapWrap');
 mapWrap.addEventListener('click',function(e){
-  if(e.target.closest('.bangunan')) return;
-  if(e.target.closest('#minimap')) return;
+  if(e.target.closest('.lapak')) return;
   var r=mapWrap.getBoundingClientRect();
   var tx=(e.clientX-r.left)/r.width*100;
   var ty=(e.clientY-r.top)/r.height*100;
   targetX=tx; targetY=ty; joyActive=false;
   var tt=document.getElementById('tapTarget');
   tt.style.left=tx+'%'; tt.style.top=ty+'%'; tt.classList.add('show');
-  var hint=document.getElementById('hintTouch'); if(hint) hint.style.display='none';
+  var hint=document.getElementById('hint'); if(hint) hint.style.display='none';
 });
 var joyFixed=document.getElementById('joyFixed');
 var joyThumb=document.getElementById('joyFixedThumb');
@@ -328,7 +297,6 @@ function joyMove(t){
 function joyEnd(){
   joyDX=0; joyDY=0; joyActive=false;
   joyThumb.style.left='50%'; joyThumb.style.top='50%';
-  document.getElementById('playerArah').textContent='⬇️';
 }
 joyFixed.addEventListener('touchstart',joyStart,{passive:false});
 joyFixed.addEventListener('touchmove',function(e){e.preventDefault(); if(e.touches[0]) joyMove(e.touches[0]);},{passive:false});
@@ -337,120 +305,93 @@ joyFixed.addEventListener('touchcancel',joyEnd);
 joyFixed.addEventListener('mousedown',function(e){joyStart(e);});
 document.addEventListener('mousemove',function(e){ if(joyDX!==0||joyDY!==0) joyMove(e); });
 document.addEventListener('mouseup',function(){ joyEnd(); });
-document.getElementById('btnDash').addEventListener('click',function(){dash();});
-document.getElementById('btnMasuk').addEventListener('click',function(){masukToko();});
-function dash(){if(lari)return;lari=true;showToast('⚡ DASH! Lari Cepet 2 Detik!');setTimeout(function(){lari=false;},2000);}
-function bukaTokoLangsung(w){ nearToko=w; masukToko(); }
+document.getElementById('btnMasuk').addEventListener('click',function(){masukLapak();});
 function cekDekat(){
-  nearToko=-2;
-  var tokos=document.querySelectorAll('.bangunan');
+  nearLapak=-2;
+  var lapaks=document.querySelectorAll('.lapak');
   var best=9999;
-  tokos.forEach(function(t){
+  lapaks.forEach(function(t){
     var w=parseInt(t.getAttribute('data-w'));
     var left=parseFloat(t.style.left), top=parseFloat(t.style.top), width=parseFloat(t.style.width);
     var cx=left+width/2, cy=top+7;
     var dist=Math.sqrt(Math.pow(px+2-cx,2)+Math.pow(py+2-cy,2));
-    if(dist<14){t.classList.add('dekat'); if(dist<best){best=dist;nearToko=w;}}
+    if(dist<14){t.classList.add('dekat'); if(dist<best){best=dist;nearLapak=w;}}
     else{t.classList.remove('dekat');}
   });
   var info=document.getElementById('infoText'), sub=document.getElementById('infoSub'), btn=document.getElementById('btnMasuk');
-  if(nearToko===-1){info.textContent='🛒 Di depan PASAR INDUK!';sub.textContent='Pencet MASUK buat beli stok!';btn.style.display='block';btn.textContent='🚪 MASUK PASAR';}
-  else if(nearToko>=0){info.textContent='🏪 Di depan '+WARUNG_INFO[nearToko].name+'!';sub.textContent=WARUNG_INFO[nearToko].desc;btn.style.display='block';btn.textContent='🚪 MASUK WARUNG';}
-  else{info.textContent='👆 TAP PETA BUAT JALAN!';sub.textContent='Atau tap kartu toko di bawah, langsung masuk!';btn.style.display='none';}
+  if(nearLapak===-1){info.textContent='🥕 Di depan Pasar Induk!';sub.textContent='Mampir yuk, banyak sayur & buah segar!';btn.style.display='block';btn.textContent='👋 MAMPIR!';}
+  else if(nearLapak>=0){info.textContent='🏪 Di depan '+LAPAK_INFO[nearLapak].name+'!';sub.textContent=LAPAK_INFO[nearLapak].desc;btn.style.display='block';btn.textContent='👋 MAMPIR!';}
+  else{info.textContent='👋 Hai! Jalan-jalan yuk!';sub.textContent='Tap di pasar buat jalan! Tap lapak buat mampir!';btn.style.display='none';}
 }
-document.querySelectorAll('.bangunan').forEach(function(t){
-  t.addEventListener('click',function(e){e.stopPropagation();nearToko=parseInt(t.getAttribute('data-w'));masukToko();});
+document.querySelectorAll('.lapak').forEach(function(t){
+  t.addEventListener('click',function(e){e.stopPropagation();nearLapak=parseInt(t.getAttribute('data-w'));masukLapak();});
 });
-function masukToko(){
-  var w=nearToko;
-  if(w===-2)return;
+function bukaLapakLangsung(w){ nearLapak=w; masukLapak(); }
+function masukLapak(){
+  var w=nearLapak;
+  if(w===-2) return;
   var popup=document.getElementById('popup'), card=document.getElementById('popupCard');
   popup.style.display='flex';
-  if(w===-1){
-    var html='<div class="popupHeader"><h2>🛒 Pasar Induk Saketi — Beli Stok HD</h2><button onclick="tutupPopup()">✕</button></div><p style="font-size:12px;color:#666">Duit kamu: <b>'+fmt(coins)+'</b> • Beli murah, jual mahal = untung!</p><div class="pasarGrid">';
-    for(var i=0;i<BARANG.length;i++){
-      (function(idx){
-        var b=BARANG[idx];
-        html+='<div class="supplierCard"><div style="font-size:32px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.2))">'+b.e+'</div><b>'+b.n+'</b><span>Beli '+fmt(b.beli)+'</span><br><span style="color:#16A34A;font-weight:800">Stok: '+b.stok+'</span><br><button onclick="beliStok('+idx+')">＋ Beli</button></div>';
-      })(i);
-    }
-    html+='</div><button onclick="tutupPopup()" class="btnKeluar">⬅️ Balik Jalan-Jalan</button>';
-    card.innerHTML=html;
-    return;
-  }
-  if(orders[w].length===0){buatPelanggan(w);}
-  var info=WARUNG_INFO[w];
-  var h='<div class="popupHeader"><h2>'+info.icon+' '+info.name+' • HD</h2><button onclick="tutupPopup()">✕</button></div>';
-  h+='<p style="font-size:12px;color:#666;margin:4px 0">'+info.desc+'</p>';
-  h+='<div class="customerRow"><div style="font-size:38px" id="pelPopup'+w+'">'+pelEmoji[w]+'</div><div><b>Pelanggan Mau:</b><br><span style="font-size:22px">'+orders[w].map(function(ix){return BARANG[ix].e;}).join(' + ')+'</span><br><small>'+orders[w].map(function(ix){return BARANG[ix].n;}).join(', ')+'</small></div></div>';
-  h+='<div style="background:#DCFCE7;border-radius:8px;padding:7px;font-size:12px;font-weight:700" id="msgPopup'+w+'">Pilih menu, terus kasih ke pelanggan!</div>';
-  h+='<div class="nampan" id="trayPopup'+w+'"><span style="color:#999;font-size:12px">Nampan kosong...</span></div>';
-  h+='<div class="menuGrid">';
-  for(var j=0;j<BARANG.length;j++){
-    if(BARANG[j].w!==w)continue;
+  var penjual, sapa, nama;
+  if(w===-1){ penjual='🧑‍🌾'; nama='Pasar Induk'; sapa='Halo! Selamat datang di Pasar Induk! Sayur dan buahnya segar-segar! Mau ambil yang mana?'; }
+  else { penjual=LAPAK_INFO[w].penjual; nama=LAPAK_INFO[w].name; sapa=LAPAK_INFO[w].sapa; }
+  var h='<div class="popupHeader"><h2>'+penjual+' '+nama+'</h2><button onclick="tutupPopup()">✕</button></div>';
+  h+='<div class="penjualSapa"><div class="ava">'+penjual+'</div><div><b>'+penjual+' Penjual:</b><p>'+sapa+'</p></div></div>';
+  h+='<div class="barangGrid">';
+  for(var i=0;i<BARANG.length;i++){
+    if(BARANG[i].w!==w) continue;
     (function(idx){
       var b=BARANG[idx];
-      h+='<button class="menuCard" '+(b.stok==0?'disabled':'')+' onclick="masakPopup('+w+','+idx+')"><div style="font-size:30px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.15))">'+b.e+'</div><b>'+b.n+'</b><br><span style="color:#EA580C;font-weight:900">'+fmt(b.jual)+'</span><br><small>Stok '+b.stok+'</small></button>';
-    })(j);
+      h+='<div class="barangCard" onclick="ambilBarang('+idx+')"><div>'+b.e+'</div><b>'+b.n+'</b><span>'+b.harga+'</span><button>🧺 Ambil!</button></div>';
+    })(i);
   }
-  h+='</div><button class="btnKasih" onclick="kasihPopup('+w+')">🍽️ KASIH KE PEMBELI & TERIMA DUIT!</button><button onclick="tutupPopup()" class="btnKeluar">⬅️ Keluar & Jalan Lagi</button>';
+  h+='</div>';
+  h+='<div class="keranjangBox"><b>🧺 Keranjang Kamu: '+keranjang.length+' Barang</b><br><span style="font-size:22px">'+(keranjang.length?keranjang.map(function(x){return x.e;}).join(' '):'Masih kosong... Yuk ambil!')+'</span></div>';
+  h+='<button class="btnKeluar" onclick="tutupPopup()">⬅️ Balik Jalan-Jalan</button>';
   card.innerHTML=h;
-  renderTrayPopup(w);
 }
-function tutupPopup(){document.getElementById('popup').style.display='none';}
-function buatPelanggan(w){
-  orders[w]=[];
-  var list=[];for(var i=0;i<BARANG.length;i++){if(BARANG[i].w===w)list.push(i);}
-  var count=1+Math.floor(Math.random()*2);
-  for(var k=0;k<count;k++){orders[w].push(list[Math.floor(Math.random()*list.length)]);}
-  pelEmoji[w]=customers[Math.floor(Math.random()*customers.length)];
-  trays[w]=[];
-}
-function beliStok(idx){
+function ambilBarang(idx){
   var b=BARANG[idx];
-  if(coins<b.beli){showToast('Saldo kurang! Jual dulu di warung!');return;}
-  coins-=b.beli;b.stok++;keranjang++;questCount++;
-  document.getElementById('playerKeranjang').textContent='🧺 x'+keranjang;
-  updateHUD();
-  masukToko();
+  keranjang.push(b);
+  updateKeranjang();
+  showToast('Yeay! Kamu ambil '+b.e+' '+b.n+'! Masuk keranjang! 🧺');
+  confettiKecil();
+  // Refresh popup biar keranjang update
+  masukLapak();
 }
-function masakPopup(w,idx){
-  var b=BARANG[idx];
-  if(b.stok<=0){showToast('Stok habis! Balik ke Pasar Induk!');return;}
-  if(trays[w].length>=3){showToast('Nampan penuh!');return;}
-  trays[w].push(idx);
-  renderTrayPopup(w);
-}
-function renderTrayPopup(w){
-  var t=document.getElementById('trayPopup'+w);if(!t)return;
-  if(trays[w].length==0){t.innerHTML='<span style="color:#999;font-size:12px">Nampan kosong...</span>';}
-  else{t.innerHTML='';for(var i=0;i<trays[w].length;i++){t.innerHTML+='<div style="font-size:28px">'+BARANG[trays[w][i]].e+'</div>';}}
-}
-function kasihPopup(w){
-  if(trays[w].length==0){showToast('Nampan kosong! Pilih menu dulu!');return;}
-  var a=trays[w].slice().sort().join(',');
-  var b=orders[w].slice().sort().join(',');
-  var benar=(a===b);
-  var msg=document.getElementById('msgPopup'+w);
-  if(benar){
-    var tj=0,tb=0;
-    for(var i=0;i<trays[w].length;i++){var br=BARANG[trays[w][i]];tj+=br.jual;tb+=br.beli;br.stok--;}
-    coins+=tj;totalJual+=tj;totalUntung+=(tj-tb);served++;
-    if(msg)msg.textContent='YEAY! BENAR! Bayar '+fmt(tj)+'! Untung '+fmt(tj-tb)+'! 💰';
-    var pel=document.getElementById('pelPopup'+w);if(pel)pel.textContent='😍';
-    confettiMeledak();
-  }else{
-    coins+=2000;totalJual+=2000;served++;
-    if(msg)msg.textContent='Aduh salah... Tetep bayar Rp 2.000. 😅';
-    var pel2=document.getElementById('pelPopup'+w);if(pel2)pel2.textContent='😕';
+function confettiKecil(){
+  var emojis=['🎉','✨','🧺','⭐'];
+  for(var i=0;i<8;i++){
+    var c=document.createElement('div');c.className='confetti';c.textContent=emojis[i%emojis.length];c.style.left=(20+Math.random()*60)+'%';c.style.top='30%';document.body.appendChild(c);setTimeout((function(el){return function(){el.remove();};})(c),1200);
   }
-  updateHUD();
-  setTimeout(function(){buatPelanggan(w);masukToko();},1100);
 }
+function bukaKeranjang(){
+  var popup=document.getElementById('popup'), card=document.getElementById('popupCard');
+  popup.style.display='flex';
+  var h='<div class="popupHeader"><h2>🧺 Keranjang Kamu</h2><button onclick="tutupPopup()">✕</button></div>';
+  if(keranjang.length===0){
+    h+='<div style="text-align:center;padding:20px"><div style="font-size:56px">🧺</div><p style="font-size:15px">Keranjangmu masih kosong!<br>Yuk jalan-jalan ke lapak dan ambil yang kamu suka!</p></div>';
+  } else {
+    h+='<div class="barangGrid">';
+    for(var i=0;i<keranjang.length;i++){
+      (function(idx){
+        var b=keranjang[idx];
+        h+='<div class="barangCard"><div>'+b.e+'</div><b>'+b.n+'</b><span>Dari Pasar Ceria</span></div>';
+      })(i);
+    }
+    h+='</div>';
+    h+='<div class="keranjangBox"><b>🎉 Kamu sudah ambil '+keranjang.length+' barang!</b><br><span style="font-size:14px">Hebat! Kamu sudah jalan-jalan di Pasar Ceria!</span></div>';
+    h+='<button class="btnKeluar" style="background:#FFD93D" onclick="kosongkanKeranjang()">🗑️ Kosongkan Keranjang</button>';
+  }
+  h+='<button class="btnKeluar" onclick="tutupPopup()">⬅️ Balik Jalan-Jalan</button>';
+  card.innerHTML=h;
+}
+function kosongkanKeranjang(){ keranjang=[]; updateKeranjang(); bukaKeranjang(); }
+function tutupPopup(){document.getElementById('popup').style.display='none';}
 document.getElementById('popup').addEventListener('click',function(e){if(e.target.id==='popup'){tutupPopup();}});
-updateHUD();
+updateKeranjang();
 cekDekat();
-showToast('✨ V29 HD 3D! Bangunan 3D, bayangan HD, grafik tajam!');
+showToast('👋 Hai! Selamat datang di Pasar Ceria! Jalan-jalan yuk!');
 </script>
 </body>
 </html>
